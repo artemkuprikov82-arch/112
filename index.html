@@ -5,792 +5,562 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>АИС «Надзор» — Прокуратура Тракторозаводского р-на</title>
 <style>
-:root{
-  --bg:#15171a; --panel:#1f2226; --panel2:#121417; --line:#34383e;
-  --gold:#b8963e; --blue:#64748b; --green:#3f7d4e; --red:#a83232; --grey:#9aa3ad; --txt:#e4e6e9;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Times New Roman',Times,serif;background:linear-gradient(180deg,#1a1d21 0%,var(--bg) 100%);color:var(--txt);min-height:100vh;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-h2,h3{color:var(--gold);margin-bottom:10px;font-family:'Times New Roman',Times,serif;font-weight:700;letter-spacing:.05em}
-input,select,textarea{width:100%;background:var(--panel2);border:1px solid #3f444b;color:#fff;padding:9px 11px;border-radius:4px;font-size:14px;min-height:38px;margin:4px 0 12px;transition:border-color .15s;
-  font-family:'Courier New',Courier,monospace,'Times New Roman',serif;letter-spacing:.5px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,150,62,.18)}
-label{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.05em;font-family:'Times New Roman',Times,serif}
-.btn{background:var(--gold);color:#1a1a1a;border:none;padding:9px 16px;border-radius:3px;font-weight:700;cursor:pointer;font-size:13px;width:100%;transition:opacity .15s;
-  font-family:'Times New Roman',Times,serif;letter-spacing:.03em}
-.btn:hover{opacity:.88}
-.btn:active{opacity:.75}
-.btn-b{background:var(--blue);color:#fff;width:auto}
-.btn-g{background:#33373d;color:#fff;width:auto}
-.btn-r{background:#6e2222;color:#fff;width:auto}
-/* ---------- логин ---------- */
-#loginBox{max-width:380px;margin:8vh auto;padding:28px;background:var(--panel);border-top:3px double var(--gold);border-radius:4px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-#loginBox h2{font-size:24px}
-.hint{color:var(--grey);font-size:12px;margin-top:10px;line-height:1.5;font-family:'Times New Roman',Times,serif}
-/* ---------- каркас ---------- */
-#shell{display:flex;min-height:100vh}
-#side{width:240px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;position:sticky;top:0;height:100vh;flex-shrink:0;overflow-y:auto}
-.logo{font-size:16px;font-weight:700;color:var(--gold);padding:6px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em;font-family:'Times New Roman',Times,serif}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;font-size:14px;color:var(--txt);margin-bottom:3px;transition:background .15s;border-left:3px solid transparent;font-family:'Times New Roman',Times,serif}
-.nav-item:hover{background:#282c32}
-.nav-item.active{background:#2b2f35;color:#fff;font-weight:700;border-left:3px solid var(--gold)}
-#sideUser{margin-top:auto;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:10px;font-size:12px;line-height:1.5;font-family:'Times New Roman',Times,serif}
-#sideUser b{color:var(--gold)}
-#main{flex:1;padding:18px 22px;max-width:1050px}
-#mainHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
-#mainHead h2{margin:0}
-/* ---------- элементы ---------- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;text-align:center;cursor:pointer;transition:border-color .15s}
-.stat:hover{border-color:var(--gold)}
-.stat .num{font-size:30px;font-weight:700;color:var(--gold);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
-.stat .num.red{color:var(--red)}
-.stat .lbl{font-size:12px;color:var(--grey);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;font-family:'Times New Roman',Times,serif}
+body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:#fff}
+.box{max-width:1000px;margin:15px auto;padding:0 15px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:16px;margin-bottom:14px}
+h2,h3{color:#eab308;margin-top:0}
+input,select,textarea{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;padding:9px;border-radius:5px;font-size:14px;min-height:36px;margin:4px 0 10px;text-align:left}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#eab308}
+.btn{background:#eab308;color:#000;border:none;padding:8px 13px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:13px;width:100%}
+.btn:hover{opacity:.9}
+.btn-b{background:#3b82f6;color:#fff;width:auto}
+.btn-g{background:#334155;color:#fff;width:auto}
+.btn-r{background:#7f1d1d;color:#fff;width:auto}
+.nav{background:#1e293b;padding:10px 15px;border-bottom:2px solid #eab308;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 15px;background:#0b1120;border-bottom:1px solid #334155}
+.topbar .user{font-size:13px;color:#cbd5e1}
+.statgrid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{flex:1;min-width:120px;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:12px;text-align:center}
+.stat .num{font-size:26px;font-weight:bold;color:#eab308}
+.stat .lbl{font-size:12px;color:#94a3b8}
+.stat .num.red{color:#ef4444}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{background:var(--panel2);color:var(--gold);text-align:left;padding:9px 8px;border:1px solid var(--line);white-space:nowrap;text-transform:uppercase;font-size:11px;letter-spacing:.05em;font-family:'Times New Roman',Times,serif}
-td{border:1px solid var(--line);padding:8px;vertical-align:middle;
-  font-family:'Courier New',Courier,monospace,'Times New Roman',serif}
-tbody tr{transition:background .12s}
-tbody tr:hover{background:rgba(184,150,62,.05)}
-td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
-.muted{color:var(--grey);font-size:13px;font-family:'Times New Roman',Times,serif}
-.overdue{background:rgba(168,50,50,.14)!important}
-.soon{background:rgba(184,150,62,.10)!important}
-.row2{display:flex;gap:12px}.row2>div{flex:1}
-.row3{display:flex;gap:12px}.row3>div{flex:1}
-.badge{display:inline-block;padding:3px 10px;border-radius:2px;font-size:11px;font-weight:600;white-space:nowrap;font-family:'Courier New',Courier,monospace,serif}
-.b-blue{background:#3d4654}.b-green{background:#2c5e3a}.b-red{background:#7a2626}.b-grey{background:#3a3f46}.b-yellow{background:#7a6526}.b-purple{background:#54325e}.b-orange{background:#7a4a22}
-.att-item{padding:10px 12px;border-radius:3px;margin-bottom:8px;font-size:13px;line-height:1.5;font-family:'Times New Roman',Times,serif}
-.att-item.overdue{border-left:4px solid var(--red)}
-.att-item.soon{border-left:4px solid var(--gold)}
-.empty{color:var(--grey);text-align:center;padding:26px 10px;font-size:14px;font-family:'Times New Roman',Times,serif}
-.empty .big{font-size:30px;display:block;margin-bottom:8px;filter:grayscale(40%)}
-hr{border:none;border-top:1px solid var(--line);margin:14px 0}
-/* ---------- тост и модалка ---------- */
-#toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#fff;padding:12px 20px;border-radius:4px;font-weight:700;display:none;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:'Times New Roman',Times,serif}
-#toast.errT{background:var(--red);color:#fff}
-#modalWrap{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:90}
-#modal{background:var(--panel);border:1px solid var(--line);border-top:3px double var(--gold);border-radius:4px;padding:22px;max-width:380px;width:90%;text-align:center;font-family:'Times New Roman',Times,serif}
-#modal p{margin:12px 0 18px;line-height:1.5}
-#modal .btns{display:flex;gap:10px;justify-content:center}
-#modal .btn{width:auto;min-width:110px}
-/* ---------- адаптив ---------- */
-@media(max-width:820px){
-  #shell{flex-direction:column}
-  #side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
-  .logo{border:none;margin:0;padding:0 10px}
-  .nav-item{padding:8px 10px;font-size:13px}
-  #sideUser{margin:0;width:100%}
-  #main{padding:14px}
-  .row2,.row3{flex-direction:column;gap:0}
-}
+th,td{border:1px solid #334155;padding:7px;text-align:left}
+th{background:#0f172a;color:#eab308}
+td select,td input{margin:0;padding:4px 6px;min-height:30px;font-size:12px;width:100%}
+textarea{font-family:'Courier New',Courier,monospace;resize:vertical;border:1px solid #334155;padding:10px}
+.muted{color:#94a3b8;font-size:13px}
+.ok{color:#22c55e;font-weight:bold}
+.err{color:#ef4444;font-weight:bold}
+.overdue{background:rgba(239,68,68,.15)}
+.soon{background:rgba(234,179,8,.12)}
+#loginBox{max-width:340px;margin:40px auto;padding:20px;background:#1e293b;border-top:4px solid #eab308;border-radius:8px;text-align:center}
+.hint{color:#94a3b8;font-size:12px;margin-top:8px}
+.row2{display:flex;gap:10px}
+.row2>div{flex:1}
+.row3{display:flex;gap:10px}
+.row3>div{flex:1}
+.switch-row{display:flex;gap:12px;align-items:center;margin-top:6px}
+.switch-row label{font-size:12px;margin:0}
 </style>
 </head>
 <body>
 
-<!-- ======== ВХОД ======== -->
 <div id="loginBox">
   <h2>⚖️ АИС «Надзор»</h2>
-  <p class="muted" style="margin:6px 0 16px">Прокуратура Тракторозаводского района г. Челябинска</p>
-  <input type="text" id="uName" placeholder="ФИО с инициалами или должность" autocomplete="off">
+  <p class="muted">Прокуратура Тракторозаводского района г. Челябинска</p>
+  <input type="text" id="uName" placeholder="ФИО / должность (напр. Зинченко А.А.)">
   <input type="password" id="uPass" placeholder="Код доступа">
   <button type="button" class="btn" onclick="login()">Войти</button>
   <p id="err" class="err" style="display:none;margin-top:10px">Неверные данные!</p>
-  <p class="hint">Вход по фамилии с инициалами, полному ФИО или должности.<br>Коды доступа выдаёт прокурор района.</p>
+  <p class="hint">Вход по фамилии с инициалами или по должности + код доступа</p>
 </div>
 
-<!-- ======== ПРИЛОЖЕНИЕ ======== -->
-<div id="shell" style="display:none">
-  <aside id="side">
-    <div class="logo">⚖️ АИС «Надзор»</div>
-    <div id="nav"></div>
-    <div id="sideUser"></div>
-    <button type="button" class="btn btn-g" style="margin-top:10px" onclick="logout()">Выйти</button>
-  </aside>
-
-  <main id="main">
-    <div id="mainHead"><h2 id="tabTitle"></h2><span class="muted" id="todayLine"></span></div>
+<div id="app" style="display:none">
+  <div class="topbar">
+    <strong>⚖️ АИС «Надзор»</strong>
+    <span class="user" id="topUser"></span>
+    <button type="button" class="btn btn-g" onclick="logout()">Выйти</button>
+  </div>
+  <div class="nav">
+    <button type="button" class="btn" id="navBtn1" onclick="tab(1)">📊 Приборка</button>
+    <button type="button" class="btn btn-g" id="navBtn2" onclick="tab(2)">📄 Регистрация</button>
+    <button type="button" class="btn btn-g" id="navBtn3" onclick="tab(3);loadRegistry()">🗂️ Надзорные производства</button>
+    <button type="button" class="btn btn-g" id="navBtn4" onclick="tab(4);loadInspections()">📅 Проверки</button>
+    <button type="button" class="btn btn-g" id="navBtn5" onclick="tab(5)">📖 Правовая база</button>
+    <button type="button" class="btn btn-g" id="navBtn6" onclick="tab(6)">👥 Приёмная</button>
+    <button type="button" class="btn btn-g" id="navBtn7" onclick="tab(7);loadCandidates()">🧑‍💼 Собеседование</button>
+    <button type="button" class="btn btn-g" id="navBtn8" onclick="tab(8);loadStaff()">🏅 Штат</button>
+    <button type="button" class="btn btn-g" id="navBtn9" onclick="tab(9);loadAudit()">📋 Кадровый аудит</button>
+  </div>
+  <div class="box">
 
     <!-- 1. Приборка -->
-    <section id="s1">
-      <div class="card" id="greetCard"><p>Загрузка…</p></div>
-      <div class="statgrid" id="statgrid"></div>
+    <div id="p1">
+      <div class="statgrid" id="stats"></div>
       <div class="card">
-        <h3>⏰ Требующие внимания</h3>
-        <div id="attention"></div>
+        <h3>Дела с истекающим сроком (30 дней)</h3>
+        <table>
+          <thead><tr><th>№</th><th>Фигурант</th><th>Категория</th><th>Срок до</th><th>Статус</th></tr></thead>
+          <tbody id="dashBody"><tr><td colspan="5" class="muted">Загрузка…</td></tr></tbody>
+        </table>
       </div>
-      <div class="card"><h3>🕘 График личного приёма</h3>
-        <p class="muted" style="line-height:1.7">Приём граждан: <b style="color:var(--txt)">вторник и четверг, 14:00–18:00, каб. 12</b>.<br>
-        Приём прокурором района: <b style="color:var(--txt)">первая среда месяца, 10:00–13:00</b>.<br>
-        Экстренный приём по неотложным вопросам — ежедневно в рабочее время.</p>
-      </div>
-    </section>
+    </div>
 
     <!-- 2. Регистрация -->
-    <section id="s2" style="display:none">
-      <div class="card" id="regFormCard" style="display:none">
-        <h3>➕ Зарегистрировать корреспонденцию</h3>
-        <div class="row3">
-          <div><label>Регистрационный №</label><input id="regNum" placeholder="напр. 4-2026/512"></div>
-          <div><label>Дата</label><input type="date" id="regDate"></div>
-          <div><label>Вид</label><select id="regKind"><option>Входящее</option><option>Исходящее</option></select></div>
-        </div>
-        <label>Корреспондент / адресат</label><input id="regWho" placeholder="орган, организация или ФИО">
-        <label>Краткое содержание</label><textarea id="regContent" rows="2"></textarea>
-        <div class="row2">
-          <div><label>Исполнитель</label><select id="regExec"></select></div>
-          <div><label>Контрольный срок</label><input type="date" id="regDue"></div>
-        </div>
-        <button type="button" class="btn" onclick="addReg()">Зарегистрировать</button>
-      </div>
+    <div id="p2" style="display:none">
       <div class="card">
-        <h3>📨 Журнал корреспонденции</h3>
-        <input id="regSearch" placeholder="🔍 поиск по номеру, адресату, содержанию…" oninput="renderReg()">
-        <div style="overflow-x:auto"><table id="regTable"></table></div>
+        <h3>Регистрация производства</h3>
+        <div class="row2">
+          <div><label>Тип документа</label><select id="dType">
+            <option value="ЗАЯВЛЕНИЕ (обращение гражданина)">Заявление / обращение гражданина</option>
+            <option value="ПРОТЕСТ на правовой акт">Протест на правовой акт</option>
+            <option value="ПРЕДСТАВЛЕНИЕ об устранении нарушений">Представление об устранении нарушений</option>
+            <option value="ПОСТАНОВЛЕНИЕ о возбуждении производства об АП">Постановление о возбуждении производства об АП</option>
+            <option value="ОРДЕР на проверку">Ордер на проверку</option>
+          </select></div>
+          <div><label>Категория надзора</label><select id="dCat">
+            <option value="Обращения граждан">Обращения граждан</option>
+            <option value="Надзор за следствием">Надзор за следствием</option>
+            <option value="Надзор за исполнением законов">Надзор за исполнением законов</option>
+            <option value="Административные правонарушения">Административные правонарушения</option>
+          </select></div>
+        </div>
+        <input type="text" id="dNum" readonly>
+        <input type="text" id="dTarget" placeholder="Фигурант / организация">
+        <input type="text" id="dLaw" placeholder="Нарушенная норма (напр. ст. 286 УК)">
+        <textarea id="dText" rows="4" placeholder="Суть нарушения / содержание обращения…"></textarea>
+        <div class="row2">
+          <div><label>Подписал</label><select id="dSign"></select></div>
+          <div><label>Статус</label><select id="dStatus">
+            <option value="Зарегистрировано">Зарегистрировано</option>
+            <option value="В работе">В работе</option>
+            <option value="Проверка">Проверка</option>
+            <option value="Представление внесено">Представление внесено</option>
+            <option value="Передано в суд">Передано в суд</option>
+            <option value="Отказано в удовлетворении">Отказано в удовлетворении</option>
+            <option value="Закрыто">Закрыто</option>
+          </select></div>
+        </div>
+        <button type="button" class="btn" onclick="makeDoc()">Зарегистрировать и отправить в базу</button>
+        <p><span id="sendSt" class="ok" style="display:none">Зарегистрировано</span><span id="sendErr" class="err" style="display:none">Ошибка</span></p>
       </div>
-    </section>
 
-    <!-- 3. Надзорные производства -->
-    <section id="s3" style="display:none">
-      <div class="card" id="npFormCard" style="display:none">
-        <h3>➕ Завести надзорное производство</h3>
-        <div class="row3">
-          <div><label>Отрасль надзора</label>
-            <select id="npOtr">
-              <option>Исполнение законов, соблюдение прав и свобод человека</option>
-              <option>Законность правовых актов ОМСУ</option>
-              <option>Противодействие коррупции</option>
-              <option>Надзор за следствием и дознанием</option>
-              <option>Исполнение законов о несовершеннолетних</option>
-              <option>Исполнение законов при эксплуатации транспортных средств</option>
-              <option>Прокурорский надзор в сфере экономики</option>
-            </select></div>
-          <div><label>Вид производства / акта</label>
-            <select id="npVid">
-              <option>Надзорное производство</option>
-              <option>Проверка</option>
-              <option>Протест</option>
-              <option>Представление</option>
-              <option>Предостережение</option>
-              <option>Постановление</option>
-              <option>Обращение в суд</option>
-            </select></div>
-          <div><label>Исполнитель</label><select id="npExec"></select></div>
-        </div>
-        <label>Предмет (кратко)</label><input id="npSubject" placeholder="существо вопроса, объект, основание">
-        <div class="row2">
-          <div><label>Срок исполнения</label><input type="date" id="npDue"></div>
-          <div><label>Статус</label><select id="npStatus"><option>В производстве</option><option>Продлено</option><option>Передано в суд</option><option>В суде</option><option>Исполнено</option><option>Архив</option></select></div>
-        </div>
-        <button type="button" class="btn" onclick="addNp()">Зарегистрировать производство</button>
+      <div class="card" id="bCard" style="display:none">
+        <h3>Готовый бланк</h3>
+        <textarea id="bOut" rows="12" readonly></textarea>
+        <button type="button" class="btn btn-b" onclick="copyTxt()">Скопировать бланк</button>
+        <span id="cOk" class="ok" style="margin-left:8px;display:none">Скопировано</span>
       </div>
+    </div>
+
+    <!-- 3. Реестр -->
+    <div id="p3" style="display:none">
       <div class="card">
-        <h3>🗂️ Надзорные производства</h3>
-        <p class="muted" id="npScopeNote" style="margin-bottom:8px"></p>
-        <input id="npSearch" placeholder="🔍 поиск по предмету или номеру…" oninput="renderNp()">
-        <div style="overflow-x:auto"><table id="npTable"></table></div>
+        <h3>Реестр надзорных производств</h3>
+        <div class="row2">
+          <div><input type="text" id="fSearch" placeholder="Поиск: номер, фигурант, статья…" oninput="loadRegistry()"></div>
+          <div><select id="fStatus" onchange="loadRegistry()">
+            <option value="">Все</option><option>Зарегистрировано</option><option>В работе</option><option>Проверка</option>
+            <option>Представление внесено</option><option>Передано в суд</option><option>Отказано в удовлетворении</option><option>Закрыто</option>
+          </select></div>
+        </div>
+        <table>
+          <thead><tr><th>№ Дела</th><th>Фигурант</th><th>Категория</th><th>Норма</th><th>Ответственный</th><th>Статус</th><th>Срок до</th><th>Суть</th></tr></thead>
+          <tbody id="tblBody"><tr><td colspan="8" class="muted">Загрузка…</td></tr></tbody>
+        </table>
+        <button type="button" class="btn btn-g" onclick="loadRegistry()">Обновить</button>
       </div>
-    </section>
+    </div>
 
     <!-- 4. Проверки -->
-    <section id="s4" style="display:none">
-      <div class="card" id="checkFormCard" style="display:none">
-        <h3>➕ Планирование проверки</h3>
-        <label>Организация / объект проверки</label><input id="chOrg" placeholder="полное наименование, адрес">
-        <label>Основание проведения</label><input id="chBase" placeholder="напр. обращение гражданина, поручение, план работы">
-        <div class="row3">
-          <div><label>Тип</label><select id="chType"><option>Плановая</option><option>Внеплановая</option><option>Прокурорская проверка</option></select></div>
-          <div><label>Дата проведения</label><input type="date" id="chDate"></div>
-          <div><label>Согласование</label><select id="chOk"><option>Черновик</option><option>Согласовано прокурором</option><option>Отказано</option></select></div>
-        </div>
-        <button type="button" class="btn" onclick="addCheck()">Внести в график</button>
-      </div>
+    <div id="p4" style="display:none">
       <div class="card">
-        <h3>📅 График проверок</h3>
-        <div style="overflow-x:auto"><table id="checkTable"></table></div>
+        <h3>План проверок госорганов</h3>
+        <p class="muted">Меняйте значения в таблице, выбирайте проверяющего и нажимайте «Сохранить». Кнопка ✕ — удалить.</p>
+        <div class="row3">
+          <div><input type="text" id="nOrg" placeholder="Организация"></div>
+          <div><input type="text" id="nDays" placeholder="Дни (напр. Пн, Чт)"></div>
+          <div><select id="nInsp"></select></div>
+        </div>
+        <button type="button" class="btn btn-b" onclick="addInsp()">+ Добавить</button>
+        <table>
+          <thead><tr><th>Организация</th><th>Дни</th><th>Проверяющий</th><th>Статус</th><th>Действия</th></tr></thead>
+          <tbody id="inspBody"><tr><td colspan="5" class="muted">Загрузка…</td></tr></tbody>
+        </table>
       </div>
-    </section>
+    </div>
 
-    <!-- 5. Приёмная -->
-    <section id="s5" style="display:none">
-      <div class="card" id="citFormCard" style="display:none">
-        <h3>➕ Обращение гражданина</h3>
+    <!-- 5. Правовая база -->
+    <div id="p5" style="display:none">
+      <div class="card"><h3>⚖️ Памятка по надзору</h3><p class="muted">30 дней — ФЗ-59. Протест — не позднее 10 дней (ст. 23 ФЗ «О прокуратуре»).</p></div>
+      <div class="card"><h3>🚨 Чаще всего нарушают — УК РФ</h3>
+        <table><thead><tr><th>Статья</th><th>Состав</th><th>Наказание (кратко)</th></tr></thead>
+        <tr><td><strong>ст. 158</strong><td>Кража</td><td>Штраф или лишение свободы до 2 лет (ч. 1)</td></tr>
+        <tr><td><strong>ст. 159</strong><td>Мошенничество</td><td>Штраф или лишение свободы до 2 лет (ч. 1)</td></tr>
+        <tr><td><strong>ст. 264</strong><td>Нарушение ПДД с тяжким вредом</td><td>Лишение свободы (при ДТП с жертвами — значительно выше)</td></tr>
+        <tr><td><strong>ст. 228</strong><td>Незаконный оборот наркотиков</td><td>Лишение свободы до 3 лет (ч. 1)</td></tr>
+        <tr><td><strong>ст. 115 / 112</strong><td>Лёгкий / средней тяжести вред здоровью</td><td>Арест, ограничение или лишение свободы</td></tr>
+        <tr><td><strong>ст. 161 / 162</strong><td>Грабёж / разбой</td><td>Лишение свободы (разбой — до 8 лет по ч. 1)</td></tr>
+        <tr><td><strong>ст. 139</strong><td>Незаконное проникновение в жилище</td><td>Штраф или лишение свободы до 3 лет</td></tr>
+        <tr><td><strong>ст. 285 / 286</strong><td>Злоупотребление / превышение полномочий</td><td>Штраф, лишение свободы до 4 лет (ч. 1)</td></tr>
+        <tr><td><strong>ст. 290</strong><td>Взятка</td><td>Штраф или лишение свободы до 3 лет (ч. 1)</td></tr>
+        <tr><td><strong>ст. 293</strong><td>Халатность</td><td>Штраф или лишение свободы до 3 лет (ч. 1)</td></tr>
+        </table></div>
+      <div class="card"><h3>📋 КоАП РФ</h3>
+        <table><thead><tr><th>Статья</th><th>Состав</th><th>Наказание</th></tr></thead>
+        <tr><td><strong>ст. 20.25</strong><td>Неуплата штрафа</td><td>Двойной штраф, обяз. работы или арест до 15 суток</td></tr>
+        <tr><td><strong>ст. 12.8</strong><td>Вождение в состоянии опьянения</td><td>30 000 ₽ + лишение прав на 1,5–2 года</td></tr>
+        <tr><td><strong>ст. 12.26</strong><td>Отказ от медосвидетельствования</td><td>30 000 ₽ + лишение прав на 1,5–2 года</td></tr>
+        <tr><td><strong>ст. 19.3</strong><td>Неповиновение сотруднику</td><td>Штраф или арест до 15 суток</td></tr>
+        <tr><td><strong>ст. 20.1</strong><td>Мелкое хулиганство</td><td>Штраф или арест до 15 суток</td></tr>
+        </table></div>
+      <div class="card"><h3>📜 Конституция РФ</h3>
+        <table><thead><tr><th>Статья</th><th>Гарантия</th><th>Типичное нарушение</th></tr></thead>
+        <tr><td><strong>ст. 22</strong><td>Неприкосновенность</td><td>Незаконное задержание</td></tr>
+        <tr><td><strong>ст. 23</strong><td>Тайна переписки</td><td>Прослушка без судебного решения</td></tr>
+        <tr><td><strong>ст. 24</strong><td>Неприкосновенность частной жизни</td><td>Сбор данных без согласия</td></tr>
+        <tr><td><strong>ст. 25</strong><td>Неприкосновенность жилища</td><td>Обыск без решения суда</td></tr>
+        <tr><td><strong>ст. 37</strong><td>Свобода труда</td><td>Незаконное увольнение</td></tr>
+        <tr><td><strong>ст. 43</strong><td>Право на образование</td><td>Незаконный отказ в приёме</td></tr>
+        <tr><td><strong>ст. 46</strong><td>Судебная защита</td><td>Необоснованный отказ в приёме жалоб</td></tr>
+        </table></div>
+    </div>
+
+    <!-- 6. Приёмная (справочная) -->
+    <div id="p6" style="display:none">
+      <div class="card">
+        <h3>Приёмная и руководство</h3>
+        <p><strong>Адрес:</strong> пр-кт Ленина, д. 15 (ЧТЗ), Тракторозаводский район</p>
+        <p><strong>Прокурор района:</strong> Зинченко Артём Анатольевич, +7 945 342-65-73</p>
+        <p><strong>Заместитель:</strong> Зинченко Елизавета Витальевна, +7 945 342-65-74</p>
+        <p><strong>Старший помощник:</strong> Зинченко Василиса Витальевна, +7 985 352-58-96</p>
+        <p><strong>Личный приём:</strong> Пн–Пт 10:00–20:00, Сб 11:00–19:00</p>
+      </div>
+    </div>
+
+    <!-- 10. Приёмная (регистрация обращений) -->
+    <div id="p10" style="display:none">
+      <div class="card">
+        <h3>➕ Регистрация обращения гражданина</h3>
+        <div class="row2"><label>Заявитель / организация</label><input id="citWho"></div></div>
         <div class="row2">
-          <div><label>ФИО заявителя</label><input id="citFio"></div>
           <div><label>Способ обращения</label><select id="citWay"><option>Личный приём</option><option>Почта</option><option>Электронное обращение</option><option>Устно на приёме</option></select></div>
+          <div><label>Срок: 30 дней / 15 дней</label><div class="switch-row"><label><input type="radio" name="citDays" value="30" checked> 30</label><label><input type="radio" name="citDays" value="15"> 15</label></div></div>
         </div>
-        <label>Существо вопроса</label><input id="citSubject">
-        <div class="row3">
-          <div><label>Дата регистрации</label><input type="date" id="citDate"></div>
-          <div><label>Срок рассмотрения (дней)</label><input type="number" id="citDays" value="30" min="1"></div>
-          <div><label>Исполнитель</label><select id="citExec"></select></div>
-        </div>
+        <div class="row2"><label>Дата регистрации</label><input type="date" id="citDate"></div>
+        <div class="row2"><label>Исполнитель</label><select id="citExec"></select></div>
+        <label>Существо вопроса</label><textarea id="citText" rows="3"></textarea>
         <button type="button" class="btn" onclick="addCit()">Зарегистрировать</button>
-        <p class="hint">Общий срок — 30 дней, без дополнительной проверки — 15 дней (ст. 10 ФЗ «О прокуратуре РФ»).</p>
       </div>
+
       <div class="card">
-        <h3>👥 Обращения граждан</h3>
-        <input id="citSearch" placeholder="🔍 поиск по ФИО или существу…" oninput="renderCit()">
-        <div style="overflow-x:auto"><table id="citTable"></table></div>
+        <h3>👥 Журнал обращений</h3>
+        <input type="text" id="citSearch" placeholder="Поиск по заявителю или существу…" oninput="renderCit()">
+        <table>
+          <thead><tr><th>№</th><th>Заявитель</th><th>Способ</th><th>Дата</th><th>Срок</th><th>Исполнитель</th><th>Действия</th></tr></thead>
+          <tbody id="citTable"></tbody>
+        </table>
       </div>
-    </section>
 
-    <!-- 6. Правовая база -->
-    <section id="s6" style="display:none">
-      <div class="card"><h3>📖 Основные нормативные акты</h3>
-        <ul style="margin-left:18px;line-height:2">
-          <li>ФЗ «О прокуратуре Российской Федерации» от 17.01.1992 № 2202-1</li>
-          <li>Приказ Генпрокурора РФ от 30.01.2013 № 45 «Об утверждении и введении в действие Инструкции о порядке рассмотрения обращений…»</li>
-          <li>Приказ Генпрокурора РФ от 07.12.2007 № 195 «Об организации прокурорского надзора…»</li>
-          <li>ФЗ № 59-ФЗ «О порядке рассмотрения обращений граждан РФ»</li>
-          <li>УК РФ, КоАП РФ, ГК РФ, АПК РФ, КАС РФ</li>
-        </ul>
-      </div>
-      <div class="card"><h3>📌 Памятка исполнителю</h3>
-        <p class="muted" style="line-height:1.8">Контрольные сроки фиксируются при регистрации. Продление — только с разрешения прокурора района. Протест подлежит рассмотрению не позднее 10 дней (ст. 23 ФЗ «О прокуратуре»), представление — в течение месяца (ст. 24). Копии актов направляются руководителю проверяемого органа.</p>
-      </div>
-    </section>
-
-    <!-- 7. Кадры -->
-    <section id="s7" style="display:none">
-      <div class="card" id="candFormCard" style="display:none">
-        <h3>➕ Кандидат</h3>
-        <div class="row2"><div><label>ФИО</label><input id="candFio"></div><div><label>Образование (вуз, год)</label><input id="candEdu"></div></div>
-        <div class="row3">
-          <div><label>Должность</label><input id="candPos" value="Помощник прокурора"></div>
-          <div><label>Дата собеседования</label><input type="date" id="candDate"></div>
-          <div><label>Статус</label><select id="candStatus"><option>Назначено</option><option>Принят</option><option>Отказ</option><option>Архив</option></select></div>
+      <div class="card" id="citBlankCard" style="display:none">
+        <h3>📝 Готовый бланк</h3>
+        <textarea id="citBlancText" rows="14" readonly></textarea>
+        <div style="margin-top:12px">
+          <button class="btn btn-b" onclick="copyCitBlank()">Скопировать</button>
+          <button class="btn btn-g" onclick="$('citBlankCard').style.display='none'">Закрыть</button>
         </div>
-        <button type="button" class="btn" onclick="addCand()">Добавить</button>
       </div>
-      <div class="card"><h3>🧑‍💼 Кандидаты на должность</h3><div style="overflow-x:auto"><table id="candTable"></table></div></div>
-    </section>
+    </div>
 
-    <!-- 8. Админ -->
-    <section id="s8" style="display:none">
-      <div class="card"><h3>🔐 Сотрудники и права доступа</h3>
-        <select id="admUser" onchange="renderAdm()"></select>
-        <div id="admPanel"></div>
-      </div>
+    <!-- 7. Собеседование -->
+    <div id="p7" style="display:none">
       <div class="card">
-        <h3>➕ Новый сотрудник</h3>
-        <div class="row2"><div><label>ФИО</label><input id="newFio"></div><div><label>Логин (ФИО с инициалами)</label><input id="newLogin"></div></div>
-        <div class="row2"><div><label>Должность</label><input id="newPos"></div><div><label>Код доступа</label><input id="newPass"></div></div>
-        <button type="button" class="btn" onclick="addUser()">Добавить сотрудника</button>
+        <h3>Принятие на собеседование</h3>
+        <p class="muted">После статуса «Принят» появится кнопка «Оформить в штат».</p>
+        <div class="row3"><div><input type="text" id="cFio" placeholder="ФИО"></div><div><input type="text" id="cPos" placeholder="Должность"></div><div><input type="text" id="cExp" placeholder="Опыт"></div></div>
+        <div class="row2"><div><input type="text" id="cPassSer" placeholder="Серия (4 цифры, необязательно)" maxlength="4"></div><div><input type="text" id="cPassNum" placeholder="Номер (6 цифр, необязательно)" maxlength="6"></div></div>
+        <div class="row3"><div><input type="text" id="cPassIss" placeholder="Кем выдан"></div><div><input type="text" id="cPassDate" placeholder="Дата выдачи"></div><div><input type="text" id="cPassCode" placeholder="Код подразделения"></div></div>
+        <button type="button" class="btn btn-b" onclick="addCandidate()">+ Добавить кандидата</button>
+        <table>
+          <thead><tr><th>ФИО</th><th>Должность</th><th>Опыт</th><th>Паспорт</th><th>Кем выдан</th><th>Дата</th><th>Статус</th><th>Действие</th></tr></thead>
+          <tbody id="candBody"><tr><td colspan="8" class="muted">Загрузка…</td></tr></tbody>
+        </table>
       </div>
+    </div>
+
+    <!-- 8. Штат -->
+    <div id="p8" style="display:none">
       <div class="card">
-        <h3>💾 Резервная копия</h3>
-        <p class="muted" style="margin-bottom:10px">Экспорт сохраняет все журналы и список сотрудников в один файл. Импорт восстанавливает данные из копии.</p>
-        <button type="button" class="btn" onclick="exportData()">⬇️ Скачать резервную копию</button>
-        <label class="btn btn-g" style="margin-top:8px;display:block">⬆️ Восстановить из файла<input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
+        <h3>Штат прокуратуры</h3>
+        <table>
+          <thead><tr><th>ФИО</th><th>Должность</th><th>Отдел</th><th>Статус</th><th>Дата приёма</th><th>Паспорт</th></tr></thead>
+          <tbody id="staffBody"><tr><td colspan="6" class="muted">Загрузка…</td></tr></tbody>
+        </table>
       </div>
-    </section>
+    </div>
 
-    <!-- 9. План работы -->
-    <section id="s9" style="display:none">
-      <div class="card" id="planFormCard" style="display:none">
-        <h3>➕ Мероприятие в план</h3>
-        <label>Наименование мероприятия</label><input id="planTitle" placeholder="напр. заседание координационного совещания по борьбе с преступностью">
-        <div class="row3">
-          <div><label>Срок</label><input type="date" id="planDate"></div>
-          <div><label>Ответственный</label><select id="planExec"></select></div>
-          <div><label>Статус</label><select id="planStatus"><option>Планируется</option><option>В работе</option><option>Выполнено</option></select></div>
-        </div>
-        <button type="button" class="btn" onclick="addPlan()">Добавить в план</button>
+    <!-- 9. Кадровый аудит -->
+    <div id="p9" style="display:none">
+      <div class="card">
+        <h3>Кадровый аудит</h3>
+        <p class="muted">Только для прокурора и заместителя.</p>
+        <table>
+          <thead><tr><th>ФИО</th><th>Должность</th><th>Стаж</th><th>Взыскания</th><th>Состояние</th><th>Изменить</th></tr></thead>
+          <tbody id="auditBody"><tr><td colspan="6" class="muted">Загрузка…</td></tr></tbody>
+        </table>
       </div>
-      <div class="card"><h3>🗓️ План основных мероприятий района</h3>
-        <div style="overflow-x:auto"><table id="planTable"></table></div>
-      </div>
-    </section>
+    </div>
 
-    <!-- 10. Поручения -->
-    <section id="s10" style="display:none">
-      <div class="card" id="taskFormCard" style="display:none">
-        <h3>➕ Дать поручение</h3>
-        <label>Содержание поручения</label><input id="taskText" placeholder="что конкретно сделать">
-        <div class="row3">
-          <div><label>Кому</label><select id="taskExec"></select></div>
-          <div><label>Дата постановки</label><input type="date" id="taskDate"></div>
-          <div><label>Срок исполнения</label><input type="date" id="taskDue"></div>
-        </div>
-        <button type="button" class="btn" onclick="addTask()">Поставить на контроль</button>
-      </div>
-      <div class="card"><h3>📋 Поручения и контроль исполнения</h3>
-        <div style="overflow-x:auto"><table id="taskTable"></table></div>
-      </div>
-    </section>
-
-    <!-- 11. Дежурства -->
-    <section id="s11" style="display:none">
-      <div class="card" id="dutyFormCard" style="display:none">
-        <h3>➕ Назначить дежурным</h3>
-        <div class="row2">
-          <div><label>Дата дежурства</label><input type="date" id="dutyDate"></div>
-          <div><label>Дежурный</label><select id="dutyExec"></select></div>
-        </div>
-        <label>Примечание</label><input id="dutyNote" placeholder="напр. дежурный помощник, с 9:00 до 18:00, каб. 14">
-        <button type="button" class="btn" onclick="addDuty()">Внести в график</button>
-      </div>
-      <div class="card"><h3>🌙 График дежурств</h3>
-        <p class="muted" style="margin-bottom:8px">Дежурный прокурор (помощник) в выходные и праздничные дни обеспечивает приём обращений и участие в неотложных процессуальных действиях.</p>
-        <div style="overflow-x:auto"><table id="dutyTable"></table></div>
-      </div>
-    </section>
-
-    <!-- 12. Статистика -->
-    <section id="s12" style="display:none">
-      <div class="card"><h3>📊 Акты реагирования</h3>
-        <p class="muted" style="margin-bottom:8px">Сводка формируется автоматически по данным журнала надзорных производств.</p>
-        <div style="overflow-x:auto"><table id="statActs"></table></div>
-      </div>
-      <div class="card"><h3>📊 Работа с обращениями и исполнение</h3>
-        <div style="overflow-x:auto"><table id="statGen"></table></div>
-      </div>
-      <div class="card"><h3>📊 По исполнителям</h3>
-        <div style="overflow-x:auto"><table id="statExec"></table></div>
-      </div>
-    </section>
-
-    <!-- 13. Реквизиты -->
-    <section id="s13" style="display:none">
-      <div class="card" id="infoCard"></div>
-      <div class="card" id="infoEditCard" style="display:none">
-        <h3>✏️ Редактирование реквизитов</h3>
-        <label>Адрес</label><input id="infAddr">
-        <div class="row2"><div><label>Телефон дежурной части</label><input id="infPhone"></div><div><label>Телефон доверия</label><input id="infHot"></div></div>
-        <label>Режим работы</label><input id="infHours">
-        <button type="button" class="btn" onclick="saveInfo()">Сохранить реквизиты</button>
-      </div>
-    </section>
-  </main>
+  </div>
 </div>
 
-<div id="toast"></div>
-<div id="modalWrap"><div id="modal"><h3 id="modalTitle">Подтверждение</h3><p id="modalText"></p><div class="btns"><button class="btn btn-r" id="modalOk">Удалить</button><button class="btn btn-g" onclick="closeModal()">Отмена</button></div></div></div>
-
 <script>
-/* Диагностика: любая ошибка скрипта видна на экране, а не только в консоли */
-window.addEventListener('error',e=>{const t=document.getElementById('toast');
-  if(t){t.textContent='Ошибка: '+e.message;t.className='errT';t.style.display='block'}});
+var SHEET_URL = "https://script.google.com/macros/s/AKfycby_mR5TxIoBnXPLaaXMdm_FTE6EMRgc7c3xadRtHBI_Bq_8BmRoo1QWQHHggw_17D-W/exec";
+var STATUSES = ['Зарегистрировано','В работе','Проверка','Представление внесено','Передано в суд','Отказано в удовлетворении','Закрыто'];
+var INSP_STATUSES = ['Запланирована','Проведена','Выявлены нарушения'];
+var INSPECTORS = [
+  { short:'Зинченко А.А.', role:'Генеральный прокурор' },
+  { short:'Зинченко Е.В.', role:'Заместитель прокурора' },
+  { short:'Зинченко В.В.', role:'Старший помощник прокурора' }
+];
+var REVIEW_DAYS = 30;
+var currentUser = null;
+var localCit = []; // «резерв», если fetch не сработал
 
-const $=id=>document.getElementById(id);
-const TABS={1:'Приборка',2:'Регистрация',3:'Надзорные производства',4:'Проверки',5:'Приёмная',6:'Правовая база',7:'Кадры',8:'Администрирование',9:'План работы',10:'Поручения',11:'Дежурства',12:'Статистика',13:'Реквизиты'};
-const ICONS={1:'📊',2:'📄',3:'🗂️',4:'📅',5:'👥',6:'📖',7:'🧑‍💼',8:'🔐',9:'🗓️',10:'📋',11:'🌙',12:'📈',13:'📞'};
-const EDIT_LABEL={2:'regFormCard',3:'npFormCard',4:'checkFormCard',5:'citFormCard',7:'candFormCard',9:'planFormCard',10:'taskFormCard',11:'dutyFormCard'};
-const NP_STATUS=['В производстве','Продлено','Передано в суд','В суде','Исполнено','Архив'];
-const NP_ACTIVE=['В производстве','Продлено','Передано в суд','В суде'];
-const KEY='nador_db';
-const OLD_KEYS=['nador_db_v5','nador_db_v4','nador_db_v3'];
-let db=null,users=null,me=null,curTab=1;
+// --- Пользователи ---
+var STAFF = [
+  { pass:"7401", role:"Генеральный прокурор", fio:"Зинченко Артём Анатольевич", short:"Зинченко А.А.",
+    names:["генеральный прокурор","зинченко а.а.","зинченко артем анатольевич","зинченко артём анатольевич"],
+    perms:{ tabs:[1,2,3,4,5,6,7,8,9], editStatus:true, signAny:true, audit:true } },
+  { pass:"7402", role:"Заместитель генерального прокурора", fio:"Зинченко Елизавета Витальевна", short:"Зинченко Е.В.",
+    names:["заместитель генерального прокурора","зинченко е.в.","зинченко елизавета витальевна"],
+    perms:{ tabs:[1,2,3,4,5,6,7,8,9], editStatus:true, signAny:true, audit:true } },
+  { pass:"7403", role:"Старший помощник прокурора", fio:"Зинченко Василиса Витальевна", short:"Зинченко В.В.",
+    names:["старший помощник прокурора","зинченко в.в.","зинченко василиса витальевна"],
+    perms:{ tabs:[1,2,3,4,5,6,7,8], editStatus:true, signAny:false, audit:false } }
+];
 
-/* ---------- эталонные сотрудники и права ---------- */
-function defaultUsers(){return[
- {fio:'Зинченко Артём Анатольевич',login:'Зинченко А.А.',pos:'Прокурор района',pass:'7401',
-  tabs:[1,2,3,4,5,6,7,8,9,10,11,12,13],edit:[2,3,4,5,7,9,10,11,13],del:true,npAll:true,admin:true},
- {fio:'Зинченко Елизавета Анатольевна',login:'Зинченко Е.А.',pos:'Заместитель прокурора района',pass:'7402',
-  tabs:[1,2,3,4,5,6,7,9,10,11,12,13],edit:[2,3,4,5,9,10,11],del:true,npAll:true,admin:false},
- {fio:'Зинченко Василиса Витальевна',login:'Зинченко В.В.',pos:'Старший помощник прокурора',pass:'7403',
-  tabs:[1,2,3,4,5,6,7,9,10,11,12,13],edit:[2,3,4,5,9,10,11],del:false,npAll:true,admin:false},
- {fio:'Зинченко Каролина Витальевна',login:'Зинченко К.В.',pos:'Помощник прокурора',pass:'7404',
-  tabs:[1,2,3,5,6,10,11,12,13],edit:[3,5],del:false,npAll:false,admin:false}
-];}
-
-/* Старую запись сотрудника «доводим» до актуальных прав, пароль и ФИО сохраняем */
-function fixUser(u){
-  const def=defaultUsers().find(d=>d.login===u.login);
-  if(def){return Object.assign({},def,{pass:u.pass||def.pass,fio:u.fio||def.fio,pos:u.pos||def.pos})}
-  u.tabs=(Array.isArray(u.tabs)&&u.tabs.length)?u.tabs:[1];
-  if(!u.tabs.includes(1))u.tabs.unshift(1);
-  u.edit=Array.isArray(u.edit)?u.edit:[];
-  u.del=!!u.del;u.npAll=!!u.npAll;u.admin=!!u.admin;
-  return u;
-}
-
-/* ---------- хранилище ---------- */
-function load(){
-  try{
-    const raw=JSON.parse(localStorage.getItem(KEY));
-    if(raw&&raw.db&&raw.users){db=raw.db;users=raw.users}
-  }catch(e){}
-  if(!db){
-    for(const k of OLD_KEYS){
-      try{
-        const raw=JSON.parse(localStorage.getItem(k));
-        if(raw&&raw.db&&raw.users){db=raw.db;users=raw.users;break}
-      }catch(e){}
-    }
+function norm(s){ return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\./g,'').replace(/\s+/g,' ').trim(); }
+function findStaff(nameInput, pass){
+  var n = norm(nameInput);
+  for(var i=0;i<STAFF.length;i++){
+    var u = STAFF[i];
+    if(u.pass !== pass) continue;
+    for(var j=0;j<u.names.length;j++) if(n === norm(u.names[j])) return u;
   }
-  if(!db){
-    users=defaultUsers();
-    db={seq:{},reg:[],np:[],checks:[],cit:[],cand:[]};
-  }
-  users=users.map(fixUser);
-  if(!db.seq)db.seq={};
-  ['np','cit','task','plan','duty'].forEach(k=>{if(!db.seq[k])db.seq[k]=0});
-  ['reg','np','checks','cit','cand','plan','tasks','duty'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
-  if(!db.info)db.info={address:'г. Челябинск, Тракторозаводской район — заполните в разделе «Реквизиты»',
-    phone:'+7 (351) 000-00-00 — заполните в разделе «Реквизиты»',
-    hot:'Телефон доверия Генпрокуратуры РФ: +7 (495) 987-56-56',
-    hours:'Пн–Чт 9:00–18:00, Пт 9:00–16:45, обед 13:00–13:45'};
-  save();
+  return null;
 }
-function save(){localStorage.setItem(KEY,JSON.stringify({db,users}))}
-
-/* ---------- резервная копия ---------- */
-function exportData(){
-  const blob=new Blob([JSON.stringify({db,users},null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='nador_backup_'+todayStr()+'.json';
-  a.click();URL.revokeObjectURL(a.href);
-  toast('Резервная копия скачана');
+function applyPermissions(user){
+  for(var i=1;i<=9;i++){ var el = document.getElementById('navBtn'+i); if(el) el.style.display = (user.perms.tabs.indexOf(i)!==-1)?'':'none'; }
+  var sel = document.getElementById('dSign'); sel.innerHTML='';
+  if(user.perms.signAny){ for(var k=0;k<STAFF.length;k++){ var o=document.createElement('option'); o.value=STAFF[k].short; o.text=STAFF[k].short+' ('+STAFF[k].role+')'; sel.add(o); } }
+  else { var me=document.createElement('option'); me.value=user.short; me.text=user.short+' ('+user.role+')'; sel.add(me); }
+  var nSel = document.getElementById('nInsp'); nSel.innerHTML='';
+  for(var m=0;m<INSPECTORS.length;m++){ var oi=document.createElement('option'); oi.value=INSPECTORS[m].short; oi.text=INSPECTORS[m].short+' ('+INSPECTORS[m].role+')'; nSel.add(oi); }
 }
-function importData(file){
-  if(!file)return;
-  const r=new FileReader();
-  r.onload=()=>{try{
-    const raw=JSON.parse(r.result);
-    if(raw.db&&raw.users){db=raw.db;users=raw.users.map(fixUser);save();renderAll();buildNav();renderSideUser();toast('Данные восстановлены из копии')}
-    else toast('Неверный формат файла',true);
-  }catch(e){toast('Не удалось прочитать файл',true)}};
-  r.readAsText(file);
+function selectOwnSign(user){
+  var sel=document.getElementById('dSign');
+  for(var i=0;i<sel.options.length;i++) if(norm(sel.options[i].value)===norm(user.short)){ sel.selectedIndex=i; return; }
 }
 
-function toast(m,isErr){const t=$('toast');t.textContent=m;t.className=isErr?'errT':'';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
+// --- Даты ---
+function formatDate(d){ var dd=('0'+d.getDate()).slice(-2), mm=('0'+(d.getMonth()+1)).slice(-2); return dd+'.'+mm+'.'+d.getFullYear(); }
+function parseDate(s){ if(!s) return null; var p=String(s).split('.'); if(p.length===3) return new Date(parseInt(p,10), parseInt(p,10)-1, parseInt(p,10)); var d=new Date(s); return isNaN(d.getTime())?null:d; }
+function daysLeft(deadline){ var d=parseDate(deadline); if(!d) return null; return Math.ceil((d.getTime()-Date.now())/86400000); }
+function addDays(d, n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
 
-/* ---------- модальное подтверждение ---------- */
-let confirmCb=null;
-function askConfirm(msg,cb){confirmCb=cb;$('modalText').textContent=msg;$('modalWrap').style.display='flex'}
-function closeModal(){$('modalWrap').style.display='none';confirmCb=null}
-$('modalOk').onclick=()=>{closeModal();if(confirmCb)confirmCb()};
+// --- Нумерация ---
+function nextCaseNumberFromData(cases){
+  var y = new Date().getFullYear(), maxNum = 0;
+  for(var i=0;i<cases.length;i++){ var m=String(cases[i].num||'').match(/(\d+)/); if(m){ var v=parseInt(m,10); if(v>maxNum) maxNum=v; } }
+  return '№ 74-п-'+ (maxNum+1) + '/' + y;
+}
+function fallbackCaseNumber(){ var d=new Date(); return '№ 74-п-'+d.getDate()+''+d.getHours()+''+d.getMinutes()+''+d.getSeconds()+'/'+d.getFullYear(); }
+function newCaseNumber(){
+  var input = document.getElementById('dNum');
+  input.value = '№ .../' + new Date().getFullYear();
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{ input.value = nextCaseNumberFromData(data.cases||[]); }).catch(()=>{ input.value = fallbackCaseNumber(); });
+}
 
-/* ---------- вход ---------- */
+function post(payload){ return fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}); }
+
+// --- Вход ---
 function login(){
-  const n=$('uName').value.trim(),p=$('uPass').value.trim();
-  $('err').style.display='none';
-  if(!n||!p){$('err').textContent='Заполните оба поля!';$('err').style.display='block';return}
-  const u=users.find(x=>(x.login.toLowerCase()===n.toLowerCase()||x.fio.toLowerCase()===n.toLowerCase())&&x.pass===p);
-  if(!u){$('err').textContent='Неверные данные!';$('err').style.display='block';return}
-  me=u;localStorage.setItem('nador_user',u.login);
-  enter();
+  var name=document.getElementById('uName').value, pass=document.getElementById('uPass').value.trim();
+  var user=findStaff(name,pass);
+  if(user){
+    currentUser=user;
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('app').style.display='block';
+    document.getElementById('topUser').innerText = user.role + ' — ' + user.fio;
+    applyPermissions(user);
+    selectOwnSign(user);
+    newCaseNumber();
+    loadDashboard();
+    tab(1);
+  } else {
+    document.getElementById('err').style.display='block';
+  }
 }
-$('uPass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-function enter(){
-  $('loginBox').style.display='none';$('shell').style.display='flex';
-  buildNav();renderSideUser();tab(1);
-}
-(function(){load();
-  const savedLogin=localStorage.getItem('nador_user');
-  if(savedLogin){const u=users.find(x=>x.login===savedLogin);if(u){me=u;enter();return}}
-})();
-function logout(){localStorage.removeItem('nador_user');location.reload()}
+function logout(){ currentUser=null; document.getElementById('app').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('uName').value=''; document.getElementById('uPass').value=''; document.getElementById('err').style.display='none'; }
+function tab(n){ for(var i=1;i<=9;i++) document.getElementById('p'+i).style.display='none'; document.getElementById('p'+n).style.display='block'; }
 
-/* ---------- навигация и права ---------- */
-function buildNav(){
-  $('nav').innerHTML=Object.keys(TABS).map(i=>{
-    const visible=me.tabs.includes(+i);
-    return visible?`<div class="nav-item" id="navItem${i}" onclick="tab(${i})"><span>${ICONS[i]}</span> ${TABS[i]}</div>`:'';
-  }).join('');
-}
-function renderSideUser(){
-  $('sideUser').innerHTML=`<b>${me.login}</b><br><span style="color:var(--grey)">${me.pos}</span>`;
-}
-function tab(i){
-  if(!me.tabs.includes(i)){toast('Нет доступа к разделу «'+TABS[i]+'»',true);return}
-  curTab=i;
-  for(let j=1;j<=13;j++){const sec=$('s'+j);if(sec)sec.style.display=(j===i)?'block':'none'}
-  Object.keys(TABS).forEach(j=>{const el=$('navItem'+j);if(el)el.classList.toggle('active',+j===i)});
-  $('tabTitle').textContent=ICONS[i]+' '+TABS[i];
-  $('todayLine').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const formId=EDIT_LABEL[i];
-  Object.values(EDIT_LABEL).forEach(id=>{const el=$(id);if(el)el.style.display='none'});
-  if(formId&&me.edit.includes(i))$(formId).style.display='block';
-  if(i===13&&$('infoEditCard'))$('infoEditCard').style.display=canEdit(13)?'block':'none';
-  fillExecutors();renderAll();
-}
-const canEdit=t=>me.edit.includes(t);
-const npVisible=()=>me.npAll?db.np:db.np.filter(x=>x.exec===me.login);
-
-/* ---------- рендеры ---------- */
-function fillExecutors(){
-  const opts=users.map(u=>`<option>${u.login}</option>`).join('');
-  ['npExec','regExec','citExec','planExec','taskExec','dutyExec'].forEach(id=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML=opts;if(v)el.value=v});
-}
-function dueClass(d){if(!d)return'';const t=new Date();t.setHours(0,0,0,0);const dd=new Date(d);
-  return dd<t?'overdue':(dd-t<7*864e5?'soon':'')}
-function fmt(d){if(!d)return'—';return new Date(d).toLocaleDateString('ru-RU')}
-function badge(text){const m={'В производстве':'b-yellow','Продлено':'b-blue','Передано в суд':'b-orange','В суде':'b-orange','Исполнено':'b-green','Архив':'b-grey','На контроле':'b-blue','В работе':'b-yellow','Отозвано':'b-grey','Черновик':'b-grey','Согласовано прокурором':'b-green','Отказано':'b-red','Назначено':'b-blue','Принят':'b-green','Отказ':'b-red','Планируется':'b-grey','Выполнено':'b-green','Снято с контроля':'b-grey','Протест':'b-purple','Представление':'b-purple','Предостережение':'b-purple','Постановление':'b-purple','Обращение в суд':'b-purple','Надзорное производство':'b-grey','Проверка':'b-blue','Входящее':'b-blue','Исходящее':'b-grey'};
-  return `<span class="badge ${m[text]||'b-grey'}">${text}</span>`}
-function renderAll(){
-  renderGreet();renderStats();renderAttention();
-  renderReg();renderNp();renderChecks();renderCand();
-  renderPlan();renderTasks();renderDuty();renderStat();renderInfo();
-  if(me.admin)renderAdm();
+// --- Регистрация (старый блок) ---
+function makeDoc(){
+  var t=document.getElementById('dType').value, cat=document.getElementById('dCat').value, n=document.getElementById('dNum').value.trim();
+  var trg=document.getElementById('dTarget').value.trim(), l=document.getElementById('dLaw').value.trim(), txt=document.getElementById('dText').value.trim();
+  var s=document.getElementById('dSign').value, st=document.getElementById('dStatus').value;
+  if(!trg||!l){ alert('Заполните фигуранта и нарушенную норму'); return; }
+  if(n.indexOf('...')!==-1){ alert('Номер ещё формируется, подождите немного'); return; }
+  var regDate=new Date(), deadline=addDays(regDate, REVIEW_DAYS);
+  var regS=formatDate(regDate), dlS=formatDate(deadline);
+  var text = 'ПРОКУРАТУРА ТРАКТОРОЗАВОДСКОГО РАЙОНА г. ЧЕЛЯБИНСКА\n'+
+             'пр-кт Ленина, 15 | +7 (945) 342-65-73\n'+
+             '====================================================\n'+
+             t+' '+n+'\n'+
+             'Категория надзора: '+cat+'\n'+
+             'Дата регистрации: '+regS+'\n'+
+             'Срок рассмотрения (до): '+dlS+' ('+REVIEW_DAYS+' дней, ФЗ-59)\n'+
+             'Фигурант/организация: '+trg+'\n'+
+             'Нарушенная норма: '+l+'\n'+
+             'Суть: '+txt+'\n'+
+             'Статус: '+st+'\n'+
+             'Исполнитель (подписал): '+s;
+  document.getElementById('bOut').value=text;
+  document.getElementById('bCard').style.display='block';
+  document.getElementById('sendSt').style.display='none';
+  document.getElementById('sendErr').style.display='none';
+  post({action:'add', num:n, type:t, cat:cat, target:trg, law:l, sign:s, status:st, text:txt, date:regS, deadline:dlS})
+    .then(r=>r.json()).then(d=>{
+      if(d&&d.ok){ document.getElementById('sendSt').style.display='inline'; loadRegistry(); loadDashboard(); newCaseNumber(); document.getElementById('dTarget').value=''; document.getElementById('dLaw').value=''; document.getElementById('dText').value=''; }
+      else document.getElementById('sendErr').style.display='inline';
+    }).catch(()=>{ document.getElementById('sendErr').style.display='inline'; });
 }
 
-function renderGreet(){
-  const h=new Date().getHours();
-  const word=h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
-  const duty=db.duty.find(x=>x.date===todayStr());
-  $('greetCard').innerHTML=`<p style="font-size:17px;margin-bottom:6px">${word}, <b style="color:var(--gold)">${me.login}</b>!</p>
-   <p class="muted">Вы вошли как <b style="color:var(--txt)">${me.pos}</b>. ${me.npAll?'Вам доступны надзорные производства всего района.':'Вам доступны производства, где вы назначены исполнителем.'}</p>
-   ${duty?`<p style="margin-top:8px">🌙 Сегодня дежурит: <b style="color:var(--gold)">${duty.exec}</b>${duty.note?' — '+duty.note:''}</p>`:''}`;
-}
-function renderStats(){
-  const act=npVisible().filter(x=>NP_ACTIVE.includes(x.status));
-  const over=act.filter(x=>x.due&&new Date(x.due)<new Date());
-  const soon=act.filter(x=>x.due&&new Date(x.due)>=new Date()&&new Date(x.due)-new Date()<7*864e5);
-  const cit=db.cit.filter(x=>x.status==='В работе');
-  const task=me.npAll?db.tasks:db.tasks.filter(x=>x.exec===me.login);
-  const tOver=task.filter(x=>x.status==='В работе'&&x.due&&new Date(x.due)<new Date()).length;
-  const st=(n,l,c,go)=>`<div class="stat" onclick="tab(${go})"><div class="num ${c}">${n}</div><div class="lbl">${l}</div></div>`;
-  $('statgrid').innerHTML=st(act.length,'НП в производстве','','3')+st(over.length,'просрочено НП','red','3')
-   +st(soon.length,'срок истекает на неделе','red','3')+st(cit.length,'обращений в работе','','5')
-   +st(tOver,'просрочено поручений','red','10');
-}
-function attLine(title,subject,exec,due){
-  const cls=dueClass(due);
-  return `<div class="att-item ${cls}">${cls==='overdue'?'🔴':cls==='soon'?'🟡':'ℹ️'} <b>${title}</b> — ${subject}<br><span style="color:var(--grey)">Исполнитель: ${exec} · срок: ${fmt(due)}</span></div>`;
-}
-function renderAttention(){
-  let html='';
-  npVisible().forEach(x=>{if(x.due&&NP_ACTIVE.includes(x.status))html+=attLine(x.num,x.subject,x.exec,x.due)});
-  db.cit.forEach(x=>{if(x.status==='В работе'){const due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);html+=attLine('Обращение №'+x.id,x.subject,x.exec,due)}});
-  (me.npAll?db.tasks:db.tasks.filter(x=>x.exec===me.login)).forEach(x=>{
-    if(x.status==='В работе'&&x.due)html+=attLine('Поручение №'+x.id,x.text,x.exec,x.due)});
-  $('attention').innerHTML=html||`<div class="empty"><span class="big">✅</span>Просроченных и срочных записей нет. Все сроки под контролем.</div>`;
-}
-function renderReg(){
-  const q=($('regSearch').value||'').toLowerCase();
-  let h='<tr><th>№</th><th>Дата</th><th>Вид</th><th>Корреспондент</th><th>Содержание</th><th>Исп.</th><th>Срок</th><th>Статус</th>'+(canEdit(2)?'<th></th>':'')+'</tr>';
-  const list=db.reg.filter(x=>!q||[x.num,x.who,x.content].join(' ').toLowerCase().includes(q));
-  if(!list.length)h+=`<tr><td colspan="9"><div class="empty"><span class="big">📭</span>Записей нет. Зарегистрируйте первую корреспонденцию.</div></td></tr>`;
-  list.forEach(x=>{h+=`<tr class="${dueClass(x.due)}"><td>${x.num}</td><td>${fmt(x.date)}</td><td>${badge(x.kind)}</td><td>${x.who}</td><td>${x.content}</td><td>${x.exec}</td><td>${fmt(x.due)}</td><td>${badge(x.status)}</td>`
-   +(canEdit(2)?`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('reg',${x.id})">✕</button></td>`:'')+'</tr>'});
-  $('regTable').innerHTML=h;
-}
-function renderNp(){
-  $('npScopeNote').textContent=me.npAll?'Область видимости: все производства района.':'Область видимости: только производства, где вы исполнитель.';
-  const q=($('npSearch').value||'').toLowerCase();
-  let h='<tr><th>№</th><th>Дата рег.</th><th>Вид</th><th>Отрасль</th><th>Предмет</th><th>Исп.</th><th>Срок</th><th>Статус</th><th>Результат</th>'+(canEdit(3)?'<th></th>':'')+'</tr>';
-  const list=npVisible().filter(x=>!q||[x.num,x.subject,x.otr].join(' ').toLowerCase().includes(q));
-  if(!list.length)h+=`<tr><td colspan="10"><div class="empty"><span class="big">🗂️</span>Производств нет. Заведите первое через форму выше.</div></td></tr>`;
-  list.forEach(x=>{
-    h+=`<tr class="${dueClass(x.due)}"><td>${x.num}</td><td>${fmt(x.dateReg)}</td><td>${badge(x.vid)}</td><td>${x.otr}</td><td>${x.subject}</td><td>${x.exec}</td><td>${fmt(x.due)}</td>`
-     +(canEdit(3)?`<td><select onchange="updNp(${x.id},'status',this.value)">${NP_STATUS.map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select></td>`:`<td>${badge(x.status)}</td>`)
-     +`<td style="min-width:130px">${canEdit(3)?`<input value="${(x.result||'').replace(/"/g,'&quot;')}" onchange="updNp(${x.id},'result',this.value)" placeholder="итог">`:(x.result||'—')}</td>`
-     +(canEdit(3)?`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('np',${x.id})">✕</button></td>`:'')+'</tr>'});
-  $('npTable').innerHTML=h;
-}
-function renderChecks(){
-  let h='<tr><th>Организация / объект</th><th>Основание</th><th>Тип</th><th>Дата</th><th>Согласование</th><th>Ответственный</th>'+(canEdit(4)?'<th></th>':'')+'</tr>';
-  if(!db.checks.length)h+=`<tr><td colspan="7"><div class="empty"><span class="big">📅</span>График пуст. Запланируйте проверку через форму выше.</div></td></tr>`;
-  db.checks.forEach(x=>{h+=`<tr class="${dueClass(x.date)}"><td>${x.org}</td><td>${x.base||'—'}</td><td>${x.type}</td><td>${fmt(x.date)}</td><td>${badge(x.ok)}</td><td>${x.who}</td>`
-   +(canEdit(4)?`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('checks',${x.id})">✕</button></td>`:'')+'</tr>'});
-  $('checkTable').innerHTML=h;
-}
-function renderCit(){
-  const q=($('citSearch').value||'').toLowerCase();
-  let h='<tr><th>№</th><th>Дата</th><th>Заявитель</th><th>Способ</th><th>Существо</th><th>Исп.</th><th>Срок</th><th>Статус</th><th>Результат</th>'+(canEdit(5)?'<th></th>':'')+'</tr>';
-  const list=db.cit.filter(x=>!q||[x.fio,x.subject].join(' ').toLowerCase().includes(q));
-  if(!list.length)h+=`<tr><td colspan="10"><div class="empty"><span class="big">👥</span>Обращений нет. Зарегистрируйте первое через форму выше.</div></td></tr>`;
-  list.forEach(x=>{
-    const due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);
-    h+=`<tr class="${dueClass(due)}"><td>${x.id}</td><td>${fmt(x.date)}</td><td>${x.fio}</td><td>${x.way}</td><td>${x.subject}</td><td>${x.exec}</td><td>${fmt(due)}</td>`
-     +(canEdit(5)?`<td><select onchange="updRec('cit',${x.id},'status',this.value)">${['В работе','Отозвано','Исполнено'].map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select></td>`:`<td>${badge(x.status)}</td>`)
-     +`<td style="min-width:130px">${canEdit(5)?`<input value="${(x.result||'').replace(/"/g,'&quot;')}" onchange="updRec('cit',${x.id},'result',this.value)" placeholder="ответ">`:(x.result||'—')}</td>`
-     +(canEdit(5)?`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('cit',${x.id})">✕</button></td>`:'')+'</tr>'});
-  $('citTable').innerHTML=h;
-}
-function renderCand(){
-  let h='<tr><th>ФИО</th><th>Образование</th><th>Должность</th><th>Собеседование</th><th>Статус</th>'+(canEdit(7)?'<th></th>':'')+'</tr>';
-  if(!db.cand.length)h+=`<tr><td colspan="6"><div class="empty"><span class="big">🧑‍💼</span>Кандидатов нет.</div></td></tr>`;
-  db.cand.forEach(x=>{h+=`<tr class="${dueClass(x.date)}"><td>${x.fio}</td><td>${x.edu}</td><td>${x.pos}</td><td>${fmt(x.date)}</td>`
-   +(canEdit(7)?`<td><select onchange="updRec('cand',${x.id},'status',this.value)">${['Назначено','Принят','Отказ','Архив'].map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('cand',${x.id})">✕</button></td>`:`<td>${badge(x.status)}</td>`)+'</tr>'});
-  $('candTable').innerHTML=h;
-}
-function renderPlan(){
-  let h='<tr><th>Мероприятие</th><th>Срок</th><th>Ответственный</th><th>Статус</th>'+(canEdit(9)?'<th></th>':'')+'</tr>';
-  if(!db.plan.length)h+=`<tr><td colspan="5"><div class="empty"><span class="big">🗓️</span>План пуст. Внесите первое мероприятие.</div></td></tr>`;
-  [...db.plan].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(x=>{
-    h+=`<tr class="${dueClass(x.date)}"><td>${x.title}</td><td>${fmt(x.date)}</td><td>${x.exec}</td>`
-     +(canEdit(9)?`<td><select onchange="updRec('plan',${x.id},'status',this.value)">${['Планируется','В работе','Выполнено'].map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('plan',${x.id})">✕</button></td>`:`<td>${badge(x.status)}</td>`)+'</tr>'});
-  $('planTable').innerHTML=h;
-}
-function renderTasks(){
-  const list=me.npAll?db.tasks:[...db.tasks.filter(x=>x.exec===me.login)];
-  let h='<tr><th>№</th><th>Дата</th><th>Содержание</th><th>Кому</th><th>Срок</th><th>Статус</th><th>Отметка об исполнении</th>'+(canEdit(10)?'<th></th>':'')+'</tr>';
-  if(!list.length)h+=`<tr><td colspan="8"><div class="empty"><span class="big">📋</span>Поручений нет.</div></td></tr>`;
-  [...list].sort((a,b)=>(a.due||'').localeCompare(b.due||'')).forEach(x=>{
-    const rowCls=(x.status==='В работе'&&x.due)?dueClass(x.due):'';
-    h+=`<tr class="${rowCls}"><td>${x.id}</td><td>${fmt(x.date)}</td><td>${x.text}</td><td>${x.exec}</td><td>${fmt(x.due)}</td>`
-     +(canEdit(10)?`<td><select onchange="updRec('tasks',${x.id},'status',this.value)">${['В работе','Исполнено','Снято с контроля'].map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select></td>`
-       +`<td style="min-width:130px"><input value="${(x.result||'').replace(/"/g,'&quot;')}" onchange="updRec('tasks',${x.id},'result',this.value)" placeholder="как исполнено"></td>`
-       +`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('tasks',${x.id})">✕</button></td>`
-      :`<td>${badge(x.status)}</td><td>${x.result||'—'}</td>`)+'</tr>'});
-  $('taskTable').innerHTML=h;
-}
-function renderDuty(){
-  let h='<tr><th>Дата</th><th>Дежурный</th><th>Примечание</th>'+(canEdit(11)?'<th></th>':'')+'</tr>';
-  if(!db.duty.length)h+=`<tr><td colspan="4"><div class="empty"><span class="big">🌙</span>График пуст. Назначьте первого дежурного.</div></td></tr>`;
-  [...db.duty].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(x=>{
-    const isToday=x.date===todayStr();
-    h+=`<tr class="${isToday?'soon':''}"><td>${fmt(x.date)}${isToday?' <b style="color:var(--gold)">← сегодня</b>':''}</td><td>${x.exec}</td><td>${x.note||'—'}</td>`
-     +(canEdit(11)?`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('duty',${x.id})">✕</button></td>`:'')+'</tr>'});
-  $('dutyTable').innerHTML=h;
-}
-function renderStat(){
-  const acts=['Протест','Представление','Предостережение','Постановление','Обращение в суд','Проверка'];
-  let h='<tr><th>Вид акта</th><th>Всего</th><th>Исполнено</th><th>В работе</th></tr>';
-  acts.forEach(v=>{const arr=db.np.filter(x=>x.vid===v);
-    h+=`<tr><td>${v}</td><td>${arr.length}</td><td>${arr.filter(x=>x.status==='Исполнено').length}</td><td>${arr.filter(x=>NP_ACTIVE.includes(x.status)).length}</td></tr>`});
-  h+=`<tr style="font-weight:700"><td>Итого</td><td>${db.np.length}</td><td>${db.np.filter(x=>x.status==='Исполнено').length}</td><td>${db.np.filter(x=>NP_ACTIVE.includes(x.status)).length}</td></tr>`;
-  $('statActs').innerHTML=h;
-  const done=db.cit.filter(x=>x.status==='Исполнено');
-  const overCit=db.cit.filter(x=>x.status==='В работе'&&new Date(new Date(x.date).getTime()+x.days*864e5)<new Date()).length;
-  $('statGen').innerHTML=`<tr><th>Показатель</th><th>Значение</th></tr>
-   <tr><td>Обращений граждан зарегистрировано</td><td>${db.cit.length}</td></tr>
-   <tr><td>Рассмотрено (исполнено)</td><td>${done.length}</td></tr>
-   <tr><td>Просрочено сроков рассмотрения</td><td style="color:${overCit?'var(--red)':'inherit'}">${overCit}</td></tr>
-   <tr><td>Доля исполненных обращений</td><td>${db.cit.length?Math.round(done.length/db.cit.length*100):0}%</td></tr>
-   <tr><td>Поручений всего / исполнено</td><td>${db.tasks.length} / ${db.tasks.filter(x=>x.status==='Исполнено').length}</td></tr>`;
-  let he='<tr><th>Сотрудник</th><th>НП в работе</th><th>Просрочено НП</th><th>Обращений в работе</th><th>Поручений в работе</th></tr>';
-  users.forEach(u=>{
-    const npU=db.np.filter(x=>x.exec===u.login&&NP_ACTIVE.includes(x.status));
-    const ovU=npU.filter(x=>x.due&&new Date(x.due)<new Date()).length;
-    const cU=db.cit.filter(x=>x.exec===u.login&&x.status==='В работе').length;
-    const tU=db.tasks.filter(x=>x.exec===u.login&&x.status==='В работе').length;
-    he+=`<tr><td>${u.login}</td><td>${npU.length}</td><td style="color:${ovU?'var(--red)':'inherit'}">${ovU}</td><td>${cU}</td><td>${tU}</td></tr>`});
-  $('statExec').innerHTML=he;
-}
-function renderInfo(){
-  const i=db.info;
-  $('infoCard').innerHTML=`<h3>📞 Реквизиты прокуратуры</h3>
-   <p style="line-height:2">🏛 <b style="color:var(--txt)">${i.address}</b><br>
-   ☎️ Дежурная часть: <b style="color:var(--txt)">${i.phone}</b><br>
-   🛡 ${i.hot}<br>
-   🕘 Режим работы: <b style="color:var(--txt)">${i.hours}</b></p>`;
-  if(canEdit(13)){const e=$('infoEditCard');$('infAddr').value=i.address;$('infPhone').value=i.phone;$('infHot').value=i.hot;$('infHours').value=i.hours;e.style.display='block'}
+// --- Приборка ---
+function loadDashboard(){
+  var statsEl=document.getElementById('stats'), dash=document.getElementById('dashBody');
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{
+    var cases=data.cases||[], inWork=0, court=0, closed=0, overdue=0, soonRows=[];
+    for(var i=0;i<cases.length;i++){ var c=cases[i];
+      if(c.status==='Закрыто'||c.status==='Отказано в удовлетворении') closed++;
+      else if(c.status==='Передано в суд') court++;
+      else inWork++;
+      var dl=daysLeft(c.deadline);
+      if(dl!==null && dl<0 && c.status!=='Закрыто' && c.status!=='Отказано в удовлетворении') overdue++;
+      if(dl!==null && dl>=0 && dl<=7 && c.status!=='Закрыто' && c.status!=='Отказано в удовлетворении') soonRows.push(c);
+    }
+    statsEl.innerHTML =
+      '<div class="stat"><div class="num">'+cases.length+'</div><div class="lbl">Всего производств</div></div>'+
+      '<div class="stat"><div class="num">'+inWork+'</div><div class="lbl">В работе</div></div>'+
+      '<div class="stat"><div class="num">'+court+'</div><div class="lbl">Передано в суд</div></div>'+
+      '<div class="stat"><div class="num">'+closed+'</div><div class="lbl">Закрыто / отказано</div></div>'+
+      '<div class="stat"><div class="num red">'+overdue+'</div><div class="lbl">Просрочено</div></div>';
+    dash.innerHTML='';
+    if(soonRows.length===0){ dash.innerHTML='<tr><td colspan="5" class="muted">Дел с истекающим сроком нет</td></tr>'; return; }
+    for(var j=0;j<soonRows.length;j++){ var c2=soonRows[j], r=dash.insertRow(-1; r.insertCell(0).innerText=c2.num; r.insertCell(1).innerText=c2.target; r.insertCell(2).innerText=c2.cat||'—'; r.insertCell(3).innerText=c2.deadline||'—'; r.insertCell(4).innerText=c2.status; }
+  }).catch(()=>{ dash.innerHTML='<tr><td colspan="5" class="err">Ошибка загрузки</td></tr>'; });
 }
 
-/* ---------- CRUD ---------- */
-function addReg(){
-  const num=$('regNum').value.trim(),who=$('regWho').value.trim(),c=$('regContent').value.trim();
-  if(!num||!who||!c){toast('Заполните №, адресата и содержание',true);return}
-  db.reg.push({id:Date.now(),num,date:$('regDate').value||todayStr(),kind:$('regKind').value,who,content:c,exec:$('regExec').value,due:$('regDue').value,status:'На контроле'});
-  save();['regNum','regWho','regContent'].forEach(i=>$(i).value='');toast('Корреспонденция зарегистрирована');renderReg();renderStats();
+// --- Реестр ---
+function loadRegistry(){
+  var body=document.getElementById('tblBody'); body.innerHTML='<tr><td colspan="8" class="muted">Загрузка…</td></tr>';
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{
+    body.innerHTML=''; var cases=data.cases||[], q=norm(document.getElementById('fSearch').value), fs=document.getElementById('fStatus').value;
+    if(q||fs) cases=cases.filter(function(c){ var hay=norm((c.num||'')+' '+(c.target||'')+' '+(c.law||'')+' '+(c.text||'')); return (!q || hay.indexOf(q)!==-1) && (!fs || c.status===fs); });
+    if(cases.length===0){ body.innerHTML='<tr><td colspan="8" class="muted">Не найдено</td></tr>'; return; }
+    for(var i=0;i<cases.length;i++){
+      var c=cases[i], r=body.insertRow(-1);
+      r.insertCell(0).innerText=c.num; r.insertCell(1).innerText=c.target; r.insertCell(2).innerText=c.cat||'—'; r.insertCell(3).innerText=c.law; r.insertCell(4).innerText=c.sign;
+      var sel=document.createElement('select');
+      STATUSES.forEach(function(st){ var o=document.createElement('option'); o.text=st; if(st===c.status) o.selected=true; sel.add(o); });
+      if(currentUser && !currentUser.perms.editStatus) sel.disabled=true;
+      else { (function(cc){ sel.addEventListener('change', function(){ updateStatus(cc.num, sel.value); }); })(c); }
+      r.insertCell(5).appendChild(sel);
+      var dlCell=r.insertCell(6); dlCell.innerText=c.deadline||'—';
+      var dl=daysLeft(c.deadline);
+      if(dl!==null){
+        if(dl<0 && c.status!=='Закрыто' && c.status!=='Отказано в удовлетворении'){ r.className='overdue'; dlCell.innerText=dlCell.innerText+' (просрочено на '+Math.abs(dl)+' дн.)'; }
+        else if(dl<=7 && c.status!=='Закрыто' && c.status!=='Отказано в удовлетворении'){ r.className='soon'; dlCell.innerText=dlCell.innerText+' (осталось '+dl+' дн.)'; }
+      }
+      var td=r.insertCell(7); td.innerText=c.text; td.style.fontSize='12px'; td.style.maxWidth='240px';
+    }
+  }).catch(()=>{ body.innerHTML='<tr><td colspan="8" class="err">Ошибка</td></tr>'; });
 }
-function addNp(){
-  const s=$('npSubject').value.trim();
-  if(!s){toast('Укажите предмет производства',true);return}
-  db.seq.np++;const y=new Date().getFullYear();
-  db.np.push({id:Date.now(),num:`НП-${db.seq.np}/${y}`,dateReg:todayStr(),vid:$('npVid').value,otr:$('npOtr').value,subject:s,exec:$('npExec').value,due:$('npDue').value,status:$('npStatus').value,result:''});
-  save();$('npSubject').value='';toast('Производство зарегистрировано: НП-'+db.seq.np+'/'+y);renderNp();renderStats();
+function updateStatus(num,status){ if(!currentUser||!currentUser.perms.editStatus){ alert('Нет прав'); return; } post({action:'status', num:num, status:status}).catch(function(){}); }
+
+// --- Проверки ---
+function loadInspections(){ var body=document.getElementById('inspBody'); body.innerHTML='<tr><td colspan="5" class="muted">Загрузка…</td></tr>';
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{ body.innerHTML=''; var list=data.inspections||[]; if(list.length===0){ body.innerHTML='<tr><td colspan="5" class="muted">План пуст</td></tr>'; return; } list.forEach(function(ins){ (function(i){ body.appendChild(inspRow(i)); })(ins); }); }).catch(()=>{ body.innerHTML='<tr><td colspan="5" class="err">Ошибка</td></tr>'; }); }
+function inspRow(ins){ var r=document.createElement('tr'); r.dataset.id=String(ins.id||'');
+  var c1=r.insertCell(0), iOrg=document.createElement('input'); iOrg.type='text'; iOrg.value=ins.org||''; iOrg.dataset.f='org'; c1.appendChild(iOrg);
+  var c2=r.insertCell(1), iDays=document.createElement('input'); iDays.type='text'; iDays.value=ins.days||''; iDays.dataset.f='days'; c2.appendChild(iDays);
+  var c3=r.insertCell(2), sInsp=document.createElement('select'); sInsp.dataset.f='insp'; INSPECTORS.forEach(function(o){ var opt=document.createElement('option'); opt.value=o.short; opt.text=o.short+' ('+o.role+')'; if(o.short===(ins.inspector||'')) opt.selected=true; sInsp.add(opt); }); c3.appendChild(sInsp);
+  var c4=r.insertCell(3), sSt=document.createElement('select'); sSt.dataset.f='status'; INSP_STATUSES.forEach(function(st){ var opt=document.createElement('option'); opt.text=st; if(st===(ins.status||'Запланирована')) opt.selected=true; sSt.add(opt); }); c4.appendChild(sSt);
+  var c5=r.insertCell(4), bSave=document.createElement('button'); bSave.className='btn btn-b'; bSave.innerText='Сохранить'; bSave.addEventListener('click', function(){ inspSave(r); }); c5.appendChild(bSave);
+  var bDel=document.createElement('button'); bDel.className='btn btn-r'; bDel.innerText='✕'; bDel.style.marginLeft='6px'; bDel.addEventListener('click', function(){ inspDel(r); }); c5.appendChild(bDel);
+  return r;
 }
-function addCheck(){
-  if(!$('chOrg').value.trim()){toast('Укажите организацию',true);return}
-  db.checks.push({id:Date.now(),org:$('chOrg').value.trim(),base:$('chBase').value.trim(),type:$('chType').value,date:$('chDate').value,ok:$('chOk').value,who:me.login});
-  save();$('chOrg').value='';$('chBase').value='';toast('Проверка внесена в график');renderChecks();
+function addInsp(){ var org=document.getElementById('nOrg').value.trim(), days=document.getElementById('nDays').value.trim(), insp=document.getElementById('nInsp').value; if(!org){ alert('Укажите организацию'); return; } post({action:'insp_add', org:org, days:days||'—', inspector:insp, status:'Запланирована'}).then(r=>r.json()).then(d=>{ if(d&&d.ok){ document.getElementById('nOrg').value=''; document.getElementById('nDays').value=''; loadInspections(); } }); }
+function inspSave(row){ var get=function(f){ return row.querySelector('[data-f="'+f+'"]').value; }; post({action:'insp_update', id:row.dataset.id, org:get('org'), days:get('days'), inspector:get('insp'), status:get('status')}).then(r=>r.json()).then(d=>{ if(d&&d.ok) loadInspections(); else alert('Ошибка'); }); }
+function inspDel(row){ if(!confirm('Удалить?')) return; post({action:'insp_del', id:row.dataset.id}).then(r=>r.json()).then(d=>{ if(d&&d.ok) loadInspections(); else alert('Ошибка'); }); }
+
+// --- Кандидаты / Штат / Аудит ---
+function loadCandidates(){ var body=document.getElementById('candBody'); body.innerHTML='<tr><td colspan="8" class="muted">Загрузка…</td></tr>';
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{ body.innerHTML=''; var cands=data.candidates||[]; if(cands.length===0){ body.innerHTML='<tr><td colspan="8" class="muted">Нет кандидатов</td></tr>'; return; } cands.forEach(function(c){ var r=body.insertRow(-1); r.insertCell(0).innerText=c.fio; r.insertCell(1).innerText=c.position||'—'; r.insertCell(2).innerText=c.experience||'—'; r.insertCell(3).innerText=((c.passport_series||'')+(c.passport_number?' ' + c.passport_number:''))||'—'; r.insertCell(4).innerText=c.passport_issued_by||'—'; r.insertCell(5).innerText=c.passport_issue_date||'—'; var sel=document.createElement('select'); ['Ожидает','На собеседовании','Отклонён','Принят'].forEach(function(st){ var o=document.createElement('option'); o.text=st; if(st===(c.status||'Ожидает')) o.selected=true; sel.add(o); }); (function(cc){ sel.addEventListener('change', function(){ updateCandidateStatus(cc.fio, sel.value); }); })(c); r.insertCell(6).appendChild(sel); var ac=r.insertCell(7); if(c.status==='Принят'){ var btn=document.createElement('button'); btn.className='btn btn-b'; btn.innerText='Оформить в штат'; btn.addEventListener('click', function(){ hireCandidate(c.fio); }); ac.appendChild(btn); } else { ac.innerText='—'; } }); }).catch(()=>{ body.innerHTML='<tr><td colspan="8" class="err">Ошибка</td></tr>'; }); }
+function addCandidate(){ var fio=document.getElementById('cFio').value.trim(), pos=document.getElementById('cPos').value.trim(); if(!fio||!pos){ alert('Заполните ФИО и должность'); return; } var pSer=document.getElementById('cPassSer').value.trim(), pNum=document.getElementById('cPassNum').value.trim(); if(pSer && !/^\d{4}$/.test(pSer)){ alert('Серия — 4 цифры'); return; } if(pNum && !/^\d{6}$/.test(pNum)){ alert('Номер — 6 цифр'); return; } if((pSer&&!pNum)||(!pSer&&pNum)){ alert('Заполните оба поля паспорта или оставьте оба пустыми'); return; } post({action:'add_candidate', fio:fio, position:pos, experience:exp, status:'Ожидает', passport_series:pSer, passport_number:pNum, passport_issued_by:document.getElementById('cPassIss').value, passport_issue_date:document.getElementById('cPassDate').value, passport_code:document.getElementById('cPassCode').value}).then(r=>r.json()).then(d=>{ if(d&&d.ok){ clearCandidateForm(); loadCandidates(); } }); }
+function clearCandidateForm(){ document.getElementById('cFio').value=''; document.getElementById('cPos').value=''; document.getElementById('cExp').value=''; document.getElementById('cPassSer').value=''; document.getElementById('cPassNum').value=''; document.getElementById('cPassIss').value=''; document.getElementById('cPassDate').value=''; document.getElementById('cPassCode').value=''; }
+function updateCandidateStatus(fio,status){ post({action:'cand_status', fio:fio, status:status}).catch(function(){}); }
+function hireCandidate(fio){ if(!confirm('Оформить '+fio+' в штат?')) return; post({action:'hire', fio:fio}).then(r=>r.json()).then(d=>{ if(d&&d.ok){ alert('Оформлен'); loadCandidates(); loadStaff(); } }); }
+function loadStaff(){ var body=document.getElementById('staffBody'); body.innerHTML='<tr><td colspan="6" class="muted">Загрузка…</td></tr>';
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{ body.innerHTML=''; var staff=data.staff||[]; if(staff.length===0){ body.innerHTML='<tr><td colspan="6" class="muted">Штат пуст</td></tr>'; return; } staff.forEach(function(s){ var r=body.insertRow(-1); r.insertCell(0).innerText=s.fio; r.insertCell(1).innerText=s.position||'—'; r.insertCell(2).innerText=s.department||'—'; r.insertCell(3).innerText=s.status||'Активен'; r.insertCell(4).innerText=s.date||'—'; r.insertCell(5).innerText=((s.passport_series||'')+(s.passport_number?' ' + s.passport_number:''))||'—'; }); }).catch(()=>{ body.innerHTML='<tr><td colspan="6" class="err">Ошибка</td></tr>'; }); }
+function loadAudit(){ var body=document.getElementById('auditBody'); if(!currentUser||!currentUser.perms.audit){ body.innerHTML='<tr><td colspan="6" class="err">Доступ запрещён</td></tr>'; return; } body.innerHTML='<tr><td colspan="6" class="muted">Загрузка…</td></tr>';
+  fetch(SHEET_URL).then(r=>r.json()).then(data=>{ body.innerHTML=''; var staff=data.staff||[]; if(staff.length===0){ body.innerHTML='<tr><td colspan="6" class="muted">Нет данных</td></tr>'; return; } staff.forEach(function(s){ var r=body.insertRow(-1); r.insertCell(0).innerText=s.fio; r.insertCell(1).innerText=s.position||'—'; r.insertCell(2).innerText=s.experience||'—'; r.insertCell(3).innerText=s.disciplinary||'нет'; r.insertCell(4).innerText=s.status||'Активен'; var sel=document.createElement('select'); ['Активен','В отпуске','На больничном','В командировке','Уволен'].forEach(function(st){ var o=document.createElement('option'); o.text=st; if(st===(s.status||'Активен')) o.selected=true; sel.add(o); }); (function(cc){ sel.addEventListener('change', function(){ updateStaffStatusAudit(cc.fio, sel.value); }); })(s); r.insertCell(5).appendChild(sel); }); }).catch(()=>{ body.innerHTML='<tr><td colspan="6" class="err">Ошибка</td></tr>'; }); }
+function updateStaffStatusAudit(fio,status){ post({action:'staff_status', fio:fio, status:status}).catch(function(){}); }
+
+// ===== ПРИЁМНАЯ (новый блок) =====
+function fillExecutorsForCit(){
+  var opts=STAFF.map(function(u){ return '<option>'+u.short+'</option>'; }).join('');
+  var el=document.getElementById('citExec'); if(el){ el.innerHTML=opts; if(currentUser) el.value=currentUser.short; }
 }
 function addCit(){
-  if(!$('citFio').value.trim()||!$('citSubject').value.trim()){toast('Заполните ФИО и существо вопроса',true);return}
-  db.seq.cit++;
-  db.cit.push({id:db.seq.cit,fio:$('citFio').value.trim(),date:$('citDate').value||todayStr(),way:$('citWay').value,days:+$('citDays').value||30,subject:$('citSubject').value.trim(),exec:$('citExec').value,status:'В работе',result:''});
-  save();$('citFio').value='';$('citSubject').value='';toast('Обращение зарегистрировано');renderCit();renderStats();
+  var who=document.getElementById('citWho').value.trim(), way=document.getElementById('citWay').value, text=document.getElementById('citText').value.trim();
+  var days=parseInt(document.querySelector('input[name="citDays"]:checked').value,10);
+  var date=document.getElementById('citDate').value||formatDate(new Date());
+  var exec=document.getElementById('citExec').value||'—';
+  if(!who||!text){ alert('Заполните заявителя и существо вопроса'); return; }
+  var item={ id:Date.now(), who:who, way:way, date:date, days:days, exec:exec, text:text, status:'В работе' };
+  localCit.push(item);
+  // попытка отправить в Google Sheets
+  post({action:'cit_add', item:item}).catch(function(){}); // не ломает интерфейс при ошибке
+  renderCit();
+  makeCitBlank(item);
 }
-function addCand(){
-  if(!$('candFio').value.trim()){toast('Укажите ФИО кандидата',true);return}
-  db.cand.push({id:Date.now(),fio:$('candFio').value.trim(),edu:$('candEdu').value.trim(),pos:$('candPos').value,date:$('candDate').value,status:$('candStatus').value});
-  save();$('candFio').value='';$('candEdu').value='';toast('Кандидат добавлен');renderCand();
-}
-function addPlan(){
-  const t=$('planTitle').value.trim();
-  if(!t){toast('Укажите наименование мероприятия',true);return}
-  db.seq.plan++;
-  db.plan.push({id:Date.now(),num:db.seq.plan,title:t,date:$('planDate').value,exec:$('planExec').value,status:$('planStatus').value});
-  save();$('planTitle').value='';toast('Мероприятие внесено в план');renderPlan();
-}
-function addTask(){
-  const t=$('taskText').value.trim();
-  if(!t){toast('Укажите содержание поручения',true);return}
-  db.seq.task++;
-  db.tasks.push({id:db.seq.task,text:t,date:$('taskDate').value||todayStr(),exec:$('taskExec').value,due:$('taskDue').value,status:'В работе',result:''});
-  save();$('taskText').value='';toast('Поручение №'+db.seq.task+' поставлено на контроль');renderTasks();renderStats();
-}
-function addDuty(){
-  if(!$('dutyDate').value){toast('Укажите дату дежурства',true);return}
-  db.seq.duty++;
-  db.duty.push({id:Date.now(),date:$('dutyDate').value,exec:$('dutyExec').value,note:$('dutyNote').value.trim()});
-  save();$('dutyNote').value='';toast('Дежурный назначен');renderDuty();renderGreet();
-}
-function updNp(id,f,v){const x=db.np.find(n=>n.id===id);if(x){x[f]=v;save();renderNp();renderStats()}}
-function updRec(coll,id,f,v){const x=db[coll].find(n=>n.id===id);if(x){x[f]=v;save();renderAll()}}
-function saveInfo(){
-  db.info={address:$('infAddr').value.trim()||db.info.address,phone:$('infPhone').value.trim()||db.info.phone,
-    hot:$('infHot').value.trim()||db.info.hot,hours:$('infHours').value.trim()||db.info.hours};
-  save();renderInfo();toast('Реквизиты сохранены');
-}
-function delRec(coll,id){
-  if(!me.del){toast('У вас нет права удалять записи',true);return}
-  askConfirm('Запись будет удалена безвозвратно. Продолжить?',()=>{
-    db[coll]=db[coll].filter(x=>x.id!==id);save();renderAll();toast('Удалено');
+function renderCit(){
+  var q=norm(document.getElementById('citSearch').value), body=document.getElementById('citTable');
+  var list=localCit.filter(function(x){ return (!q || (x.who.toLowerCase()+' '+x.text.toLowerCase()).indexOf(q)!==-1); });
+  if(!list.length){ body.innerHTML='<tr><td colspan="7" class="muted">Нет записей</td></tr>'; return; }
+  body.innerHTML='';
+  list.forEach(function(x){
+    var due=addDays(new Date(x.date), x.days);
+    var r=body.insertRow(-1);
+    r.insertCell(0).innerText=x.id; r.insertCell(1).innerText=x.who; r.insertCell(2).innerText=x.way; r.insertCell(3).innerText=x.date; r.insertCell(4).innerText=formatDate(due); r.insertCell(5).innerText=x.exec;
+    var b=document.createElement('button'); b.className='btn btn-b'; b.innerText='Бланк'; b.onclick=function(){ makeCitBlank(x); }; r.insertCell(6).appendChild(b);
   });
 }
-function todayStr(){return new Date().toISOString().slice(0,10)}
+function makeCitBlank(item){
+  var y=new Date().getFullYear();
+  // простой локальный счётчик номеров
+  var max=0; localCit.forEach(function(x){ var m=String(x.id).match(/\d+/); if(m){ var v=parseInt(m,10); if(v>max) max=v; } });
+  var num='№ 74-п-'+ (max+1) +'/'+y;
+  var d=new Date(item.date); var due=addDays(d, item.days);
+  var text = 'ПРОКУРАТУРА ТРАКТОРОЗАВОДСКОГО РАЙОНА г. ЧЕЛЯБИНСКА\n'+
+             'пр-кт Ленина, 15 | +7 (945) 342-65-73\n'+
+             '====================================================\n'+
+             'ЗАЯВЛЕНИЕ (обращение гражданина) '+num+'\n'+
+             'Категория надзора: Обращения граждан\n'+
+             'Дата регистрации: '+formatDate(d)+'\n'+
+             'Срок рассмотрения (до): '+formatDate(due)+' ('+item.days+' дней, ФЗ-59)\n'+
+             'Способ обращения: '+item.way+'\n'+
+             'Существо вопроса: '+item.text+'\n'+
+             'Исполнитель (подписал): '+item.exec;
+  document.getElementById('citBlancText').value=text;
+  document.getElementById('citBlankCard').style.display='block';
+}
+function copyCitBlank(){
+  var t=document.getElementById('citBlancText'); t.select();
+  if(navigator.clipboard){ navigator.clipboard.writeText(t.value).then(function(){}); } else { document.execCommand('copy'); }
+}
 
-/* ---------- админ ---------- */
-function renderAdm(){
-  if(me.admin&&!$('admUser').options.length)
-    $('admUser').innerHTML=users.map((u,i)=>`<option value="${i}">${u.login} — ${u.pos}</option>`).join('');
-  const u=users[+$('admUser').value||0];
-  let h=`<label>ФИО</label><input id="adFio" value="${u.fio}">
-   <div class="row3"><div><label>Должность</label><input id="adPos" value="${u.pos}"></div>
-   <div><label>Новый код доступа</label><input id="adPass" placeholder="не меняется, если пусто"></div>
-   <div><label>Видимость НП</label><select id="adNpAll"><option value="1"${u.npAll?' selected':''}>Все производства района</option><option value="0"${u.npAll?'':' selected'}>Только свои</option></select></div></div>
-   <p style="margin:10px 0 6px"><b>Доступные разделы:</b></p>
-   <p>${Object.keys(TABS).map(i=>`<label style="display:inline-block;margin:0 14px 6px 0"><input type="checkbox" class="adTab" value="${i}" ${u.tabs.includes(+i)?'checked':''} style="width:auto;margin-right:4px"> ${TABS[i]}</label>`).join('')}</p>
-   <p style="margin:10px 0 6px"><b>Право создавать и редактировать:</b></p>
-   <p>${[2,3,4,5,7,9,10,11,13].map(i=>`<label style="display:inline-block;margin:0 14px 6px 0"><input type="checkbox" class="adEdit" value="${i}" ${u.edit.includes(i)?'checked':''} style="width:auto;margin-right:4px"> ${TABS[i]}</label>`).join('')}</p>
-   <p style="margin:12px 0">
-   <label style="display:inline-block;margin-right:18px"><input type="checkbox" id="adDel" ${u.del?'checked':''} style="width:auto;margin-right:4px"> удаление записей</label>
-   <label style="display:inline-block"><input type="checkbox" id="adAdmin" ${u.admin?'checked':''} style="width:auto;margin-right:4px"> администратор системы</label></p>
-   <button type="button" class="btn" style="width:auto" onclick="saveUser()">💾 Сохранить права</button>
-   <button type="button" class="btn btn-r" style="width:auto;margin-left:8px" onclick="delUser()">Удалить сотрудника</button>`;
-  $('admPanel').innerHTML=h;
+// --- Копирование бланка из блока «Регистрация» ---
+function copyTxt(){
+  var a=document.getElementById('bOut'); a.select();
+  if(navigator.clipboard){ navigator.clipboard.writeText(a.value).then(function(){ document.getElementById('cOk').style.display='inline'; }); }
+  else { document.execCommand('copy'); document.getElementById('cOk').style.display='inline'; }
 }
-function saveUser(){
-  const u=users[+$('admUser').value||0];
-  u.fio=$('adFio').value.trim()||u.fio;u.pos=$('adPos').value.trim()||u.pos;
-  if($('adPass').value.trim())u.pass=$('adPass').value.trim();
-  u.tabs=[...document.querySelectorAll('.adTab:checked')].map(x=>+x.value);
-  if(!u.tabs.length)u.tabs=[1];
-  if(!u.tabs.includes(1))u.tabs.unshift(1);
-  u.edit=[...document.querySelectorAll('.adEdit:checked')].map(x=>+x.value).filter(i=>u.tabs.includes(i));
-  u.npAll=$('adNpAll').value==='1';u.del=$('adDel').checked;u.admin=$('adAdmin').checked;
-  if(u.login===me.login){me=u;buildNav();renderSideUser()}
-  save();toast('Права сохранены');renderAll();
-}
-function delUser(){
-  const i=+$('admUser').value||0;
-  if(users[i].pos==='Прокурор района'){toast('Прокурора района удалить нельзя',true);return}
-  askConfirm('Удалить сотрудника '+users[i].login+'?',()=>{
-    users.splice(i,1);
-    $('admUser').innerHTML=users.map((u,j)=>`<option value="${j}">${u.login} — ${u.pos}</option>`).join('');
-    save();renderAdm();toast('Сотрудник удалён');
-  });
-}
-function addUser(){
-  const fio=$('newFio').value.trim(),login=$('newLogin').value.trim(),pos=$('newPos').value.trim(),pass=$('newPass').value.trim();
-  if(!fio||!login||!pos||!pass){toast('Заполните все поля',true);return}
-  if(users.some(u=>u.login.toLowerCase()===login.toLowerCase())){toast('Такой логин уже есть',true);return}
-  users.push({fio,login,pos,pass,tabs:[1],edit:[],del:false,npAll:false,admin:false});
-  save();['newFio','newLogin','newPos','newPass'].forEach(i=>$(i).value='');
-  $('admUser').innerHTML=users.map((u,j)=>`<option value="${j}">${u.login} — ${u.pos}</option>`).join('');
-  $('admUser').value=users.length-1;renderAdm();toast('Сотрудник добавлен. Настройте права.');
-}
+
 </script>
 </body>
 </html>
