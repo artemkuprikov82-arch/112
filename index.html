@@ -225,6 +225,34 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <input id="npSearch" placeholder="🔍 поиск по предмету или номеру…" oninput="renderNp()">
         <div style="overflow-x:auto"><table id="npTable"></table></div>
       </div>
+      <div class="card" id="actCard" style="display:none">
+        <h3>📌 Данные акта по производству</h3>
+        <p class="muted" style="margin-bottom:8px">Выберите производство — форма подгрузит сохранённые данные акта.</p>
+        <select id="actNp" onchange="loadActForm()"></select>
+        <div class="row2">
+          <div><label>Дата составления акта</label><input type="date" id="actDate"></div>
+          <div><label>Время составления</label><input type="time" id="actTime"></div>
+        </div>
+        <label>Место составления (адрес, кабинет)</label><input id="actPlace" placeholder="напр. г. Челябинск, ул. Ленина, 8, каб. 3">
+        <div class="row2">
+          <div><label>ФИО лица, допустившего нарушение</label><input id="actPerson" placeholder="ФИО полностью"></div>
+          <div><label>Должность / организация</label><input id="actPos" placeholder="напр. директор МУП «Водоканал»"></div>
+        </div>
+        <label>Присутствовали при составлении (ФИО через запятую)</label><input id="actWitness" placeholder="свидетели, понятые, представители">
+        <label>Характер нарушения (что именно нарушено)</label><textarea id="actViolation" rows="2" placeholder="конкретное деяние, период, обстоятельства"></textarea>
+        <div class="row2">
+          <div><label>Нарушенная норма (статья, пункт, акт)</label><input id="actNorm" placeholder="напр. ст. 12 ФЗ № 44-ФЗ, п. 2 ч. 1 ст. 14"></div>
+          <div><label>Способ обнаружения</label><select id="actWay"><option>Проверка</option><option>Обращение гражданина</option><option>Материалы следствия</option><option>Сообщения СМИ</option><option>Иное</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label>Составил (акт)</label><input id="actBy" placeholder="ФИО с инициалами"></div>
+          <div><label>Требуется ли акт реагирования</label><select id="actNeed"><option>Определить позже</option><option>Да — протест</option><option>Да — представление</option><option>Да — предостережение</option><option>Да — постановление</option><option>Да — обращение в суд</option><option>Нет — разъяснение</option></select></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn" style="width:auto" onclick="saveAct()">💾 Сохранить данные акта</button>
+          <button type="button" class="btn btn-g" style="width:auto" onclick="clearAct()">Очистить форму</button>
+        </div>
+      </div>
       <div class="card">
         <h3>📝 Генератор актов и документов (бланки)</h3>
         <div class="row2">
@@ -669,6 +697,7 @@ function tab(i){
   Object.values(EDIT_LABEL).forEach(id=>{const el=$(id);if(el)el.style.display='none'});
   if(formId&&me.edit.includes(i))$(formId).style.display='block';
   if(i===13&&$('infoEditCard'))$('infoEditCard').style.display=canEdit(13)?'block':'none';
+  if(i===3&&$('actCard'))$('actCard').style.display='block';
   fillExecutors();renderAll();
 }
 const canEdit=t=>me.edit.includes(t);
@@ -690,7 +719,7 @@ function renderAll(){
   renderPlan();renderTasks();renderDuty();renderStat();renderInfo();
   if(me.admin)renderAdm();
   renderOverdue();renderLog();addExportButtons();
-  fillDocNp();renderQuiz();renderCalendar();
+  fillDocNp();fillActNp();renderQuiz();renderCalendar();
   renderSync();
 }
 
@@ -946,6 +975,46 @@ function delRec(coll,id){
 }
 function todayStr(){return new Date().toISOString().slice(0,10)}
 
+/* ---------- данные акта по производству ---------- */
+function fillActNp(){
+  const el=$('actNp');if(!el)return;
+  const v=el.value;const list=npVisible();
+  el.innerHTML=(list.length?list.map(x=>`<option value="${x.id}">${esc(x.num)} — ${esc(x.subject).slice(0,60)}</option>`).join('')
+    :'<option value="">— производств нет —</option>');
+  if(v&&list.some(x=>String(x.id)===v))el.value=v;
+  loadActForm();
+}
+function loadActForm(){
+  const x=db.np.find(n=>String(n.id)===String($('actNp').value));
+  if(!x)return;
+  const a=x.act||{};
+  $('actDate').value=a.date||'';
+  $('actTime').value=a.time||'';
+  $('actPlace').value=a.place||'';
+  $('actPerson').value=a.person||'';
+  $('actPos').value=a.pos||'';
+  $('actWitness').value=a.witness||'';
+  $('actViolation').value=a.violation||'';
+  $('actNorm').value=a.norm||'';
+  $('actWay').value=a.way||'Проверка';
+  $('actBy').value=a.by||'';
+  $('actNeed').value=a.need||'Определить позже';
+}
+function saveAct(){
+  const x=db.np.find(n=>String(n.id)===String($('actNp').value));
+  if(!x){toast('Выберите производство в списке',true);return}
+  x.act={date:$('actDate').value,time:$('actTime').value,place:$('actPlace').value.trim(),
+    person:$('actPerson').value.trim(),pos:$('actPos').value.trim(),witness:$('actWitness').value.trim(),
+    violation:$('actViolation').value.trim(),norm:$('actNorm').value.trim(),way:$('actWay').value,
+    by:$('actBy').value.trim()||me.login,need:$('actNeed').value};
+  logAct('Заполнены данные акта по производству '+x.num);
+  save();toast('Данные акта сохранены для '+x.num);
+}
+function clearAct(){
+  ['actDate','actTime','actPlace','actPerson','actPos','actWitness','actViolation','actNorm','actBy'].forEach(i=>$(i).value='');
+  $('actWay').value='Проверка';$('actNeed').value='Определить позже';
+}
+
 /* ---------- журнал событий ---------- */
 function logAct(text){
   if(!Array.isArray(db.log))db.log=[];
@@ -1028,6 +1097,15 @@ function printNp(id){
   const x=db.np.find(n=>n.id===id);if(!x)return;
   const items=CHK_TPL[x.vid]||[];const st=db.chk[id]||[];
   const chkRows=items.map((it,i)=>`<p>${st[i]?'☑':'☐'} ${esc(it)}</p>`).join('');
+  const actHtml=(x.act&&(x.act.person||x.act.violation||x.act.date))?`<h4>Данные акта</h4>
+   <p><b>Дата и время составления:</b> ${fmt(x.act.date)} ${x.act.time||''}</p>
+   ${x.act.place?`<p><b>Место:</b> ${esc(x.act.place)}</p>`:''}
+   ${x.act.person?`<p><b>Лицо, допустившее нарушение:</b> ${esc(x.act.person)}${x.act.pos?', '+esc(x.act.pos):''}</p>`:''}
+   ${x.act.witness?`<p><b>Присутствовали:</b> ${esc(x.act.witness)}</p>`:''}
+   ${x.act.violation?`<p><b>Характер нарушения:</b> ${esc(x.act.violation)}</p>`:''}
+   ${x.act.norm?`<p><b>Нарушенная норма:</b> ${esc(x.act.norm)}</p>`:''}
+   ${x.act.by?`<p><b>Составил:</b> ${esc(x.act.by)} · <b>Способ обнаружения:</b> ${esc(x.act.way||'—')}</p>`:''}
+   ${x.act.need&&x.act.need!=='Определить позже'?`<p><b>Акт реагирования:</b> ${esc(x.act.need)}</p>`:''}`:'';
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(x.num)}</title>
    <style>body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.6;max-width:700px;margin:24px auto;color:#000}
    h4{text-align:center;margin:6px 0 16px}p{margin:8px 0}</style></head><body>
@@ -1040,6 +1118,7 @@ function printNp(id){
    <p><b>Исполнитель:</b> ${esc(x.exec)}</p>
    <p><b>Срок:</b> ${fmt(x.due)} · <b>Статус:</b> ${esc(x.status)}</p>
    ${x.result?`<p><b>Результат:</b> ${esc(x.result)}</p>`:''}
+   ${actHtml}
    ${items.length?`<h4>Чек-лист</h4>${chkRows}`:''}
    <p style="margin-top:50px">Исполнитель: ____________________ / ${esc(x.exec)}/</p>
    <p>«___» ____________ 20___ г.</p>
@@ -1075,6 +1154,8 @@ function buildDocHtml(){
   const num=(x?x.num:$('docNum').value.trim())||'№ ____';
   const subj=(x?x.subject:$('docSubj').value.trim())||'______________';
   const type=$('docType').value;
+  const act=x&&x.act?x.act:null;
+  const actLine=act?`<p><b>Сведения из акта:</b> ${fmt(act.date)}${act.time?', '+act.time:''}${act.place?', место: '+esc(act.place):''}${act.person?`; лицо — ${esc(act.person)}${act.pos?' ('+esc(act.pos)+')':''}`:''}${act.witness?`; присутствовали: ${esc(act.witness)}`:''}${act.norm?`; нарушена ${esc(act.norm)}`:''}.</p>`:'';
   const who='Руководителю (наименование органа, должность, ФИО)';
   const head=orgHeader();
   const sign=`<p class="sign">Прокурор Тракторозаводского района<br>г. Челябинска<br>советник юстиции</p>
@@ -1090,6 +1171,7 @@ function buildDocHtml(){
 <p>Предлагаю уведомить прокуратуру района о результатах рассмотрения протеста в течение 10 дней со дня его поступления (ч. 2 ст. 23 Федерального закона «О прокуратуре Российской Федерации»).</p>`},
 'Представление':{to:who,sub:'об устранении нарушений закона',body:`
 <p>Проведённой проверкой по надзорному производству ${esc(num)} (${esc(subj)}) установлены нарушения закона: ______________.</p>
+${actLine}
 <p>Причинами нарушений явились: ______________.</p>
 <p>На основании изложенного, руководствуясь ст. 24 Федерального закона «О прокуратуре Российской Федерации», внося представление, требую:</p>
 <p>1) устранить выявленные нарушения закона;<br>
@@ -1101,6 +1183,7 @@ function buildDocHtml(){
 <p>Разъясняю право обжаловать настоящее предостережение в порядке, установленном законом.</p>`},
 'Постановление':{to:'(в уполномоченный орган / должностному лицу, правомочному рассматривать дело)',sub:'о возбуждении дела об административном правонарушении',body:`
 <p>Прокурор района, рассмотрев материалы надзорного производства ${esc(num)} (${esc(subj)}),</p>
+${actLine}
 <p><b>УСТАНОВИЛ:</b> ______________ — признаки правонарушения, предусмотренного ст. ______ КоАП РФ.</p>
 <p>Руководствуясь ст. 28 Федерального закона «О прокуратуре Российской Федерации», ст. 28.4 КоАП РФ,</p>
 <p style="text-align:center"><b>ПОСТАНОВИЛ:</b></p>
@@ -1110,6 +1193,7 @@ function buildDocHtml(){
 <p style="text-align:center"><b>(ИСКОВОЕ ЗАЯВЛЕНИЕ / АДМИНИСТРАТИВНОЕ ИСКОВОЕ ЗАЯВЛЕНИЕ)</b></p>
 <p>в защиту прав неопределённого круга лиц / по надзорному производству ${esc(num)}</p>
 <p><b>Предмет обращения:</b> ${esc(subj)}</p>
+${actLine}
 <p><b>Фактические обстоятельства:</b> ______________.</p>
 <p><b>Нормативное обоснование:</b> ст. ______ ______.</p>
 <p>На основании изложенного, руководствуясь ст. 45 ГПК РФ (ст. 39 КАС РФ),</p>
