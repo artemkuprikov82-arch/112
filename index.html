@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Прокуратура Тракторозаводского района</title>
 <style>
-:root{
-  --bg:#15171a; --panel:#1f2226; --panel2:#121417; --line:#34383e;
-  --gold:#b8963e; --blue:#64748b; --green:#3f7d4e; --red:#a83232; --grey:#9aa3ad; --txt:#e4e6e9;
-}
+:root{--bg:#15171a;--panel:#1f2226;--panel2:#121417;--line:#34383e;--gold:#b8963e;--blue:#64748b;--green:#3f7d4e;--red:#a83232;--grey:#9aa3ad;--txt:#e4e6e9}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Times New Roman',Times,serif;background:linear-gradient(180deg,#1a1d21 0%,var(--bg) 100%);color:var(--txt);min-height:100vh}
 h2,h3{color:var(--gold);margin-bottom:10px;font-weight:700;letter-spacing:.05em}
@@ -19,18 +16,17 @@ label{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.
 .btn:hover{opacity:.88}
 .btn-g{background:#33373d;color:#fff;width:auto}
 .btn-r{background:#6e2222;color:#fff;width:auto}
-#loginBox{max-width:380px;margin:8vh auto;padding:28px;background:var(--panel);border-top:3px double var(--gold);border-radius:4px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-#loginBox h2{font-size:24px}
+#loginBox{max-width:400px;margin:8vh auto;padding:28px;background:var(--panel);border-top:3px double var(--gold);border-radius:4px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .hint{color:var(--grey);font-size:12px;margin-top:10px;line-height:1.5}
 #shell{display:flex;min-height:100vh}
-#side{width:240px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;position:sticky;top:0;height:100vh;flex-shrink:0;overflow-y:auto}
-.logo{font-size:16px;font-weight:700;color:var(--gold);padding:6px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:12px;text-transform:uppercase}
+#side{width:250px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;position:sticky;top:0;height:100vh;flex-shrink:0;overflow-y:auto}
+.logo{font-size:14px;font-weight:700;color:var(--gold);padding:6px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:12px;text-transform:uppercase}
 .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;font-size:14px;margin-bottom:3px;border-left:3px solid transparent}
 .nav-item:hover{background:#282c32}
 .nav-item.active{background:#2b2f35;color:#fff;font-weight:700;border-left:3px solid var(--gold)}
 #sideUser{margin-top:auto;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:10px;font-size:12px;line-height:1.5}
 #sideUser b{color:var(--gold)}
-#main{flex:1;padding:18px 22px;max-width:1050px}
+#main{flex:1;padding:18px 22px;max-width:1080px}
 #mainHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
 #mainHead h2{margin:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
@@ -56,55 +52,38 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
 .att-item.overdue{border-left:4px solid var(--red)}
 .att-item.soon{border-left:4px solid var(--gold)}
 .empty{color:var(--grey);text-align:center;padding:26px 10px;font-size:14px}
-.empty .big{font-size:30px;display:block;margin-bottom:8px;filter:grayscale(40%)}
+.empty .big{font-size:30px;display:block;margin-bottom:8px}
 .overdue-banner{background:rgba(168,50,50,.18);border:1px solid var(--red);border-radius:4px;padding:14px 16px;margin-bottom:16px;font-size:14px;cursor:pointer}
 .overdue-banner:hover{border-color:#ff8a8a}
 .overdue-banner b{color:#ff8a8a}
-@media print{
-  #side,#mainHead,#toast,#modalWrap,#chkModalWrap,.expBtn,.btn{display:none!important}
-  body{background:#fff;color:#000}
-  .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
-  th{color:#000;background:#eee}
-  td{color:#000;border-color:#999}
-  .muted{color:#444}
-}
+@media print{#side,#mainHead,#toast,#modalWrap,#chkModalWrap,.expBtn,.btn{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #999;box-shadow:none;break-inside:avoid}th{color:#000;background:#eee}td{color:#000;border-color:#999}.muted{color:#444}}
 .chk-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
 .chk-item input{width:auto;margin:0}
-.chk-item:hover{background:rgba(184,150,62,.05)}
 #chkModalWrap{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:95}
 #chkModal{background:var(--panel);border:1px solid var(--line);border-top:3px double var(--gold);border-radius:4px;padding:20px;max-width:520px;width:92%;max-height:85vh;overflow-y:auto}
 .blank-preview{background:#fff;color:#000;font-family:'Times New Roman',Times,serif;font-size:14pt;line-height:1.6;padding:26px 30px;border-radius:3px;min-height:320px;max-height:600px;overflow-y:auto}
-.blank-preview table{border-collapse:collapse;width:100%}
-.blank-preview td{border:none;padding:0}
+.blank-preview table{border-collapse:collapse;width:100%}.blank-preview td{border:none;padding:0}
 .blank-preview .stamp{font-size:11pt;line-height:1.35;text-align:left}
 .blank-preview .addr{font-size:12pt;text-align:right}
 .blank-preview .ref{font-size:11pt}
-.blank-preview .doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px;letter-spacing:.04em}
+.blank-preview .doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}
 .blank-preview .sign{margin-top:44px}
 .blank-preview .foot{font-size:10pt;color:#333}
-#toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#fff;padding:12px 20px;border-radius:4px;font-weight:700;display:none;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#fff;padding:12px 20px;border-radius:4px;font-weight:700;display:none;z-index:100}
 #toast.errT{background:var(--red)}
 #modalWrap{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:90}
 #modal{background:var(--panel);border:1px solid var(--line);border-top:3px double var(--gold);border-radius:4px;padding:22px;max-width:380px;width:90%;text-align:center}
 #modal p{margin:12px 0 18px;line-height:1.5}
 #modal .btns{display:flex;gap:10px;justify-content:center}
 #modal .btn{width:auto;min-width:110px}
-@media(max-width:820px){
-  #shell{flex-direction:column}
-  #side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
-  .logo{border:none;margin:0;padding:0 10px}
-  .nav-item{padding:8px 10px;font-size:13px}
-  #sideUser{margin:0;width:100%}
-  #main{padding:14px}
-  .row2,.row3{flex-direction:column;gap:0}
-}
+@media(max-width:820px){#shell{flex-direction:column}#side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{border:none;margin:0;padding:0 10px}#main{padding:14px}.row2,.row3{flex-direction:column;gap:0}}
 </style>
 </head>
 <body>
 
 <div id="loginBox">
-  <h2>⚖️ АИС «Надзор»</h2>
-  <p class="muted" style="margin:6px 0 16px">Прокуратура Тракторозаводского района г. Челябинска</p>
+  <h2>⚖️ Прокуратура Тракторозаводского района</h2>
+  <p class="muted" style="margin:6px 0 16px">г. Челябинск</p>
   <input type="text" id="uName" placeholder="ФИО с инициалами или должность" autocomplete="off">
   <input type="password" id="uPass" placeholder="Код доступа">
   <button type="button" class="btn" onclick="login()">Войти</button>
@@ -114,16 +93,14 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
 
 <div id="shell" style="display:none">
   <aside id="side">
-    <div class="logo">⚖️ АИС «Надзор»</div>
+    <div class="logo">⚖️ Прокуратура Тракторозаводского района</div>
     <div id="nav"></div>
     <div id="sideUser"></div>
     <button type="button" class="btn btn-g" style="margin-top:10px" onclick="logout()">Выйти</button>
   </aside>
-
   <main id="main">
     <div id="mainHead"><h2 id="tabTitle"></h2><span class="muted" id="todayLine"></span></div>
 
-    <!-- 1. Приборка -->
     <section id="s1">
       <div class="card" id="greetCard"><p>Загрузка…</p></div>
       <div class="statgrid" id="statgrid"></div>
@@ -132,13 +109,10 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       <div class="card"><h3>🗓️ Контрольные сроки: ближайшие 14 дней</h3><div id="calBox"></div></div>
       <div class="card"><h3>🗒️ Последние события</h3><div id="logList"></div></div>
       <div class="card"><h3>🕘 График личного приёма</h3>
-        <p class="muted" style="line-height:1.7">Приём граждан: <b style="color:var(--txt)">вторник и четверг, 14:00–18:00, каб. 12</b>.<br>
-        Приём прокурором района: <b style="color:var(--txt)">первая среда месяца, 10:00–13:00</b>.<br>
-        Экстренный приём по неотложным вопросам — ежедневно в рабочее время.</p>
+        <p class="muted" style="line-height:1.7">Приём граждан: <b style="color:var(--txt)">вторник и четверг, 14:00–18:00, каб. 12</b>.<br>Приём прокурором района: <b style="color:var(--txt)">первая среда месяца, 10:00–13:00</b>.<br>Экстренный приём по неотложным вопросам — ежедневно в рабочее время.</p>
       </div>
     </section>
 
-    <!-- 2. Регистрация -->
     <section id="s2" style="display:none">
       <div class="card" id="regFormCard" style="display:none">
         <h3>➕ Зарегистрировать корреспонденцию</h3>
@@ -155,38 +129,21 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
         </div>
         <button type="button" class="btn" onclick="addReg()">Зарегистрировать</button>
       </div>
-      <div class="card">
-        <h3>📨 Журнал корреспонденции</h3>
+      <div class="card"><h3>📨 Журнал корреспонденции</h3>
         <input id="regSearch" placeholder="🔍 поиск по номеру, адресату, содержанию…" oninput="renderReg()">
         <div style="overflow-x:auto"><table id="regTable"></table></div>
       </div>
     </section>
 
-    <!-- 3. Надзорные производства -->
     <section id="s3" style="display:none">
       <div class="card" id="npFormCard" style="display:none">
         <h3>➕ Завести надзорное производство</h3>
-        <div class="row3">
-          <div><label>Отрасль надзора</label>
-            <select id="npOtr" onchange="npAutoDue();autoSetExec()">
-              <option>Исполнение законов, соблюдение прав и свобод человека</option>
-              <option>Законность правовых актов ОМСУ</option>
-              <option>Противодействие коррупции</option>
-              <option>Надзор за следствием и дознанием</option>
-              <option>Исполнение законов о несовершеннолетних</option>
-              <option>Исполнение законов при эксплуатации транспортных средств</option>
-              <option>Прокурорский надзор в сфере экономики</option>
-            </select></div>
-          <div><label>Вид производства / акта</label>
-            <select id="npVid" onchange="npAutoDue()">
-              <option>Надзорное производство</option>
-              <option>Проверка</option>
-              <option>Протест</option>
-              <option>Представление</option>
-              <option>Предостережение</option>
-              <option>Постановление</option>
-              <option>Обращение в суд</option>
-            </select></div>
+        <div class="row2">
+          <div><label>Отрасль надзора</label><select id="npOtr" onchange="npAutoDue();autoSetExec()"></select></div>
+          <div><label>Вид производства</label><select id="npVid" onchange="npAutoDue()"></select></div>
+        </div>
+        <div class="row2">
+          <div><label>Акт реагирования (при наличии)</label><select id="npAct" onchange="npAutoDue()"></select></div>
           <div><label>Исполнитель</label><select id="npExec"></select></div>
         </div>
         <label>Предмет (кратко)</label><input id="npSubject" placeholder="существо вопроса, объект, основание">
@@ -199,7 +156,7 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       <div class="card">
         <h3>🗂️ Надзорные производства</h3>
         <p class="muted" id="npScopeNote" style="margin-bottom:8px"></p>
-        <input id="npSearch" placeholder="🔍 поиск по предмету или номеру…" oninput="renderNp()">
+        <input id="npSearch" placeholder="🔍 поиск по предмету, номеру или отрасли…" oninput="renderNp()">
         <div style="overflow-x:auto"><table id="npTable"></table></div>
       </div>
       <div class="card" id="actCard" style="display:none">
@@ -214,15 +171,15 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
           <div><label>ФИО лица, допустившего нарушение</label><input id="actPerson" placeholder="ФИО полностью"></div>
           <div><label>Должность / организация</label><input id="actOrg" placeholder="напр. директор МУП «Водоканал»"></div>
         </div>
-        <label>Присутствовали при составлении (ФИО через запятую)</label><input id="actWitness" placeholder="свидетели, понятые, представители">
-        <label>Характер нарушения (что именно нарушено)</label><textarea id="actViolation" rows="2" placeholder="конкретное деяние, период, обстоятельства"></textarea>
+        <label>Присутствовали при составлении (ФИО через запятую)</label><input id="actWitness">
+        <label>Характер нарушения (что именно нарушено)</label><textarea id="actViolation" rows="2"></textarea>
         <div class="row2">
           <div><label>Нарушенная норма (статья, пункт, акт)</label><input id="actNorm" placeholder="напр. ст. 12 ФЗ № 44-ФЗ"></div>
           <div><label>Способ обнаружения</label><select id="actWay"><option>Проверка</option><option>Обращение гражданина</option><option>Материалы следствия</option><option>Сообщения СМИ</option><option>Иное</option></select></div>
         </div>
         <div class="row2">
           <div><label>Составил (акт)</label><input id="actBy" placeholder="ФИО с инициалами"></div>
-          <div><label>Требуется ли акт реагирования</label><select id="actNeed"><option>Определить позже</option><option>Да — протест</option><option>Да — представление</option><option>Да — предостережение</option><option>Да — постановление</option><option>Да — обращение в суд</option><option>Нет — разъяснение</option></select></div>
+          <div><label>Требуется ли акт реагирования</label><select id="actNeed"></select></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button type="button" class="btn" style="width:auto" onclick="saveAct()">💾 Сохранить данные акта</button>
@@ -233,10 +190,7 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
         <h3>📝 Генератор актов и документов (бланки)</h3>
         <div class="row2">
           <div><label>Производство (необязательно)</label><select id="docNp" onchange="docPick()"></select></div>
-          <div><label>Тип документа</label><select id="docType" onchange="genDoc()">
-            <option>Протест</option><option>Представление</option><option>Предостережение</option>
-            <option>Постановление</option><option>Обращение в суд</option><option>Ходатайство о приобщении доказательств</option>
-          </select></div>
+          <div><label>Тип документа</label><select id="docType" onchange="genDoc()"></select></div>
         </div>
         <div class="row3">
           <div><label>Номер производства (вручную)</label><input id="docNum" placeholder="напр. НП-1/2026"></div>
@@ -249,11 +203,10 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
           <button type="button" class="btn btn-g" style="width:auto" onclick="printDoc()">🖨 Печать бланка</button>
         </div>
         <div class="blank-preview" id="docPreview" contenteditable="true"></div>
-        <p class="hint">Бланк можно править прямо в поле, затем скачать в Word или распечатать. Пропуски «ст. ____» заполняйте самостоятельно.</p>
+        <p class="hint">Бланк можно править прямо в поле, затем скачать в Word или распечатать.</p>
       </div>
     </section>
 
-    <!-- 4. Проверки -->
     <section id="s4" style="display:none">
       <div class="card" id="checkFormCard" style="display:none">
         <h3>➕ Планирование проверки</h3>
@@ -269,7 +222,6 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       <div class="card"><h3>📅 График проверок</h3><div style="overflow-x:auto"><table id="checkTable"></table></div></div>
     </section>
 
-    <!-- 5. Приёмная -->
     <section id="s5" style="display:none">
       <div class="card" id="citFormCard" style="display:none">
         <h3>➕ Обращение гражданина</h3>
@@ -286,31 +238,44 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
         <button type="button" class="btn" onclick="addCit()">Зарегистрировать</button>
         <p class="hint">Общий срок — 30 дней, без дополнительной проверки — 15 дней (ст. 10 ФЗ «О прокуратуре РФ»).</p>
       </div>
-      <div class="card">
-        <h3>👥 Обращения граждан</h3>
+      <div class="card"><h3>👥 Обращения граждан</h3>
         <input id="citSearch" placeholder="🔍 поиск по ФИО или существу…" oninput="renderCit()">
         <div style="overflow-x:auto"><table id="citTable"></table></div>
       </div>
     </section>
 
-    <!-- 6. Правовая база -->
     <section id="s6" style="display:none">
-      <div class="card"><h3>📖 Основные нормативные акты</h3>
-        <ul style="margin-left:18px;line-height:2">
-          <li>ФЗ «О прокуратуре Российской Федерации» от 17.01.1992 № 2202-1</li>
-          <li>Приказ Генпрокурора РФ от 30.01.2013 № 45 (Инструкция по рассмотрению обращений)</li>
-          <li>Приказ Генпрокурора РФ от 07.12.2007 № 195 «Об организации прокурорского надзора…»</li>
-          <li>ФЗ № 59-ФЗ «О порядке рассмотрения обращений граждан РФ»</li>
-          <li>УК РФ, КоАП РФ, ГК РФ, АПК РФ, КАС РФ</li>
+      <div class="card"><h3>📖 Федеральные законы</h3>
+        <ul style="margin-left:18px;line-height:1.9">
+          <li><b>ФЗ от 17.01.1992 № 2202-1 «О прокуратуре РФ»</b> — ст. 21–22 (предмет и полномочия при проверках), ст. 23 (протест), ст. 24 (представление), ст. 25.1 (предостережение), ст. 27 (защита прав граждан), ст. 28 (возбуждение производства об АП), ст. 34 (надзор за исполнением наказаний), ст. 37 (надзор за следствием и дознанием)</li>
+          <li><b>ФЗ от 02.05.2006 № 59-ФЗ</b> «О порядке рассмотрения обращений граждан РФ» — сроки 30/15 дней, порядок ответов</li>
+          <li><b>ФЗ от 17.07.2009 № 172-ФЗ</b> «Об антикоррупционной экспертизе НПА»</li>
+          <li><b>КоАП РФ</b> — ст. 28.4, ст. 25.11, ст. 30.10</li>
+          <li><b>УПК РФ</b> — ст. 37, ст. 144–145</li>
+          <li><b>ГПК РФ</b> — ст. 45, ст. 46</li>
+          <li><b>КАС РФ</b> — ст. 39</li>
+          <li><b>АПК РФ</b> — ст. 52 (участие прокурора в арбитражном процессе)</li>
+          <li><b>ФЗ от 26.12.2008 № 294-ФЗ</b> (в ред. 248-ФЗ) — основы гос. контроля и проверок</li>
+          <li><b>ФЗ от 07.02.2011 № 3-ФЗ «О полиции»</b> — при надзоре за органами внутренних дел</li>
+          <li><b>ФЗ от 17.08.1995 № 147-ФЗ</b>, <b>ФЗ от 31.07.2020 № 248-ФЗ</b> — контрольные и надзорные полномочия</li>
+        </ul>
+      </div>
+      <div class="card"><h3>📜 Ведомственные акты Генпрокуратуры</h3>
+        <ul style="margin-left:18px;line-height:1.9">
+          <li><b>Приказ Генпрокурора РФ от 07.12.2007 № 195</b> — организация прокурорского надзора за исполнением законов, соблюдением прав и свобод человека</li>
+          <li><b>Приказ Генпрокурора РФ от 30.01.2013 № 45</b> — Инструкция о порядке рассмотрения обращений и приёма граждан</li>
+          <li><b>Приказ Генпрокурора РФ от 28.12.2016 № 826</b> — надзор за процессуальной деятельностью органов предварительного следствия</li>
+          <li><b>Приказ Генпрокурора РФ от 26.01.2017 № 33</b> — надзор за процессуальной деятельностью органов дознания</li>
+          <li><b>Приказ Генпрокурора РФ от 16.01.2014 № 6</b> — реализация полномочий прокурора в производстве по делам об административных правонарушениях</li>
+          <li><b>Приказ Генпрокурора РФ от 07.05.2008 № 84</b> — разграничение компетенции прокуроров</li>
         </ul>
       </div>
       <div class="card"><h3>📌 Памятка исполнителю</h3>
-        <p class="muted" style="line-height:1.8">Контрольные сроки фиксируются при регистрации. Продление — только с разрешения прокурора района. Протест подлежит рассмотрению не позднее 10 дней (ст. 23 ФЗ «О прокуратуре»), представление — в течение месяца (ст. 24). Копии актов направляются руководителю проверяемого органа.</p>
+        <p class="muted" style="line-height:1.8">Контрольные сроки фиксируются при регистрации. Продление — только с разрешения прокурора района. Протест рассматривается не позднее 10 дней (ст. 23 ФЗ «О прокуратуре»), представление — в течение месяца (ст. 24). Копии актов направляются руководителю проверяемого органа. По взятке (ст. 290 УК РФ) материалы проверки направляются в Следственный комитет (ч. 3 ст. 37 УПК РФ).</p>
       </div>
       <div class="card"><h3>🎓 Тренажёр к аттестации</h3><div id="quizBox"></div></div>
     </section>
 
-    <!-- 7. Кадры -->
     <section id="s7" style="display:none">
       <div class="card" id="candFormCard" style="display:none">
         <h3>➕ Кандидат</h3>
@@ -325,20 +290,17 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       <div class="card"><h3>🧑‍💼 Кандидаты на должность</h3><div style="overflow-x:auto"><table id="candTable"></table></div></div>
     </section>
 
-    <!-- 8. Админ -->
     <section id="s8" style="display:none">
       <div class="card"><h3>🔐 Сотрудники и права доступа</h3>
         <select id="admUser" onchange="renderAdm()"></select>
         <div id="admPanel"></div>
       </div>
-      <div class="card">
-        <h3>➕ Новый сотрудник</h3>
+      <div class="card"><h3>➕ Новый сотрудник</h3>
         <div class="row2"><div><label>ФИО</label><input id="newFio"></div><div><label>Логин (ФИО с инициалами)</label><input id="newLogin"></div></div>
         <div class="row2"><div><label>Должность</label><input id="newPos"></div><div><label>Код доступа</label><input id="newPass"></div></div>
         <button type="button" class="btn" onclick="addUser()">Добавить сотрудника</button>
       </div>
-      <div class="card">
-        <h3>☁️ Синхронизация между устройствами</h3>
+      <div class="card"><h3>☁️ Синхронизация между устройствами</h3>
         <div id="syncState" class="muted" style="line-height:1.6;margin-bottom:10px"></div>
         <div class="row2">
           <div><label>Код хранилища (с другого устройства)</label><input id="syncIdInput" placeholder="вставьте код синхронизации"></div>
@@ -350,21 +312,18 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
           </div>
         </div>
       </div>
-      <div class="card">
-        <h3>💾 Резервная копия</h3>
+      <div class="card"><h3>💾 Резервная копия</h3>
         <p class="muted" style="margin-bottom:10px">Экспорт сохраняет все журналы и список сотрудников в один файл.</p>
         <button type="button" class="btn" onclick="exportData()">⬇️ Скачать резервную копию</button>
         <label class="btn btn-g" style="margin-top:8px;display:block">⬆️ Восстановить из файла<input type="file" accept=".json" style="display:none" onchange="importData(this.files[0])"></label>
       </div>
-      <div class="card">
-        <h3>📥 Импорт данных из CSV</h3>
-        <p class="muted">Формат с разделителем «;». Первая строка — заголовки. Поддерживаются журналы: корреспонденция (num;date;who;content;exec;due), обращения (fio;way;subject;date;days;exec), производства (num;vid;otr;subject;due;status;exec). Свои файлы из Excel сохраняйте как CSV.</p>
+      <div class="card"><h3>📥 Импорт данных из CSV</h3>
+        <p class="muted">Разделитель «;». Журналы: корреспонденция (num;date;kind;who;content;exec;due), обращения (fio;way;subject;date;days;exec), производства (num;vid;otr;subject;due;status;exec).</p>
         <label class="btn btn-g" style="margin-top:8px;display:block">📂 Выбрать CSV-файл<input type="file" accept=".csv" style="display:none" onchange="handleImport(this.files)"></label>
         <div id="importResult" style="margin-top:10px;font-size:13px"></div>
       </div>
     </section>
 
-    <!-- 9. План работы -->
     <section id="s9" style="display:none">
       <div class="card" id="planFormCard" style="display:none">
         <h3>➕ Мероприятие в план</h3>
@@ -379,7 +338,6 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       <div class="card"><h3>🗓️ План основных мероприятий района</h3><div style="overflow-x:auto"><table id="planTable"></table></div></div>
     </section>
 
-    <!-- 10. Поручения -->
     <section id="s10" style="display:none">
       <div class="card" id="taskFormCard" style="display:none">
         <h3>➕ Дать поручение</h3>
@@ -387,7 +345,7 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
           <label>Шаблон формулировки</label>
           <select id="taskTemplate" onchange="applyTaskTemplate(this.value)">
             <option value="">— выбрать шаблон —</option>
-            <option value="Подготовить проект представления в адрес ____ по факту ____">Подготовить проект представления…</option>
+            <option value="Подготовить проект представления в адрес ____ по факу ____">Подготовить проект представления…</option>
             <option value="Запросить документы в ____ по вопросу ____">Запросить документы в ____…</option>
             <option value="Провести проверку исполнения требований по делу № ____">Провести проверку исполнения по делу №…</option>
             <option value="Подготовить докладную записку по вопросу ____">Подготовить докладную записку…</option>
@@ -405,7 +363,6 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       <div class="card"><h3>📋 Поручения и контроль исполнения</h3><div style="overflow-x:auto"><table id="taskTable"></table></div></div>
     </section>
 
-    <!-- 11. Дежурства -->
     <section id="s11" style="display:none">
       <div class="card" id="dutyFormCard" style="display:none">
         <h3>➕ Назначить дежурным</h3>
@@ -413,7 +370,7 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
           <div><label>Дата дежурства</label><input type="date" id="dutyDate"></div>
           <div><label>Дежурный</label><select id="dutyExec"></select></div>
         </div>
-        <label>Примечание</label><input id="dutyNote" placeholder="напр. дежурный помощник, с 9:00 до 18:00, каб. 14">
+        <label>Примечание</label><input id="dutyNote" placeholder="напр. дежурный помощник, каб. 14">
         <button type="button" class="btn" onclick="addDuty()">Внести в график</button>
       </div>
       <div class="card"><h3>🌙 График дежурств</h3>
@@ -422,7 +379,6 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       </div>
     </section>
 
-    <!-- 12. Статистика и отчёты -->
     <section id="s12" style="display:none">
       <div class="card"><h3>📊 Динамика по месяцам</h3>
         <canvas id="statChart" width="760" height="280" style="width:100%;max-width:800px"></canvas>
@@ -431,12 +387,8 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
         <p class="muted" style="margin-bottom:8px">Сводка формируется автоматически по журналу надзорных производств.</p>
         <div style="overflow-x:auto"><table id="statActs"></table></div>
       </div>
-      <div class="card"><h3>📊 Работа с обращениями и исполнение</h3>
-        <div style="overflow-x:auto"><table id="statGen"></table></div>
-      </div>
-      <div class="card"><h3>📊 По исполнителям</h3>
-        <div style="overflow-x:auto"><table id="statExec"></table></div>
-      </div>
+      <div class="card"><h3>📊 Работа с обращениями и исполнение</h3><div style="overflow-x:auto"><table id="statGen"></table></div></div>
+      <div class="card"><h3>📊 По исполнителям</h3><div style="overflow-x:auto"><table id="statExec"></table></div></div>
       <div class="card"><h3>🖨 Автоотчёт за период</h3>
         <div class="row2">
           <div><label>С</label><input type="date" id="repFrom"></div>
@@ -451,7 +403,6 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
       </div>
     </section>
 
-    <!-- 13. Реквизиты -->
     <section id="s13" style="display:none">
       <div class="card" id="infoCard"></div>
       <div class="card" id="infoEditCard" style="display:none">
@@ -478,31 +429,88 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
 <div id="modalWrap"><div id="modal"><h3 id="modalTitle">Подтверждение</h3><p id="modalText"></p><div class="btns"><button class="btn btn-r" id="modalOk">Удалить</button><button class="btn btn-g" onclick="closeModal()">Отмена</button></div></div></div>
 
 <script>
-window.addEventListener('error',function(e){var t=document.getElementById('toast');
-  if(t){t.textContent='Ошибка: '+e.message;t.className='errT';t.style.display='block'}});
-
+window.addEventListener('error',function(e){var t=document.getElementById('toast');if(t){t.textContent='Ошибка: '+e.message;t.className='errT';t.style.display='block'}});
 var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
 var TABS={1:'Приборка',2:'Регистрация',3:'Надзорные производства',4:'Проверки',5:'Приёмная',6:'Правовая база',7:'Кадры',8:'Администрирование',9:'План работы',10:'Поручения',11:'Дежурства',12:'Статистика и отчёты',13:'Реквизиты'};
 var ICONS={1:'📊',2:'📄',3:'🗂️',4:'📅',5:'👥',6:'📖',7:'🧑‍💼',8:'🔐',9:'🗓️',10:'📋',11:'🌙',12:'📈',13:'📞'};
 var EDIT_LABEL={2:'regFormCard',3:'npFormCard',4:'checkFormCard',5:'citFormCard',7:'candFormCard',9:'planFormCard',10:'taskFormCard',11:'dutyFormCard'};
 var NP_STATUS=['В производстве','Продлено','Передано в суд','В суде','Исполнено','Архив'];
 var NP_ACTIVE=['В производстве','Продлено','Передано в суд','В суде'];
-var ACT_VIDS=['Протест','Представление','Предостережение','Постановление','Обращение в суд'];
-var KEY='nador_db';
-var OLD_KEYS=['nador_db_v5','nador_db_v4','nador_db_v3'];
-var db=null,users=null,me=null,curTab=1;
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ---------- справочники: отрасли надзора ---------- */
+var NP_OTR=[
+'Исполнение законов, соблюдение прав и свобод человека',
+'Законность правовых актов ОМСУ',
+'Противодействие коррупции',
+'Надзор за следствием и дознанием',
+'Исполнение законов о несовершеннолетних',
+'Исполнение законов при эксплуатации транспортных средств',
+'Прокурорский надзор в сфере экономики',
+'Исполнение законов в сфере ЖКХ и ТЭК',
+'Исполнение законов о здравоохранении',
+'Исполнение законов об образовании и науке',
+'Исполнение законов о социальной защите населения',
+'Исполнение законов о труде и охране труда',
+'Исполнение законов о госзакупках (44-ФЗ, 223-ФЗ)',
+'Исполнение законов о налогах и сборах',
+'Исполнение законов о финансовом рынке',
+'Исполнение законов о банкротстве',
+'Исполнение законов о приватизации и управлении госсобственностью',
+'Исполнение законов о природе и экологии',
+'Исполнение законов о градостроительной деятельности',
+'Исполнение законов о дорожном хозяйстве',
+'Исполнение законов о пожарной безопасности',
+'Исполнение законов о промышленной безопасности',
+'Исполнение законов о защите прав потребителей',
+'Исполнение законов о рекламе',
+'Исполнение законов о связи и телекоммуникациях',
+'Исполнение законов о сельском хозяйстве',
+'Исполнение законов о миграции',
+'Исполнение законов о противодействии экстремизму и терроризму',
+'Исполнение законов о противодействии легализации (ПОД/ФТ)',
+'Надзор за исполнением наказаний',
+'Иное'
+];
+
+/* ---------- справочники: виды производств ---------- */
+var NP_VID=[
+'Надзорное производство',
+'Проверка исполнения законов',
+'Рассмотрение обращения гражданина',
+'Производство по материалам из правоохранительных органов',
+'Производство по актам реагирования',
+'Производство по делу об административном правонарушении',
+'Производство по направлению материалов в следственные органы',
+'Антикоррупционная экспертиза НПА',
+'Надзор за ОРД',
+'Надзор за следствием',
+'Надзор за дознанием',
+'Надзор за исполнением наказаний',
+'Исковое (заявительное) производство в суд',
+'Участие в гражданском процессе',
+'Участие в арбитражном процессе',
+'Участие в административном судопроизводстве',
+'Участие в уголовном судопроизводстве',
+'Проверка по сообщениям СМИ',
+'Плановая проверка',
+'Внеплановая проверка',
+'Производство по жалобе на действия должностных лиц',
+'Производство по рассмотрению материалов ОРД',
+'Производство по рассмотрению материалов, направленных из ГИС и ведомств',
+'Иное'
+];
+
+/* ---------- справочники: акты реагирования ---------- */
+var ACT_VIDS=['Протест','Представление','Предостережение','Постановление','Обращение в суд','Требование об изменении НПА','Иное'];
 
 /* ---------- эталонные сотрудники ---------- */
 function defaultUsers(){return[
- {fio:'Зинченко Артём Анатольевич',login:'Зинченко А.А.',pos:'Прокурор района',pass:'7401',
-  tabs:[1,2,3,4,5,6,7,8,9,10,11,12,13],edit:[2,3,4,5,7,9,10,11,13],del:true,npAll:true,admin:true},
- {fio:'Зинченко Елизавета Анатольевна',login:'Зинченко Е.А.',pos:'Заместитель прокурора района',pass:'7402',
-  tabs:[1,2,3,4,5,6,7,9,10,11,12,13],edit:[2,3,4,5,9,10,11],del:true,npAll:true,admin:false},
- {fio:'Зинченко Василиса Витальевна',login:'Зинченко В.В.',pos:'Старший помощник прокурора',pass:'7403',
-  tabs:[1,2,3,4,5,6,7,9,10,11,12,13],edit:[2,3,4,5,9,10,11],del:false,npAll:true,admin:false},
- {fio:'Зинченко Каролина Витальевна',login:'Зинченко К.В.',pos:'Помощник прокурора',pass:'7404',
-  tabs:[1,2,3,5,6,10,11,12,13],edit:[3,5],del:false,npAll:false,admin:false}
+ {fio:'Зинченко Артём Анатольевич',login:'Зинченко А.А.',pos:'Прокурор района',pass:'7401',tabs:[1,2,3,4,5,6,7,8,9,10,11,12,13],edit:[2,3,4,5,7,9,10,11,13],del:true,npAll:true,admin:true},
+ {fio:'Зинченко Елизавета Анатольевна',login:'Зинченко Е.А.',pos:'Заместитель прокурора района',pass:'7402',tabs:[1,2,3,4,5,6,7,9,10,11,12,13],edit:[2,3,4,5,9,10,11],del:true,npAll:true,admin:false},
+ {fio:'Зинченко Василиса Витальевна',login:'Зинченко В.В.',pos:'Старший помощник прокурора',pass:'7403',tabs:[1,2,3,4,5,6,7,9,10,11,12,13],edit:[2,3,4,5,9,10,11],del:false,npAll:true,admin:false},
+ {fio:'Зинченко Каролина Витальевна',login:'Зинченко К.В.',pos:'Помощник прокурора',pass:'7404',tabs:[1,2,3,5,6,10,11,12,13],edit:[3,5],del:false,npAll:false,admin:false}
 ];}
 function fixUser(u){
   var def=defaultUsers().find(function(d){return d.login===u.login});
@@ -515,12 +523,13 @@ function fixUser(u){
 }
 
 /* ---------- хранилище ---------- */
+var KEY='nador_db';
+var OLD_KEYS=['nador_db_v5','nador_db_v4','nador_db_v3'];
+var db=null,users=null,me=null,curTab=1;
 function load(){
-  try{var raw=JSON.parse(localStorage.getItem(KEY));
-    if(raw&&raw.db&&raw.users){db=raw.db;users=raw.users}}catch(e){}
-  if(!db){for(var k of OLD_KEYS){try{var r2=JSON.parse(localStorage.getItem(k));
-    if(r2&&r2.db&&r2.users){db=r2.db;users=r2.users;break}}catch(e){}}}
-  if(!db){users=defaultUsers();db={seq:{},reg:[],np:[],checks:[],cit:[],cand:[]}}
+  try{var raw=JSON.parse(localStorage.getItem(KEY));if(raw&&raw.db&&raw.users){db=raw.db;users=raw.users}}catch(e){}
+  if(!db){for(var k of OLD_KEYS){try{var r2=JSON.parse(localStorage.getItem(k));if(r2&&r2.db&&r2.users){db=r2.db;users=r2.users;break}}catch(e){}}}
+  if(!db){users=defaultUsers();db={seq:{},reg:[],np:[],checks:[],cit:[],cand:[],plan:[],tasks:[],duty:[],log:[]}}
   users=users.map(fixUser);
   if(!db.seq)db.seq={};
   ['np','cit','task','plan','duty','doc'].forEach(function(k){if(!db.seq[k])db.seq[k]=0});
@@ -528,48 +537,36 @@ function load(){
   if(!db.chk)db.chk={};
   if(db.quizOk==null)db.quizOk=0;
   if(db.quizAll==null)db.quizAll=0;
-  if(!db.info)db.info={address:'г. Челябинск, Тракторозаводской район — заполните в разделе «Реквизиты»',
-    phone:'+7 (351) 000-00-00 — заполните в разделе «Реквизиты»',
-    hot:'Телефон доверия Генпрокуратуры РФ: +7 (495) 987-56-56',
-    hours:'Пн–Чт 9:00–18:00, Пт 9:00–16:45, обед 13:00–13:45'};
+  if(!db.info)db.info={address:'г. Челябинск, Тракторозаводской район — заполните в разделе «Реквизиты»',phone:'+7 (351) 000-00-00 — заполните в разделе «Реквизиты»',hot:'Телефон доверия Генпрокуратуры РФ: +7 (495) 987-56-56',hours:'Пн–Чт 9:00–18:00, Пт 9:00–16:45, обед 13:00–13:45'};
   save();
 }
 
-/* ---------- облачная синхронизация ---------- */
+/* ---------- облако ---------- */
 var CLOUD_BASE='https://jsonblob.com/api/jsonBlob/';
 var CLOUD_KEY='nador_cloud_id';
 var cloudId=localStorage.getItem(CLOUD_KEY)||'';
-var cloudTimer=null,cloudCreating=false,cloudTried=false;
-
+var cloudTimer=null,cloudCreating=false;
 function cloudPull(){
   if(!cloudId)return Promise.resolve(null);
-  return fetch(CLOUD_BASE+cloudId,{headers:{'Accept':'application/json'}})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(raw){return (raw&&raw.db&&raw.users)?raw:null})
-    .catch(function(){return null});
+  return fetch(CLOUD_BASE+cloudId,{headers:{'Accept':'application/json'}}).then(function(r){return r.ok?r.json():null}).then(function(raw){return(raw&&raw.db&&raw.users)?raw:null}).catch(function(){return null});
 }
 function cloudPush(){
   if(!cloudId)return;
   clearTimeout(cloudTimer);
   cloudTimer=setTimeout(function(){
-    fetch(CLOUD_BASE+cloudId,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({db:db,users:users})}).then(function(){
-        localStorage.setItem('nador_lastsync',String(Date.now()));renderSync();
-      }).catch(function(){});
+    fetch(CLOUD_BASE+cloudId,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({db:db,users:users})}).then(function(){localStorage.setItem('nador_lastsync',String(Date.now()));renderSync()}).catch(function(){});
   },800);
 }
 function cloudCreate(){
-  if(cloudCreating||cloudTried)return Promise.resolve(null);
-  cloudCreating=true;cloudTried=true;
-  return fetch(CLOUD_BASE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({db:db,users:users})}).then(function(r){
-      if(!r.ok){cloudCreating=false;return null}
-      var loc=r.headers.get('Location')||'';
-      var id=loc.split('/').filter(Boolean).pop();
-      cloudCreating=false;
-      if(id){cloudId=id;localStorage.setItem(CLOUD_KEY,id);return id}
-      return null;
-    }).catch(function(){cloudCreating=false;return null});
+  if(cloudCreating)return Promise.resolve(null);
+  cloudCreating=true;
+  return fetch(CLOUD_BASE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({db:db,users:users})}).then(function(r){
+    if(!r.ok){cloudCreating=false;return null}
+    var loc=r.headers.get('Location')||'';var id=loc.split('/').filter(Boolean).pop();
+    cloudCreating=false;
+    if(id){cloudId=id;localStorage.setItem(CLOUD_KEY,id);return id}
+    return null;
+  }).catch(function(){cloudCreating=false;return null});
 }
 function cloudApply(raw){
   db=raw.db;users=raw.users.map(fixUser);
@@ -591,17 +588,8 @@ function cloudLink(id){
   });
 }
 function cloudUnlink(){localStorage.removeItem(CLOUD_KEY);cloudId='';renderSync();toast('Это устройство отвязано. Локальные данные сохранены')}
-function copySyncId(){
-  if(!cloudId)return;
-  var i=document.createElement('input');i.value=cloudId;document.body.appendChild(i);i.select();
-  document.execCommand('copy');i.remove();toast('Код скопирован');
-}
-function cloudRefresh(){
-  cloudPull().then(function(raw){
-    if(raw){cloudApply(raw);renderAll();toast('Данные обновлены из облака')}
-    else toast('Не удалось получить данные из облака',true);
-  });
-}
+function copySyncId(){if(!cloudId)return;var i=document.createElement('input');i.value=cloudId;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();toast('Код скопирован')}
+function cloudRefresh(){cloudPull().then(function(raw){if(raw){cloudApply(raw);renderAll();toast('Данные обновлены из облака')}else toast('Не удалось получить данные из облака',true)})}
 function renderSync(){
   if(!me||!me.admin)return;
   var st=$('syncState');if(!st)return;
@@ -612,18 +600,13 @@ function renderSync(){
 function save(){
   localStorage.setItem(KEY,JSON.stringify({db:db,users:users}));
   if(cloudId)cloudPush();
-  else cloudCreate().then(function(id){
-    if(id){renderSync();toast('Синхронизация включена — код в разделе «Администрирование»')}
-  });
+  else cloudCreate().then(function(id){if(id){renderSync();toast('Синхронизация включена — код в разделе «Администрирование»')}});
 }
 
 /* ---------- резервная копия ---------- */
 function exportData(){
   var blob=new Blob([JSON.stringify({db:db,users:users},null,2)],{type:'application/json'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='nador_backup_'+todayStr()+'.json';
-  a.click();URL.revokeObjectURL(a.href);
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nador_backup_'+todayStr()+'.json';a.click();URL.revokeObjectURL(a.href);
   toast('Резервная копия скачана');
 }
 function importData(file){
@@ -640,16 +623,13 @@ function importData(file){
 }
 
 /* ---------- утилиты ---------- */
-function toast(m,isErr){var t=$('toast');t.textContent=m;t.className=isErr?'errT':'';t.style.display='block';
-  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},2600)}
+function toast(m,isErr){var t=$('toast');t.textContent=m;t.className=isErr?'errT':'';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},2600)}
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function fmt(d){if(!d)return'—';return new Date(d).toLocaleDateString('ru-RU')}
-function dueClass(d){if(!d)return'';var t=new Date();t.setHours(0,0,0,0);var dd=new Date(d);
-  return dd<t?'overdue':(dd-t<7*864e5?'soon':'')}
+function dueClass(d){if(!d)return'';var t=new Date();t.setHours(0,0,0,0);var dd=new Date(d);return dd<t?'overdue':(dd-t<7*864e5?'soon':'')}
 function badge(text){var m={'В производстве':'b-yellow','Продлено':'b-blue','Передано в суд':'b-orange','В суде':'b-orange','Исполнено':'b-green','Архив':'b-grey','На контроле':'b-blue','В работе':'b-yellow','Отозвано':'b-grey','Черновик':'b-grey','Согласовано прокурором':'b-green','Отказано':'b-red','Назначено':'b-blue','Принят':'b-green','Отказ':'b-red','Планируется':'b-grey','Выполнено':'b-green','Снято с контроля':'b-grey','Протест':'b-purple','Представление':'b-purple','Предостережение':'b-purple','Постановление':'b-purple','Обращение в суд':'b-purple','Надзорное производство':'b-grey','Проверка':'b-blue','Входящее':'b-blue','Исходящее':'b-grey'};
   return '<span class="badge '+(m[text]||'b-grey')+'">'+text+'</span>'}
 
-/* ---------- модальное подтверждение ---------- */
 var confirmCb=null;
 function askConfirm(msg,cb){confirmCb=cb;$('modalText').textContent=msg;$('modalWrap').style.display='flex'}
 function closeModal(){$('modalWrap').style.display='none';confirmCb=null}
@@ -660,27 +640,19 @@ function login(){
   var n=$('uName').value.trim(),p=$('uPass').value.trim();
   $('err').style.display='none';
   if(!n||!p){$('err').textContent='Заполните оба поля!';$('err').style.display='block';return}
-  var u=users.find(function(x){return (x.login.toLowerCase()===n.toLowerCase()||x.fio.toLowerCase()===n.toLowerCase())&&x.pass===p});
+  var u=users.find(function(x){return(x.login.toLowerCase()===n.toLowerCase()||x.fio.toLowerCase()===n.toLowerCase())&&x.pass===p});
   if(!u){$('err').textContent='Неверные данные!';$('err').style.display='block';return}
-  me=u;localStorage.setItem('nador_user',u.login);
-  enter();
+  me=u;localStorage.setItem('nador_user',u.login);enter();
 }
 $('uPass').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
-function enter(){
-  $('loginBox').style.display='none';$('shell').style.display='flex';
-  buildNav();renderSideUser();tab(1);
-}
+function enter(){$('loginBox').style.display='none';$('shell').style.display='flex';buildNav();renderSideUser();tab(1)}
 function logout(){localStorage.removeItem('nador_user');location.reload()}
 
 /* ---------- навигация ---------- */
 function buildNav(){
-  $('nav').innerHTML=Object.keys(TABS).map(function(i){
-    return me.tabs.includes(+i)?'<div class="nav-item" id="navItem'+i+'" onclick="tab('+i+')"><span>'+ICONS[i]+'</span> '+TABS[i]+'</div>':'';
-  }).join('');
+  $('nav').innerHTML=Object.keys(TABS).map(function(i){return me.tabs.includes(+i)?'<div class="nav-item" id="navItem'+i+'" onclick="tab('+i+')"><span>'+ICONS[i]+'</span> '+TABS[i]+'</div>':''}).join('');
 }
-function renderSideUser(){
-  $('sideUser').innerHTML='<b>'+me.login+'</b><br><span style="color:var(--grey)">'+me.pos+'</span>';
-}
+function renderSideUser(){$('sideUser').innerHTML='<b>'+me.login+'</b><br><span style="color:var(--grey)">'+me.pos+'</span>'}
 function tab(i){
   if(!me.tabs.includes(i)){toast('Нет доступа к разделу «'+TABS[i]+'»',true);return}
   curTab=i;
@@ -688,8 +660,8 @@ function tab(i){
   Object.keys(TABS).forEach(function(j){var el=$('navItem'+j);if(el)el.classList.toggle('active',+j===i)});
   $('tabTitle').textContent=ICONS[i]+' '+TABS[i];
   $('todayLine').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  var formId=EDIT_LABEL[i];
   Object.keys(EDIT_LABEL).forEach(function(k){var el=$(EDIT_LABEL[k]);if(el)el.style.display='none'});
+  var formId=EDIT_LABEL[i];
   if(formId&&me.edit.includes(i))$(formId).style.display='block';
   if(i===13&&$('infoEditCard'))$('infoEditCard').style.display=canEdit(13)?'block':'none';
   if(i===3&&$('actCard'))$('actCard').style.display='block';
@@ -698,7 +670,13 @@ function tab(i){
 function canEdit(t){return me.edit.includes(t)}
 function npVisible(){return me.npAll?db.np:db.np.filter(function(x){return x.exec===me.login})}
 
-/* ---------- автоподстановка исполнителя по отрасли ---------- */
+/* ---------- справочники в форме НП ---------- */
+function fillSelects(){
+  var otr=$('npOtr');if(otr&&!otr.options.length)otr.innerHTML=NP_OTR.map(function(o){return '<option>'+o+'</option>'}).join('');
+  var vid=$('npVid');if(vid&&!vid.options.length)vid.innerHTML=NP_VID.map(function(o){return '<option>'+o+'</option>'}).join('');
+  var act=$('npAct');if(act&&!act.options.length)act.innerHTML='<option>—</option>'+ACT_VIDS.map(function(o){return '<option>'+o+'</option>'}).join('');
+  var need=$('actNeed');if(need&&!need.options.length)need.innerHTML='<option>Определить позже</option>'+ACT_VIDS.map(function(o){return '<option>Да — '+o+'</option>'}).join('<option>Нет — разъяснение</option>').replace('Нет — разъяснение','Нет — разъяснение');
+}
 var BRANCH_EXEC={
  'Исполнение законов, соблюдение прав и свобод человека':'Зинченко Е.А.',
  'Законность правовых актов ОМСУ':'Зинченко В.В.',
@@ -708,12 +686,9 @@ var BRANCH_EXEC={
  'Исполнение законов при эксплуатации транспортных средств':'Зинченко К.В.',
  'Прокурорский надзор в сфере экономики':'Зинченко Е.А.'
 };
-function autoSetExec(){
-  var exec=BRANCH_EXEC[$('npOtr').value];
-  if(exec&&users.some(function(u){return u.login===exec}))$('npExec').value=exec;
-}
+function autoSetExec(){var exec=BRANCH_EXEC[$('npOtr').value];if(exec&&users.some(function(u){return u.login===exec}))$('npExec').value=exec}
 
-/* ---------- автосроки по видам актов ---------- */
+/* ---------- автосроки ---------- */
 function npAutoDue(){
   var vid=$('npVid').value,d=new Date();
   if(vid==='Протест')d.setDate(d.getDate()+10);
@@ -722,10 +697,10 @@ function npAutoDue(){
   if(vid!=='Предостережение')$('npDue').value=d.toISOString().slice(0,10);
 }
 
-/* ---------- автосохранение черновиков ---------- */
+/* ---------- черновики ---------- */
 var DRAFT_FIELDS={
  2:['regNum','regDate','regKind','regWho','regContent','regExec','regDue'],
- 3:['npOtr','npVid','npSubject','npDue','npStatus'],
+ 3:['npOtr','npVid','npAct','npSubject','npDue','npStatus'],
  4:['chOrg','chBase','chType','chDate','chOk'],
  5:['citFio','citWay','citSubject','citDate','citDays','citExec'],
  7:['candFio','candEdu','candPos','candDate','candStatus'],
@@ -733,42 +708,18 @@ var DRAFT_FIELDS={
  10:['taskText','taskExec','taskDate','taskDue'],
  11:['dutyDate','dutyExec','dutyNote']
 };
-function saveDraft(tab){
-  if(!me)return;
-  var fields=DRAFT_FIELDS[tab];if(!fields)return;
-  var d={};fields.forEach(function(f){var el=$(f);if(el)d[f]=el.value});
-  localStorage.setItem('nador_draft_'+tab,JSON.stringify(d));
-}
-function loadDraft(tab){
-  var fields=DRAFT_FIELDS[tab];if(!fields)return;
-  var s=localStorage.getItem('nador_draft_'+tab);if(!s)return;
-  try{var d=JSON.parse(s);
-    fields.forEach(function(f){var el=$(f);if(el&&d[f]!==undefined&&d[f]!=='')el.value=d[f]});
-  }catch(e){}
-}
-function clearDraft(tab){
-  var fields=DRAFT_FIELDS[tab];if(!fields)return;
-  localStorage.removeItem('nador_draft_'+tab);
-  fields.forEach(function(f){var el=$(f);if(el){el.value=(el.tagName==='SELECT'&&el.options.length)?el.options[0].value:''}});
-}
-function initDrafts(){
-  Object.keys(DRAFT_FIELDS).forEach(function(tab){
-    DRAFT_FIELDS[tab].forEach(function(f){
-      var el=$(f);if(!el)return;
-      el.addEventListener('input',function(){saveDraft(+tab)});
-      el.addEventListener('change',function(){saveDraft(+tab)});
-    });
-  });
-}
+function saveDraft(tab){if(!me)return;var fields=DRAFT_FIELDS[tab];if(!fields)return;var d={};fields.forEach(function(f){var el=$(f);if(el)d[f]=el.value});localStorage.setItem('nador_draft_'+tab,JSON.stringify(d))}
+function loadDraft(tab){var fields=DRAFT_FIELDS[tab];if(!fields)return;var s=localStorage.getItem('nador_draft_'+tab);if(!s)return;try{var d=JSON.parse(s);fields.forEach(function(f){var el=$(f);if(el&&d[f]!==undefined&&d[f]!=='')el.value=d[f]})}catch(e){}}
+function clearDraft(tab){var fields=DRAFT_FIELDS[tab];if(!fields)return;localStorage.removeItem('nador_draft_'+tab);fields.forEach(function(f){var el=$(f);if(el)el.value=(el.tagName==='SELECT'&&el.options.length)?el.options[0].value:''})}
+function initDrafts(){Object.keys(DRAFT_FIELDS).forEach(function(tab){DRAFT_FIELDS[tab].forEach(function(f){var el=$(f);if(!el)return;el.addEventListener('input',function(){saveDraft(+tab)});el.addEventListener('change',function(){saveDraft(+tab)})})})}
 
 /* ---------- рендеры ---------- */
 function fillExecutors(){
   var opts=users.map(function(u){return '<option>'+u.login+'</option>'}).join('');
-  ['npExec','regExec','citExec','planExec','taskExec','dutyExec'].forEach(function(id){
-    var el=$(id);if(!el)return;var v=el.value;el.innerHTML=opts;if(v)el.value=v;
-  });
+  ['npExec','regExec','citExec','planExec','taskExec','dutyExec'].forEach(function(id){var el=$(id);if(!el)return;var v=el.value;el.innerHTML=opts;if(v)el.value=v});
 }
 function renderAll(){
+  fillSelects();
   renderGreet();renderStats();renderAttention();
   renderReg();renderNp();renderChecks();renderCand();
   renderPlan();renderTasks();renderDuty();renderStat();renderInfo();
@@ -778,8 +729,7 @@ function renderAll(){
   renderSync();
 }
 function renderGreet(){
-  var h=new Date().getHours();
-  var word=h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  var h=new Date().getHours();var word=h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
   var duty=db.duty.find(function(x){return x.date===todayStr()});
   $('greetCard').innerHTML='<p style="font-size:17px;margin-bottom:6px">'+word+', <b style="color:var(--gold)">'+me.login+'</b>!</p>'
    +'<p class="muted">Вы вошли как <b style="color:var(--txt)">'+me.pos+'</b>. '+(me.npAll?'Вам доступны надзорные производства всего района.':'Вам доступны производства, где вы назначены исполнителем.')+'</p>'
@@ -793,9 +743,7 @@ function renderStats(){
   var task=me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login});
   var tOver=task.filter(function(x){return x.status==='В работе'&&x.due&&new Date(x.due)<new Date()}).length;
   function st(n,l,c,go){return '<div class="stat" onclick="tab('+go+')"><div class="num '+c+'">'+n+'</div><div class="lbl">'+l+'</div></div>'}
-  $('statgrid').innerHTML=st(act.length,'НП в производстве','','3')+st(over.length,'просрочено НП','red','3')
-   +st(soon.length,'срок истекает на неделе','red','3')+st(cit.length,'обращений в работе','','5')
-   +st(tOver,'просрочено поручений','red','10');
+  $('statgrid').innerHTML=st(act.length,'НП в производстве','','3')+st(over.length,'просрочено НП','red','3')+st(soon.length,'срок истекает на неделе','red','3')+st(cit.length,'обращений в работе','','5')+st(tOver,'просрочено поручений','red','10');
 }
 function attLine(title,subject,exec,due){
   var cls=dueClass(due);
@@ -805,55 +753,40 @@ function renderAttention(){
   var html='';
   npVisible().forEach(function(x){if(x.due&&NP_ACTIVE.includes(x.status))html+=attLine(x.num,x.subject,x.exec,x.due)});
   db.cit.forEach(function(x){if(x.status==='В работе'){var due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);html+=attLine('Обращение №'+x.id,x.subject,x.exec,due)}});
-  (me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login})).forEach(function(x){
-    if(x.status==='В работе'&&x.due)html+=attLine('Поручение №'+x.id,x.text,x.exec,x.due)});
-  $('attention').innerHTML=html||'<div class="empty"><span class="big">✅</span>Просроченных и срочных записей нет. Все сроки под контролем.</div>';
+  (me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login})).forEach(function(x){if(x.status==='В работе'&&x.due)html+=attLine('Поручение №'+x.id,x.text,x.exec,x.due)});
+  $('attention').innerHTML=html||'<div class="empty"><span class="big">✅</span>Просроченных и срочных записей нет.</div>';
 }
 function renderCalendar(){
   var box=$('calBox');if(!box)return;
   var items=[];
   npVisible().forEach(function(x){if(x.due&&NP_ACTIVE.includes(x.status))items.push({d:x.due,t:'НП '+x.num,s:x.subject,e:x.exec})});
-  db.cit.forEach(function(x){if(x.status==='В работе'){
-    var due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);
-    items.push({d:due,t:'Обращение №'+x.id,s:x.subject,e:x.exec})}});
-  (me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login})).forEach(function(x){
-    if(x.status==='В работе'&&x.due)items.push({d:x.due,t:'Поручение №'+x.id,s:x.text,e:x.exec})});
-  var days={};
-  var today=new Date();today.setHours(0,0,0,0);
-  items.forEach(function(it){
-    var dd=new Date(it.d);if(isNaN(dd))return;dd.setHours(0,0,0,0);
-    var diff=Math.round((dd-today)/864e5);
-    if(diff<=13){if(!days[it.d])days[it.d]=[];days[it.d].push(it)}
-  });
+  db.cit.forEach(function(x){if(x.status==='В работе'){var due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);items.push({d:due,t:'Обращение №'+x.id,s:x.subject,e:x.exec})}});
+  (me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login})).forEach(function(x){if(x.status==='В работе'&&x.due)items.push({d:x.due,t:'Поручение №'+x.id,s:x.text,e:x.exec})});
+  var days={};var today=new Date();today.setHours(0,0,0,0);
+  items.forEach(function(it){var dd=new Date(it.d);if(isNaN(dd))return;dd.setHours(0,0,0,0);var diff=Math.round((dd-today)/864e5);if(diff<=13){if(!days[it.d])days[it.d]=[];days[it.d].push(it)}});
   var keys=Object.keys(days).sort();
   box.innerHTML=keys.length?keys.map(function(d){
-    var dd=new Date(d);dd.setHours(0,0,0,0);
-    var diff=Math.round((dd-today)/864e5);
+    var dd=new Date(d);dd.setHours(0,0,0,0);var diff=Math.round((dd-today)/864e5);
     var label=dd.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
     var mark=diff<0?'🔴 просрочено':diff===0?'🟠 сегодня':diff<=3?'🟡 горит':'· ';
     var cls=diff<0?'overdue':diff<=3?'soon':'';
-    return '<div class="att-item '+cls+'"><b>'+mark+' '+label+'</b><br>'
-      +days[d].map(function(it){return '<span style="font-size:12px">— '+esc(it.t)+': '+esc(it.s)+' (исп. '+esc(it.e)+')</span>'}).join('<br>')+'</div>';
-  }).join('')
-  :'<div class="empty"><span class="big">🗓️</span>На ближайшие две недели контрольных сроков нет.</div>';
+    return '<div class="att-item '+cls+'"><b>'+mark+' '+label+'</b><br>'+days[d].map(function(it){return '<span style="font-size:12px">— '+esc(it.t)+': '+esc(it.s)+' (исп. '+esc(it.e)+')</span>'}).join('<br>')+'</div>';
+  }).join(''):'<div class="empty"><span class="big">🗓️</span>На ближайшие две недели контрольных сроков нет.</div>';
 }
 function renderReg(){
   var q=($('regSearch').value||'').toLowerCase();
   var h='<tr><th>№</th><th>Дата</th><th>Вид</th><th>Корреспондент</th><th>Содержание</th><th>Исп.</th><th>Срок</th><th>Статус</th>'+(canEdit(2)?'<th></th>':'')+'</tr>';
   var list=db.reg.filter(function(x){return !q||[x.num,x.who,x.content].join(' ').toLowerCase().includes(q)});
-  if(!list.length)h+='<tr><td colspan="9"><div class="empty"><span class="big">📭</span>Записей нет. Зарегистрируйте первую корреспонденцию.</div></td></tr>';
-  list.forEach(function(x){
-    h+='<tr class="'+dueClass(x.due)+'"><td>'+x.num+'</td><td>'+fmt(x.date)+'</td><td>'+badge(x.kind)+'</td><td>'+x.who+'</td><td>'+x.content+'</td><td>'+x.exec+'</td><td>'+fmt(x.due)+'</td><td>'+badge(x.status)+'</td>'
-     +(canEdit(2)?'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'reg\','+x.id+')">✕</button></td>':'')+'</tr>';
-  });
+  if(!list.length)h+='<tr><td colspan="9"><div class="empty"><span class="big">📭</span>Записей нет.</div></td></tr>';
+  list.forEach(function(x){h+='<tr class="'+dueClass(x.due)+'"><td>'+x.num+'</td><td>'+fmt(x.date)+'</td><td>'+badge(x.kind)+'</td><td>'+x.who+'</td><td>'+x.content+'</td><td>'+x.exec+'</td><td>'+fmt(x.due)+'</td><td>'+badge(x.status)+'</td>'+(canEdit(2)?'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'reg\','+x.id+')">✕</button></td>':'')+'</tr>'});
   $('regTable').innerHTML=h;
 }
 function renderNp(){
   $('npScopeNote').textContent=me.npAll?'Область видимости: все производства района.':'Область видимости: только производства, где вы исполнитель.';
   var q=($('npSearch').value||'').toLowerCase();
   var h='<tr><th>№</th><th>Дата рег.</th><th>Вид</th><th>Отрасль</th><th>Предмет</th><th>Исп.</th><th>Срок</th><th>Статус</th><th>Результат</th><th>Действия</th></tr>';
-  var list=npVisible().filter(function(x){return !q||[x.num,x.subject,x.otr].join(' ').toLowerCase().includes(q)});
-  if(!list.length)h+='<tr><td colspan="10"><div class="empty"><span class="big">🗂️</span>Производств нет. Заведите первое через форму выше.</div></td></tr>';
+  var list=npVisible().filter(function(x){return !q||[x.num,x.subject,x.otr,x.vid].join(' ').toLowerCase().includes(q)});
+  if(!list.length)h+='<tr><td colspan="10"><div class="empty"><span class="big">🗂️</span>Производств нет.</div></td></tr>';
   list.forEach(function(x){
     var done=(db.chk&&db.chk[x.id])?db.chk[x.id].filter(Boolean).length:0;
     var tot=(CHK_TPL[x.vid]||[]).length;
@@ -861,25 +794,21 @@ function renderNp(){
     h+='<tr class="'+dueClass(x.due)+'"><td>'+x.num+'</td><td>'+fmt(x.dateReg)+'</td><td>'+badge(x.vid)+'</td><td>'+x.otr+'</td><td>'+x.subject+'</td><td>'+x.exec+'</td><td>'+fmt(x.due)+'</td>'
      +(canEdit(3)?'<td><select onchange="updNp('+x.id+',\'status\',this.value)">'+NP_STATUS.map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td>':'<td>'+badge(x.status)+'</td>')
      +'<td style="min-width:130px">'+(canEdit(3)?'<input value="'+(x.result||'').replace(/"/g,'&quot;')+'" onchange="updNp('+x.id+',\'result\',this.value)" placeholder="итог">':(x.result||'—'))+'</td>'
-     +'<td style="white-space:nowrap">'+btns+'<button class="btn btn-g" style="padding:4px 8px" onclick="printNp('+x.id+')">🖨</button>'
-     +(canEdit(3)?' <button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'np\','+x.id+')">✕</button>':'')+'</td></tr>';
+     +'<td style="white-space:nowrap">'+btns+'<button class="btn btn-g" style="padding:4px 8px" onclick="printNp('+x.id+')">🖨</button>'+(canEdit(3)?' <button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'np\','+x.id+')">✕</button>':'')+'</td></tr>';
   });
   $('npTable').innerHTML=h;
 }
 function renderChecks(){
   var h='<tr><th>Организация / объект</th><th>Основание</th><th>Тип</th><th>Дата</th><th>Согласование</th><th>Ответственный</th>'+(canEdit(4)?'<th></th>':'')+'</tr>';
-  if(!db.checks.length)h+='<tr><td colspan="7"><div class="empty"><span class="big">📅</span>График пуст. Запланируйте проверку через форму выше.</div></td></tr>';
-  db.checks.forEach(function(x){
-    h+='<tr class="'+dueClass(x.date)+'"><td>'+x.org+'</td><td>'+(x.base||'—')+'</td><td>'+x.type+'</td><td>'+fmt(x.date)+'</td><td>'+badge(x.ok)+'</td><td>'+x.who+'</td>'
-     +(canEdit(4)?'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'checks\','+x.id+')">✕</button></td>':'')+'</tr>';
-  });
+  if(!db.checks.length)h+='<tr><td colspan="7"><div class="empty"><span class="big">📅</span>График пуст.</div></td></tr>';
+  db.checks.forEach(function(x){h+='<tr class="'+dueClass(x.date)+'"><td>'+x.org+'</td><td>'+(x.base||'—')+'</td><td>'+x.type+'</td><td>'+fmt(x.date)+'</td><td>'+badge(x.ok)+'</td><td>'+x.who+'</td>'+(canEdit(4)?'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'checks\','+x.id+')">✕</button></td>':'')+'</tr>'});
   $('checkTable').innerHTML=h;
 }
 function renderCit(){
   var q=($('citSearch').value||'').toLowerCase();
   var h='<tr><th>№</th><th>Дата</th><th>Заявитель</th><th>Способ</th><th>Существо</th><th>Исп.</th><th>Срок</th><th>Статус</th><th>Результат</th>'+(canEdit(5)?'<th>Действия</th>':'')+'</tr>';
   var list=db.cit.filter(function(x){return !q||[x.fio,x.subject].join(' ').toLowerCase().includes(q)});
-  if(!list.length)h+='<tr><td colspan="10"><div class="empty"><span class="big">👥</span>Обращений нет. Зарегистрируйте первое через форму выше.</div></td></tr>';
+  if(!list.length)h+='<tr><td colspan="10"><div class="empty"><span class="big">👥</span>Обращений нет.</div></td></tr>';
   list.forEach(function(x){
     var due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);
     h+='<tr class="'+dueClass(due)+'"><td>'+x.id+'</td><td>'+fmt(x.date)+'</td><td>'+x.fio+'</td><td>'+x.way+'</td><td>'+x.subject+'</td><td>'+x.exec+'</td><td>'+fmt(due)+'</td>'
@@ -892,42 +821,32 @@ function renderCit(){
 function renderCand(){
   var h='<tr><th>ФИО</th><th>Образование</th><th>Должность</th><th>Собеседование</th><th>Статус</th>'+(canEdit(7)?'<th></th>':'')+'</tr>';
   if(!db.cand.length)h+='<tr><td colspan="6"><div class="empty"><span class="big">🧑‍💼</span>Кандидатов нет.</div></td></tr>';
-  db.cand.forEach(function(x){
-    h+='<tr class="'+dueClass(x.date)+'"><td>'+x.fio+'</td><td>'+x.edu+'</td><td>'+x.pos+'</td><td>'+fmt(x.date)+'</td>'
-     +(canEdit(7)?'<td><select onchange="updRec(\'cand\','+x.id+',\'status\',this.value)">'+['Назначено','Принят','Отказ','Архив'].map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'cand\','+x.id+')">✕</button></td>':'<td>'+badge(x.status)+'</td>')+'</tr>';
-  });
+  db.cand.forEach(function(x){h+='<tr class="'+dueClass(x.date)+'"><td>'+x.fio+'</td><td>'+x.edu+'</td><td>'+x.pos+'</td><td>'+fmt(x.date)+'</td>'+(canEdit(7)?'<td><select onchange="updRec(\'cand\','+x.id+',\'status\',this.value)">'+['Назначено','Принят','Отказ','Архив'].map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'cand\','+x.id+')">✕</button></td>':'<td>'+badge(x.status)+'</td>')+'</tr>'});
   $('candTable').innerHTML=h;
 }
 function renderPlan(){
   var h='<tr><th>Мероприятие</th><th>Срок</th><th>Ответственный</th><th>Статус</th>'+(canEdit(9)?'<th></th>':'')+'</tr>';
-  if(!db.plan.length)h+='<tr><td colspan="5"><div class="empty"><span class="big">🗓️</span>План пуст. Внесите первое мероприятие.</div></td></tr>';
-  db.plan.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')}).forEach(function(x){
-    h+='<tr class="'+dueClass(x.date)+'"><td>'+x.title+'</td><td>'+fmt(x.date)+'</td><td>'+x.exec+'</td>'
-     +(canEdit(9)?'<td><select onchange="updRec(\'plan\','+x.id+',\'status\',this.value)">'+['Планируется','В работе','Выполнено'].map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'plan\','+x.id+')">✕</button></td>':'<td>'+badge(x.status)+'</td>')+'</tr>';
-  });
+  if(!db.plan.length)h+='<tr><td colspan="5"><div class="empty"><span class="big">🗓️</span>План пуст.</div></td></tr>';
+  db.plan.slice().sort(function(a,b){return(a.date||'').localeCompare(b.date||'')}).forEach(function(x){h+='<tr class="'+dueClass(x.date)+'"><td>'+x.title+'</td><td>'+fmt(x.date)+'</td><td>'+x.exec+'</td>'+(canEdit(9)?'<td><select onchange="updRec(\'plan\','+x.id+',\'status\',this.value)">'+['Планируется','В работе','Выполнено'].map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'plan\','+x.id+')">✕</button></td>':'<td>'+badge(x.status)+'</td>')+'</tr>'});
   $('planTable').innerHTML=h;
 }
 function renderTasks(){
   var list=me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login});
   var h='<tr><th>№</th><th>Дата</th><th>Содержание</th><th>Кому</th><th>Срок</th><th>Статус</th><th>Отметка об исполнении</th>'+(canEdit(10)?'<th></th>':'')+'</tr>';
   if(!list.length)h+='<tr><td colspan="8"><div class="empty"><span class="big">📋</span>Поручений нет.</div></td></tr>';
-  list.slice().sort(function(a,b){return (a.due||'').localeCompare(b.due||'')}).forEach(function(x){
+  list.slice().sort(function(a,b){return(a.due||'').localeCompare(b.due||'')}).forEach(function(x){
     var rowCls=(x.status==='В работе'&&x.due)?dueClass(x.due):'';
     h+='<tr class="'+rowCls+'"><td>'+x.id+'</td><td>'+fmt(x.date)+'</td><td>'+x.text+'</td><td>'+x.exec+'</td><td>'+fmt(x.due)+'</td>'
-     +(canEdit(10)?'<td><select onchange="updRec(\'tasks\','+x.id+',\'status\',this.value)">'+['В работе','Исполнено','Снято с контроля'].map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td>'
-       +'<td style="min-width:130px"><input value="'+(x.result||'').replace(/"/g,'&quot;')+'" onchange="updRec(\'tasks\','+x.id+',\'result\',this.value)" placeholder="как исполнено"></td>'
-       +'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'tasks\','+x.id+')">✕</button></td>'
-      :'<td>'+badge(x.status)+'</td><td>'+(x.result||'—')+'</td>')+'</tr>';
+     +(canEdit(10)?'<td><select onchange="updRec(\'tasks\','+x.id+',\'status\',this.value)">'+['В работе','Исполнено','Снято с контроля'].map(function(s){return '<option'+(x.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td style="min-width:130px"><input value="'+(x.result||'').replace(/"/g,'&quot;')+'" onchange="updRec(\'tasks\','+x.id+',\'result\',this.value)" placeholder="как исполнено"></td><td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'tasks\','+x.id+')">✕</button></td>':'<td>'+badge(x.status)+'</td><td>'+(x.result||'—')+'</td>')+'</tr>';
   });
   $('taskTable').innerHTML=h;
 }
 function renderDuty(){
   var h='<tr><th>Дата</th><th>Дежурный</th><th>Примечание</th>'+(canEdit(11)?'<th></th>':'')+'</tr>';
-  if(!db.duty.length)h+='<tr><td colspan="4"><div class="empty"><span class="big">🌙</span>График пуст. Назначьте первого дежурного.</div></td></tr>';
-  db.duty.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')}).forEach(function(x){
+  if(!db.duty.length)h+='<tr><td colspan="4"><div class="empty"><span class="big">🌙</span>График пуст.</div></td></tr>';
+  db.duty.slice().sort(function(a,b){return(a.date||'').localeCompare(b.date||'')}).forEach(function(x){
     var isToday=x.date===todayStr();
-    h+='<tr class="'+(isToday?'soon':'')+'"><td>'+fmt(x.date)+(isToday?' <b style="color:var(--gold)">← сегодня</b>':'')+'</td><td>'+x.exec+'</td><td>'+(x.note||'—')+'</td>'
-     +(canEdit(11)?'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'duty\','+x.id+')">✕</button></td>':'')+'</tr>';
+    h+='<tr class="'+(isToday?'soon':'')+'"><td>'+fmt(x.date)+(isToday?' <b style="color:var(--gold)">← сегодня</b>':'')+'</td><td>'+x.exec+'</td><td>'+(x.note||'—')+'</td>'+(canEdit(11)?'<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec(\'duty\','+x.id+')">✕</button></td>':'')+'</tr>';
   });
   $('dutyTable').innerHTML=h;
 }
@@ -962,23 +881,18 @@ function renderStatChart(){
   var ctx=c.getContext('2d');
   var months=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
   var npM=[0,0,0,0,0,0,0,0,0,0,0,0],actM=[0,0,0,0,0,0,0,0,0,0,0,0];
-  db.np.forEach(function(x){
-    var d=new Date(x.dateReg||todayStr());if(isNaN(d))return;
-    var m=d.getMonth();npM[m]++;
-    if(ACT_VIDS.includes(x.vid))actM[m]++;
-  });
+  db.np.forEach(function(x){var d=new Date(x.dateReg||todayStr());if(isNaN(d))return;var m=d.getMonth();npM[m]++;if(ACT_VIDS.includes(x.vid))actM[m]++});
   var max=Math.max(1,Math.max.apply(null,npM),Math.max.apply(null,actM));
   var w=c.width,h=c.height,pad=30,bw=(w-pad-10)/12;
   ctx.clearRect(0,0,w,h);
   ctx.strokeStyle='#34383e';ctx.beginPath();ctx.moveTo(pad,h-24);ctx.lineTo(w-5,h-24);ctx.stroke();
   for(var i=0;i<12;i++){
     var x=pad+i*bw;
-    var h1=Math.round((npM[i]/max)*(h-70));
-    var h2=Math.round((actM[i]/max)*(h-70));
+    var h1=Math.round((npM[i]/max)*(h-70));var h2=Math.round((actM[i]/max)*(h-70));
     ctx.fillStyle='#b8963e';ctx.fillRect(x+3,(h-24)-h1,Math.max(1,(bw-8)/2),h1);
     ctx.fillStyle='#64748b';ctx.fillRect(x+3+(bw-8)/2,(h-24)-h2,Math.max(1,(bw-8)/2),h2);
     ctx.fillStyle='#9aa3ad';ctx.font='11px sans-serif';ctx.fillText(months[i],x+bw/2-11,h-8);
-    if(npM[i])ctx.fillText(String(npM[i]),x+bw/2-12,(h-24)-h1-5);
+    if(npM[i]){ctx.fillStyle='#e4e6e9';ctx.fillText(String(npM[i]),x+bw/2-12,(h-24)-h1-5)}
   }
   ctx.fillStyle='#b8963e';ctx.fillRect(pad,6,12,12);
   ctx.fillStyle='#e4e6e9';ctx.fillText('Производств заведено',pad+18,16);
@@ -988,14 +902,8 @@ function renderStatChart(){
 function renderInfo(){
   var i=db.info;
   $('infoCard').innerHTML='<h3>📞 Реквизиты прокуратуры</h3>'
-   +'<p style="line-height:2">🏛 <b style="color:var(--txt)">'+esc(i.address)+'</b><br>'
-   +'☎️ Дежурная часть: <b style="color:var(--txt)">'+esc(i.phone)+'</b><br>'
-   +'🛡 '+esc(i.hot)+'<br>'
-   +'🕘 Режим работы: <b style="color:var(--txt)">'+esc(i.hours)+'</b></p>';
-  if(canEdit(13)){
-    $('infAddr').value=i.address;$('infPhone').value=i.phone;$('infHot').value=i.hot;$('infHours').value=i.hours;
-    $('infoEditCard').style.display='block';
-  }
+   +'<p style="line-height:2">🏛 <b style="color:var(--txt)">'+esc(i.address)+'</b><br>☎️ Дежурная часть: <b style="color:var(--txt)">'+esc(i.phone)+'</b><br>🛡 '+esc(i.hot)+'<br>🕘 Режим работы: <b style="color:var(--txt)">'+esc(i.hours)+'</b></p>';
+  if(canEdit(13)){$('infAddr').value=i.address;$('infPhone').value=i.phone;$('infHot').value=i.hot;$('infHours').value=i.hours;$('infoEditCard').style.display='block'}
 }
 
 /* ---------- CRUD ---------- */
@@ -1010,7 +918,7 @@ function addNp(){
   var s=$('npSubject').value.trim();
   if(!s){toast('Укажите предмет производства',true);return}
   db.seq.np++;var y=new Date().getFullYear();
-  db.np.push({id:Date.now(),num:'НП-'+db.seq.np+'/'+y,dateReg:todayStr(),vid:$('npVid').value,otr:$('npOtr').value,subject:s,exec:$('npExec').value,due:$('npDue').value,status:$('npStatus').value,result:''});
+  db.np.push({id:Date.now(),num:'НП-'+db.seq.np+'/'+y,dateReg:todayStr(),vid:$('npVid').value,otr:$('npOtr').value,act:$('npAct').value==='—'?'':$('npAct').value,subject:s,exec:$('npExec').value,due:$('npDue').value,status:$('npStatus').value,result:''});
   logAct('Заведено производство '+$('npVid').value+': '+s);
   save();clearDraft(3);toast('Производство зарегистрировано: НП-'+db.seq.np+'/'+y);renderNp();renderStats();
 }
@@ -1058,8 +966,7 @@ function addDuty(){
 function updNp(id,f,v){var x=db.np.find(function(n){return n.id===id});if(x){x[f]=v;save();renderNp();renderStats()}}
 function updRec(coll,id,f,v){var x=db[coll].find(function(n){return n.id===id});if(x){x[f]=v;save();renderAll()}}
 function saveInfo(){
-  db.info={address:$('infAddr').value.trim()||db.info.address,phone:$('infPhone').value.trim()||db.info.phone,
-    hot:$('infHot').value.trim()||db.info.hot,hours:$('infHours').value.trim()||db.info.hours};
+  db.info={address:$('infAddr').value.trim()||db.info.address,phone:$('infPhone').value.trim()||db.info.phone,hot:$('infHot').value.trim()||db.info.hot,hours:$('infHours').value.trim()||db.info.hours};
   save();renderInfo();toast('Реквизиты сохранены');
 }
 function delRec(coll,id){
@@ -1071,18 +978,13 @@ function delRec(coll,id){
     save();renderAll();toast('Удалено');
   });
 }
-
-/* ---------- обращение → производство ---------- */
 function citToNp(id){
   var x=db.cit.find(function(n){return n.id===id});if(!x)return;
   db.seq.np++;var y=new Date().getFullYear();
-  db.np.push({id:Date.now(),num:'НП-'+db.seq.np+'/'+y,dateReg:todayStr(),
-    vid:'Надзорное производство',otr:'Исполнение законов, соблюдение прав и свобод человека',
-    subject:'По обращению №'+x.id+': '+x.subject,exec:x.exec,due:x.date,status:'В производстве',result:''});
+  db.np.push({id:Date.now(),num:'НП-'+db.seq.np+'/'+y,dateReg:todayStr(),vid:'Надзорное производство',otr:'Исполнение законов, соблюдение прав и свобод человека',subject:'По обращению №'+x.id+': '+x.subject,exec:x.exec,due:x.date,status:'В производстве',result:''});
   x.status='Исполнено';x.result='Передано в надзорное производство НП-'+db.seq.np+'/'+y;
   logAct('Из обращения №'+x.id+' заведено производство НП-'+db.seq.np+'/'+y);
-  save();toast('Производство НП-'+db.seq.np+'/'+y+' заведено, обращение закрыто');
-  renderAll();
+  save();toast('Производство НП-'+db.seq.np+'/'+y+' заведено, обращение закрыто');renderAll();
 }
 
 /* ---------- журнал событий ---------- */
@@ -1094,41 +996,29 @@ function logAct(text){
 function renderLog(){
   var el=$('logList');if(!el)return;
   var items=db.log||[];
-  el.innerHTML=items.length?items.map(function(x){
-    return '<div class="att-item"><b>'+esc(x.who)+'</b> — '+esc(x.text)+'<br><span style="color:var(--grey)">'+new Date(x.t).toLocaleString('ru-RU')+'</span></div>';
-  }).join('')
-  :'<div class="empty"><span class="big">🗒️</span>Событий пока нет — они появятся после первой записи.</div>';
+  el.innerHTML=items.length?items.map(function(x){return '<div class="att-item"><b>'+esc(x.who)+'</b> — '+esc(x.text)+'<br><span style="color:var(--grey)">'+new Date(x.t).toLocaleString('ru-RU')+'</span></div>'}).join(''):'<div class="empty"><span class="big">🗒️</span>Событий пока нет.</div>';
 }
 
-/* ---------- экспорт в Excel ---------- */
+/* ---------- экспорт в Excel (CSV) ---------- */
 function exportCSV(tableId,title){
   var t=$(tableId);if(!t)return;
-  var rows=Array.from(t.querySelectorAll('tr')).map(function(tr){
-    return Array.from(tr.children).map(function(td){
-      return '"'+td.innerText.trim().replace(/"/g,'""').replace(/\s+/g,' ')+'"';
-    }).join(';');
-  }).join('\r\n');
+  var rows=Array.from(t.querySelectorAll('tr')).map(function(tr){return Array.from(tr.children).map(function(td){return '"'+td.innerText.trim().replace(/"/g,'""').replace(/\s+/g,' ')+'"'}).join(';')}).join('\r\n');
   var blob=new Blob(['\ufeff'+rows],{type:'text/csv;charset=utf-8'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=title+'_'+todayStr()+'.csv';
-  a.click();URL.revokeObjectURL(a.href);
-  logAct('Экспортирована таблица «'+title+'»');save();
-  toast('Файл сохранён — открывается в Excel');
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=title+'_'+todayStr()+'.csv';a.click();URL.revokeObjectURL(a.href);
+  logAct('Экспортирована таблица «'+title+'»');save();toast('Файл сохранён — открывается в Excel');
 }
 function addExportButtons(){
-  var map={regTable:'Корреспонденция',npTable:'Надзорные_производства',citTable:'Обращения_граждан',
-    taskTable:'Поручения',checkTable:'Проверки',planTable:'План_работы',dutyTable:'Дежурства',candTable:'Кандидаты'};
+  var map={regTable:'Корреспонденция',npTable:'Надзорные_производства',citTable:'Обращения_граждан',taskTable:'Поручения',checkTable:'Проверки',planTable:'План_работы',dutyTable:'Дежурства',candTable:'Кандидаты'};
   Object.keys(map).forEach(function(id){
     var t=$(id);if(!t||t.dataset.exp)return;
     t.dataset.exp='1';
-    var card=t.closest('.card');
+    var card=t.closest('.card');if(!card)return;
     var btn=document.createElement('button');
     btn.type='button';btn.className='btn btn-g expBtn';
     btn.style.cssText='position:absolute;top:16px;right:16px;width:auto;padding:5px 10px;font-size:11px';
     btn.textContent='⬇️ Excel';
     btn.onclick=function(){exportCSV(id,map[id])};
-    card.style.position='relative';
-    card.appendChild(btn);
+    card.style.position='relative';card.appendChild(btn);
   });
 }
 
@@ -1136,8 +1026,7 @@ function addExportButtons(){
 function renderOverdue(){
   var b=$('overdueBanner');if(!b)return;
   var act=npVisible().filter(function(x){return NP_ACTIVE.includes(x.status)&&x.due&&new Date(x.due)<new Date()});
-  var tasks=(me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login}))
-    .filter(function(x){return x.status==='В работе'&&x.due&&new Date(x.due)<new Date()});
+  var tasks=(me.npAll?db.tasks:db.tasks.filter(function(x){return x.exec===me.login})).filter(function(x){return x.status==='В работе'&&x.due&&new Date(x.due)<new Date()});
   var n=act.length+tasks.length;
   if(!n){b.style.display='none';return}
   b.style.display='block';
@@ -1147,12 +1036,22 @@ function renderOverdue(){
 /* ---------- чек-листы ---------- */
 var CHK_TPL={
  'Надзорное производство':['Запрошены и изучены документы','Отобраны объяснения (опрошены лица)','Проверена правовая база вопроса','Составлен акт реагирования (при необходимости)','Копии актов направлены в орган','Контроль результата (исполнение)'],
+ 'Проверка исполнения законов':['Составлен план проверки','Запрошены документы','Проведён выезд / осмотр объекта','Отобраны объяснения','Оформлены материалы проверки','Составлен акт (заключение) проверки'],
  'Проверка':['Составлен план проверки','Запрошены документы','Проведён выезд / осмотр объекта','Отобраны объяснения','Оформлены материалы проверки','Составлен акт (заключение) проверки'],
+ 'Рассмотрение обращения гражданина':['Обращение зарегистрировано','Проверены доводы заявителя','Запрошены документы (при необходимости)','Подготовлен проект ответа','Ответ направлен заявителю','Контроль исполнения'],
+ 'Производство по актам реагирования':['Акт составлен','Акт зарегистрирован','Направлен руководителю органа','Проконтролировано рассмотрение'],
  'Протест':['Установлены правовые основания (ст. 23 ФЗ «О прокуратуре»)','Определён акт, подлежащий опротестованию','Протест составлен и подписан','Направлен руководителю органа','Проконтролировано рассмотрение (10 дней)'],
  'Представление':['Установлены причины выявленных нарушений','Сформулированы конкретные требования об устранении','Представление внесено руководителю органа','Проконтролировано рассмотрение (1 месяц)'],
  'Предостережение':['Есть основания по ст. 25.1 ФЗ «О прокуратуре»','Лицо / орган надлежаще уведомлены','Предостережение объявлено с разъяснением последствий неисполнения'],
  'Постановление':['Установлены признаки нарушения (ст. 28 ФЗ «О прокуратуре»)','Собраны материалы (протоколы, объяснения)','Постановление возбуждено и утверждено прокурором','Направлено в уполномоченный орган'],
- 'Обращение в суд':['Определены требования и процессуальное положение прокурора','Собраны и оформлены доказательства','Иск (заявление) составлен','Подано в суд','Проконтролировано движение дела']
+ 'Обращение в суд':['Определены требования и процессуальное положение прокурора','Собраны и оформлены доказательства','Иск (заявление) составлен','Подано в суд','Проконтролировано движение дела'],
+ 'Антикоррупционная экспертиза НПА':['Акт получен и изучен','Выявлены коррупциогенные факторы','Подготовлено требование об изменении акта','Требование направлено','Проконтролировано изменение акта'],
+ 'Производство по направлению материалов в следственные органы':['Материалы проверены и оформлены','Составлено сопроводительное письмо','Материалы направлены в СК','Проконтролирована регистрация материалов','Проконтролировано решение (возбуждение / отказ)'],
+ 'Надзор за следствием':['Проверены законность решений следственных органов','Приняты меры реагирования (требования, постановления)','Проконтролировано устранение нарушений'],
+ 'Надзор за дознанием':['Проверены законность решений органов дознания','Приняты меры реагирования','Проконтролировано устранение нарушений'],
+ 'Надзор за ОРД':['Проверены законность ОРМ','Приняты меры реагирования','Проконтролировано устранение нарушений'],
+ 'Надзор за исполнением наказаний':['Проведена проверка ИУ','Отобраны объяснения осуждённых','Приняты меры реагирования','Проконтролировано устранение нарушений'],
+ 'Иное':['Проверены материалы','Приняты меры реагирования','Проконтролировано устранение нарушений']
 };
 var chkNpId=null;
 function openChk(id){
@@ -1161,9 +1060,7 @@ function openChk(id){
   if(!db.chk[id]||db.chk[id].length!==items.length)db.chk[id]=items.map(function(){return false});
   var st=db.chk[id];
   $('chkModalTitle').textContent='☑ Чек-лист · '+x.num;
-  $('chkModalBody').innerHTML=items.map(function(it,i){
-    return '<label class="chk-item"><input type="checkbox" '+(st[i]?'checked':'')+' onchange="toggleChk('+i+',this.checked)"> '+esc(it)+'</label>';
-  }).join('');
+  $('chkModalBody').innerHTML=items.map(function(it,i){return '<label class="chk-item"><input type="checkbox" '+(st[i]?'checked':'')+' onchange="toggleChk('+i+',this.checked)"> '+esc(it)+'</label>'}).join('');
   $('chkModalWrap').style.display='flex';
 }
 function toggleChk(i,v){var st=db.chk[chkNpId];if(!st)return;st[i]=v;save()}
@@ -1184,8 +1081,7 @@ function printNp(id){
    +(x.act.by?'<p><b>Составил:</b> '+esc(x.act.by)+' · <b>Способ обнаружения:</b> '+esc(x.act.way||'—')+'</p>':'')
    +(x.act.need&&x.act.need!=='Определить позже'?'<p><b>Акт реагирования:</b> '+esc(x.act.need)+'</p>':''):'';
   var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(x.num)+'</title>'
-   +'<style>body{font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;max-width:700px;margin:24px auto;color:#000}'
-   +'h4{text-align:center;margin:6px 0 16px}p{margin:8px 0}</style></head><body>'
+   +'<style>body{font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;max-width:700px;margin:24px auto;color:#000}h4{text-align:center;margin:6px 0 16px}p{margin:8px 0}</style></head><body>'
    +'<p style="text-align:right">УТВЕРЖДАЮ<br>Прокурор Тракторозаводского района<br>г. Челябинска</p>'
    +'<h4>КАРТОЧКА НАДЗОРНОГО ПРОИЗВОДСТВА '+esc(x.num)+'</h4>'
    +'<p><b>Дата регистрации:</b> '+fmt(x.dateReg)+'</p>'
@@ -1209,8 +1105,7 @@ function printNp(id){
 function fillDocNp(){
   var el=$('docNp');if(!el)return;
   var v=el.value;var list=npVisible();
-  el.innerHTML=(list.length?list.map(function(x){return '<option value="'+x.id+'">'+esc(x.num)+' — '+esc(x.subject).slice(0,60)+'</option>'}).join('')
-    :'<option value="">— производств нет, заполните поля ниже —</option>');
+  el.innerHTML=(list.length?list.map(function(x){return '<option value="'+x.id+'">'+esc(x.num)+' — '+esc(x.subject).slice(0,60)+'</option>'}).join(''):'<option value="">— производств нет, заполните поля ниже —</option>');
   if(v&&list.some(function(x){return String(x.id)===v}))el.value=v;
   db.seq.doc=db.seq.doc||0;
   var out=$('docOut');
@@ -1225,8 +1120,7 @@ function orgHeader(){
   var i=db.info||{};
   var addr=(i.address&&i.address.indexOf('заполните')<0)?i.address:'454006, г. Челябинск, ул. ____________, д. ___';
   var phone=(i.phone&&i.phone.indexOf('000-00-00')<0)?i.phone:'+7 (351) ___-__-__';
-  return '<table><tr><td class="stamp">ПРОКУРАТУРА<br>ТРАКТОРОЗАВОДСКОГО РАЙОНА<br>г. ЧЕЛЯБИНСКА<br>'+esc(addr)+'<br>тел. '+esc(phone)+'</td>'
-   +'<td class="addr" style="width:45%"></td></tr></table>';
+  return '<table><tr><td class="stamp">ПРОКУРАТУРА<br>ТРАКТОРОЗАВОДСКОГО РАЙОНА<br>г. ЧЕЛЯБИНСКА<br>'+esc(addr)+'<br>тел. '+esc(phone)+'</td><td class="addr" style="width:45%"></td></tr></table>';
 }
 function buildDocHtml(){
   var x=db.np.find(function(n){return String(n.id)===String($('docNp').value)});
@@ -1234,9 +1128,7 @@ function buildDocHtml(){
   var subj=(x?x.subject:$('docSubj').value.trim())||'______________';
   var type=$('docType').value;
   var act=x&&x.act?x.act:null;
-  var actLine=act?'<p><b>Сведения из акта:</b> '+fmt(act.date)+(act.time?', '+act.time:'')+(act.place?', место: '+esc(act.place):'')
-   +(act.person?'; лицо — '+esc(act.person)+(act.org?' ('+esc(act.org)+')':''):'')
-   +(act.witness?'; присутствовали: '+esc(act.witness):'')+(act.norm?'; нарушена '+esc(act.norm):'')+'.</p>':'';
+  var actLine=act?'<p><b>Сведения из акта:</b> '+fmt(act.date)+(act.time?', '+act.time:'')+(act.place?', место: '+esc(act.place):'')+(act.person?'; лицо — '+esc(act.person)+(act.org?' ('+esc(act.org)+')':''):'')+(act.witness?'; присутствовали: '+esc(act.witness):'')+(act.norm?'; нарушена '+esc(act.norm):'')+'.</p>':'';
   var refline=($('docOut')&&$('docOut').value.trim())?$('docOut').value.trim():'Исх. № ______ от «___» ____________ 20___ г.';
   var who='Руководителю (наименование органа, должность, ФИО)';
   var head=orgHeader();
@@ -1245,46 +1137,14 @@ function buildDocHtml(){
    +'<p>«___» ____________ 20___ г.</p>'
    +'<p class="foot">Исп.: ФИО исполнителя, тел.</p>';
   var B={
-'Протест':{to:who,sub:'на ______________',body:
-'<p>Изучив '+esc(subj)+', установлено, что ______________ противоречит действующему законодательству — ст. ______ ______ (указать норму и акт).</p>'
-+'<p>На основании изложенного, руководствуясь ст. 23 Федерального закона «О прокуратуре Российской Федерации»,</p>'
-+'<p style="text-align:center"><b>ПРОТЕСТУЮ:</b></p>'
-+'<p>отменить ______________ как противоречащее закону.</p>'
-+'<p>Предлагаю уведомить прокуратуру района о результатах рассмотрения протеста в течение 10 дней со дня его поступления (ч. 2 ст. 23 Федерального закона «О прокуратуре Российской Федерации»).</p>'},
-'Представление':{to:who,sub:'об устранении нарушений закона',body:
-'<p>Проведённой проверкой по надзорному производству '+esc(num)+' ('+esc(subj)+') установлены нарушения закона: ______________.</p>'
-+actLine
-+'<p>Причинами нарушений явились: ______________.</p>'
-+'<p>На основании изложенного, руководствуясь ст. 24 Федерального закона «О прокуратуре Российской Федерации», внося представление, требую:</p>'
-+'<p>1) устранить выявленные нарушения закона;<br>2) привлечь виновных лиц к установленной законом ответственности;<br>3) о результатах рассмотрения представления в месячный срок сообщить прокурору района.</p>'},
-'Предостережение':{to:'(наименование органа / должностного лица)',sub:'о недопустимости нарушения закона',body:
-'<p>В связи с '+esc(subj)+' на основании ст. 25.1 Федерального закона «О прокуратуре Российской Федерации» предостерегаю Вас от нарушения закона при ______________.</p>'
-+'<p>В случае неисполнения требований закона Вы будете привлечены к ответственности в установленном законом порядке.</p>'
-+'<p>Разъясняю право обжаловать настоящее предостережение в порядке, установленном законом.</p>'},
-'Постановление':{to:'(в уполномоченный орган / должностному лицу, правомочному рассматривать дело)',sub:'о возбуждении дела об административном правонарушении',body:
-'<p>Прокурор района, рассмотрев материалы надзорного производства '+esc(num)+' ('+esc(subj)+'),</p>'
-+actLine
-+'<p><b>УСТАНОВИЛ:</b> ______________ — признаки правонарушения, предусмотренного ст. ______ КоАП РФ.</p>'
-+'<p>Руководствуясь ст. 28 Федерального закона «О прокуратуре Российской Федерации», ст. 28.4 КоАП РФ,</p>'
-+'<p style="text-align:center"><b>ПОСТАНОВИЛ:</b></p>'
-+'<p>1. Возбудить дело об административном правонарушении.</p>'
-+'<p>2. Направить материалы в уполномоченный орган (должностному лицу) для рассмотрения по существу.</p>'},
-'Обращение в суд':{to:'В __________________ районный суд г. Челябинска',sub:'(исковое заявление / административное исковое заявление)',body:
-'<p style="text-align:center"><b>(ИСКОВОЕ ЗАЯВЛЕНИЕ / АДМИНИСТРАТИВНОЕ ИСКОВОЕ ЗАЯВЛЕНИЕ)</b></p>'
-+'<p>в защиту прав неопределённого круга лиц / по надзорному производству '+esc(num)+'</p>'
-+'<p><b>Предмет обращения:</b> '+esc(subj)+'</p>'
-+actLine
-+'<p><b>Фактические обстоятельства:</b> ______________.</p>'
-+'<p><b>Нормативное обоснование:</b> ст. ______ ______.</p>'
-+'<p>На основании изложенного, руководствуясь ст. 45 ГПК РФ (ст. 39 КАС РФ),</p>'
-+'<p style="text-align:center"><b>ПРОШУ:</b></p>'
-+'<p>______________.</p>'
-+'<p><b>Приложение:</b> копии документов по производству, расчёты, объяснения.</p>'},
-'Ходатайство о приобщении доказательств':{to:'(наименование суда / органа расследования)',sub:'о приобщении к делу доказательств',body:
-'<p>В связи с рассмотрением дела (материала) '+esc(num)+' на основании ст. 57 УПК РФ (ст. 35 ГПК РФ) ходатайствую о приобщении к делу следующих доказательств:</p>'
-+'<p>1) ______________;<br>2) ______________.</p>'
-+'<p>Приобщаемые доказательства подтверждают: '+esc(subj)+'.</p>'}};
-  var d=B[type]||B['Протест'];
+'Протест':{to:who,sub:'на ______________',body:'<p>Изучив '+esc(subj)+', установлено, что ______________ противоречит действующему законодательству — ст. ______ ______ (указать норму и акт).</p><p>На основании изложенного, руководствуясь ст. 23 Федерального закона «О прокуратуре Российской Федерации»,</p><p style="text-align:center"><b>ПРОТЕСТУЮ:</b></p><p>отменить ______________ как противоречащее закону.</p><p>Предлагаю уведомить прокуратуру района о результатах рассмотрения протеста в течение 10 дней со дня его поступления (ч. 2 ст. 23 Федерального закона «О прокуратуре Российской Федерации»).</p>'},
+'Представление':{to:who,sub:'об устранении нарушений закона',body:'<p>Проведённой проверкой по надзорному производству '+esc(num)+' ('+esc(subj)+') установлены нарушения закона: ______________.</p>'+actLine+'<p>Причинами нарушений явились: ______________.</p><p>На основании изложенного, руководствуясь ст. 24 Федерального закона «О прокуратуре Российской Федерации», внося представление, требую:</p><p>1) устранить выявленные нарушения закона;<br>2) привлечь виновных лиц к установленной законом ответственности;<br>3) о результатах рассмотрения представления в месячный срок сообщить прокурору района.</p>'},
+'Предостережение':{to:'(наименование органа / должностного лица)',sub:'о недопустимости нарушения закона',body:'<p>В связи с '+esc(subj)+' на основании ст. 25.1 Федерального закона «О прокуратуре Российской Федерации» предостерегаю Вас от нарушения закона при ______________.</p><p>В случае неисполнения требований закона Вы будете привлечены к ответственности в установленном законом порядке.</p><p>Разъясняю право обжаловать настоящее предостережение в порядке, установленном законом.</p>'},
+'Постановление':{to:'(в уполномоченный орган / должностному лицу, правомочному рассматривать дело)',sub:'о возбуждении дела об административном правонарушении',body:'<p>Прокурор района, рассмотрев материалы надзорного производства '+esc(num)+' ('+esc(subj)+'),</p>'+actLine+'<p><b>УСТАНОВИЛ:</b> ______________ — признаки правонарушения, предусмотренного ст. ______ КоАП РФ.</p><p>Руководствуясь ст. 28 Федерального закона «О прокуратуре Российской Федерации», ст. 28.4 КоАП РФ,</p><p style="text-align:center"><b>ПОСТАНОВИЛ:</b></p><p>1. Возбудить дело об административном правонарушении.</p><p>2. Направить материалы в уполномоченный орган (должностному лицу) для рассмотрения по существу.</p>'},
+'Обращение в суд':{to:'В __________________ районный суд г. Челябинска',sub:'(исковое заявление / административное исковое заявление)',body:'<p style="text-align:center"><b>(ИСКОВОЕ ЗАЯВЛЕНИЕ / АДМИНИСТРАТИВНОЕ ИСКОВОЕ ЗАЯВЛЕНИЕ)</b></p><p>в защиту прав неопределённого круга лиц / по надзорному производству '+esc(num)+'</p><p><b>Предмет обращения:</b> '+esc(subj)+'</p>'+actLine+'<p><b>Фактические обстоятельства:</b> ______________.</p><p><b>Нормативное обоснование:</b> ст. ______ ______.</p><p>На основании изложенного, руководствуясь ст. 45 ГПК РФ (ст. 39 КАС РФ),</p><p style="text-align:center"><b>ПРОШУ:</b></p><p>______________.</p><p><b>Приложение:</b> копии документов по производству, расчёты, объяснения.</p>'},
+'Требование об изменении НПА':{to:'(ОМСУ / должностному лицу)',sub:'в порядке антикоррупционной экспертизы (172-ФЗ)',body:'<p>По результатам антикоррупционной экспертизы нормативного правового акта ______________ (по надзорному производству '+esc(num)+', предмет: '+esc(subj)+') выявлены коррупциогенные факторы: ______________.</p>'+actLine+'<p>На основании ст. 6 Федерального закона от 17.07.2009 № 172-ФЗ «Об антикоррупционной экспертизе нормативных правовых актов и проектов нормативных правовых актов» требую внести изменения в указанный акт в течение ______________.</p>'},
+'Иное':{to:'(адресат)',sub:'______________',body:'<p>По надзорному производству '+esc(num)+', предмет: '+esc(subj)+'.</p>'+actLine+'<p>______________.</p>'}};
+  var d=B[type]||B['Иное'];
   return head
    +'<p class="ref" style="margin-top:8px">'+refline+'<br>На № ______ от «___» ____________ 20___ г.</p>'
    +'<p class="addr" style="margin-top:-56px">'+esc(d.to)+'</p>'
@@ -1293,22 +1153,11 @@ function buildDocHtml(){
    +sign;
 }
 function wrapDoc(inner){return '<div style="font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;color:#000">'+inner+'</div>'}
-function genDoc(){
-  var el=$('docPreview');if(!el)return;
-  el.innerHTML=wrapDoc(buildDocHtml());
-}
-function copyDocRemoved(){}
+function genDoc(){var el=$('docPreview');if(!el)return;el.innerHTML=wrapDoc(buildDocHtml())}
 function downloadDoc(){
-  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
-   +'body{font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;color:#000;max-width:720px;margin:0 auto;padding:40px}'
-   +'table{border-collapse:collapse;width:100%} td{border:none;padding:0}'
-   +'.stamp{font-size:11pt;line-height:1.35;text-align:left}'
-   +'.addr{font-size:12pt;text-align:right}.ref{font-size:11pt}'
-   +'.doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}'
-   +'.sign{margin-top:44px}.foot{font-size:10pt;color:#333}</style></head><body>'+buildDocHtml()+'</body></html>';
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;color:#000;max-width:720px;margin:0 auto;padding:40px}table{border-collapse:collapse;width:100%}td{border:none;padding:0}.stamp{font-size:11pt;line-height:1.35;text-align:left}.addr{font-size:12pt;text-align:right}.ref{font-size:11pt}.doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}.sign{margin-top:44px}.foot{font-size:10pt;color:#333}</style></head><body>'+buildDocHtml()+'</body></html>';
   var blob=new Blob(['\ufeff'+html],{type:'application/msword'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=$('docType').value+'_'+todayStr()+'.doc';a.click();URL.revokeObjectURL(a.href);
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=$('docType').value+'_'+todayStr()+'.doc';a.click();URL.revokeObjectURL(a.href);
   db.seq.doc=(db.seq.doc||0)+1;
   logAct('Сформирован документ «'+$('docType').value+'»');
   save();
@@ -1319,13 +1168,7 @@ function downloadDoc(){
 function printDoc(){
   var w=window.open('','_blank');
   if(!w){toast('Разрешите всплывающие окна для печати',true);return}
-  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
-   +'body{font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;color:#000;max-width:720px;margin:0 auto;padding:40px}'
-   +'table{border-collapse:collapse;width:100%} td{border:none;padding:0}'
-   +'.stamp{font-size:11pt;line-height:1.35;text-align:left}'
-   +'.addr{font-size:12pt;text-align:right}.ref{font-size:11pt}'
-   +'.doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}'
-   +'.sign{margin-top:44px}.foot{font-size:10pt;color:#333}</style></head><body>'+buildDocHtml()+'</body></html>');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:\'Times New Roman\',serif;font-size:14pt;line-height:1.6;color:#000;max-width:720px;margin:0 auto;padding:40px}table{border-collapse:collapse;width:100%}td{border:none;padding:0}.stamp{font-size:11pt;line-height:1.35;text-align:left}.addr{font-size:12pt;text-align:right}.ref{font-size:11pt}.doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}.sign{margin-top:44px}.foot{font-size:10pt;color:#333}</style></head><body>'+buildDocHtml()+'</body></html>');
   w.document.close();w.focus();w.print();
 }
 
@@ -1355,9 +1198,7 @@ function makeReport(){
 }
 function copyReport(){
   var el=$('repText');el.select();
-  (navigator.clipboard?navigator.clipboard.writeText(el.value):Promise.reject())
-   .then(function(){toast('Свод скопирован')})
-   .catch(function(){document.execCommand('copy');toast('Свод скопирован')});
+  (navigator.clipboard?navigator.clipboard.writeText(el.value):Promise.reject()).then(function(){toast('Свод скопирован')}).catch(function(){document.execCommand('copy');toast('Свод скопирован')});
 }
 function printReport(){
   var w=window.open('','_blank');
@@ -1370,8 +1211,7 @@ function printReport(){
 function fillActNp(){
   var el=$('actNp');if(!el)return;
   var v=el.value;var list=npVisible();
-  el.innerHTML=(list.length?list.map(function(x){return '<option value="'+x.id+'">'+esc(x.num)+' — '+esc(x.subject).slice(0,60)+'</option>'}).join('')
-    :'<option value="">— производств нет —</option>');
+  el.innerHTML=(list.length?list.map(function(x){return '<option value="'+x.id+'">'+esc(x.num)+' — '+esc(x.subject).slice(0,60)+'</option>'}).join(''):'<option value="">— производств нет —</option>');
   if(v&&list.some(function(x){return String(x.id)===v}))el.value=v;
   loadActForm();
 }
@@ -1394,10 +1234,7 @@ function loadActForm(){
 function saveAct(){
   var x=db.np.find(function(n){return String(n.id)===String($('actNp').value)});
   if(!x){toast('Выберите производство в списке',true);return}
-  x.act={date:$('actDate').value,time:$('actTime').value,place:$('actPlace').value.trim(),
-    person:$('actPerson').value.trim(),org:$('actOrg').value.trim(),witness:$('actWitness').value.trim(),
-    violation:$('actViolation').value.trim(),norm:$('actNorm').value.trim(),way:$('actWay').value,
-    by:$('actBy').value.trim()||me.login,need:$('actNeed').value};
+  x.act={date:$('actDate').value,time:$('actTime').value,place:$('actPlace').value.trim(),person:$('actPerson').value.trim(),org:$('actOrg').value.trim(),witness:$('actWitness').value.trim(),violation:$('actViolation').value.trim(),norm:$('actNorm').value.trim(),way:$('actWay').value,by:$('actBy').value.trim()||me.login,need:$('actNeed').value};
   logAct('Заполнены данные акта по производству '+x.num);
   save();toast('Данные акта сохранены для '+x.num);
 }
@@ -1407,11 +1244,7 @@ function clearAct(){
 }
 
 /* ---------- шаблоны поручений ---------- */
-function applyTaskTemplate(val){
-  if(!val)return;
-  $('taskText').value=val;
-  $('taskText').focus();
-}
+function applyTaskTemplate(val){if(!val)return;$('taskText').value=val;$('taskText').focus()}
 
 /* ---------- импорт CSV ---------- */
 function parseCSV(text){
@@ -1452,9 +1285,7 @@ function handleImport(files){
           db.cit.push({id:db.seq.cit,fio:row.fio,date:row.date||todayStr(),way:row.way||'Почта',days:+row.days||30,subject:row.subject||'',exec:row.exec||me.login,status:'В работе',result:''});cit++;
         }else if(row.subject&&(row.vid||row.otr)){
           db.seq.np++;
-          db.np.push({id:Date.now()+idx,num:row.num||('НП-'+db.seq.np+'/'+new Date().getFullYear()),dateReg:todayStr(),
-            vid:row.vid||'Надзорное производство',otr:row.otr||'Исполнение законов, соблюдение прав и свобод человека',
-            subject:row.subject,exec:row.exec||me.login,due:row.due||'',status:row.status||'В производстве',result:''});np++;
+          db.np.push({id:Date.now()+idx,num:row.num||('НП-'+db.seq.np+'/'+new Date().getFullYear()),dateReg:todayStr(),vid:row.vid||'Надзорное производство',otr:row.otr||'Исполнение законов, соблюдение прав и свобод человека',subject:row.subject,exec:row.exec||me.login,due:row.due||'',status:row.status||'В производстве',result:''});np++;
         }
       });
       logAct('Импорт из CSV: корреспонденция '+reg+', обращения '+cit+', НП '+np);
@@ -1469,7 +1300,7 @@ function handleImport(files){
   r.readAsText(files[0],'utf-8');
 }
 
-/* ---------- тренажёр к аттестации ---------- */
+/* ---------- тренажёр ---------- */
 var QUIZ=[
  {q:'В какой срок подлежит рассмотрению протест, принесённый прокурором?',a:['10 дней','3 дня','1 месяц','Немедленно'],r:0},
  {q:'В какой срок подлежит рассмотрению представление прокурора об устранении нарушений закона?',a:['10 дней','1 месяц','15 дней','6 месяцев'],r:1},
@@ -1484,7 +1315,7 @@ var QUIZ=[
  {q:'Прокурор при осуществлении надзора вправе:',a:['Отменять любые решения органов','Вносить представления, приносить протесты, обращаться в суд','Возглавлять следствие по всем делам','Контролировать расходы бюджетных организаций напрямую'],r:1},
  {q:'Приказ Генпрокурора РФ от 07.12.2007 № 195 регулирует:',a:['Порядок рассмотрения обращений граждан','Организацию прокурорского надзора','Кадровый резерв','Статистическую отчётность'],r:1},
  {q:'Продление контрольного срока надзорного производства осуществляется:',a:['Помощником прокурора самостоятельно','Только с разрешения прокурора района','Автоматически по истечении срока','Заявлением в суд'],r:1},
- {q:'Дублирующие акты реагирования (протест, представление) направляются:',a:['Только в суд','Копии — руководителю проверяемого органа','Только заявителю','Не направляются'],r:1}
+ {q:'Копии актов реагирования (протест, представление) направляются:',a:['Только в суд','Копии — руководителю проверяемого органа','Только заявителю','Не направляются'],r:1}
 ];
 var quizQ=0,quizOk=0,quizTotal=0;
 function renderQuiz(){
@@ -1514,7 +1345,7 @@ function renderAdm(){
    +'<p style="margin:10px 0 6px"><b>Доступные разделы:</b></p>'
    +'<p>'+Object.keys(TABS).map(function(i){return '<label style="display:inline-block;margin:0 14px 6px 0"><input type="checkbox" class="adTab" value="'+i+'" '+(u.tabs.includes(+i)?'checked':'')+' style="width:auto;margin-right:4px"> '+TABS[i]+'</label>'}).join('')+'</p>'
    +'<p style="margin:10px 0 6px"><b>Право создавать и редактировать:</b></p>'
-   +'<p>'+[2,3,4,5,7,9,10,11,13].map(function(i){return '<label style="display:inline-block;margin:0 14px 6px 0"><input type="checkbox" class="adEdit" value="'+i+'" '+(u.edit.includes(i)?'checked':'')+' style="width:auto;margin-right:4px"> '+TABS[i]+'</label>'}).join('')+'</p>'
+      +'<p>'+[2,3,4,5,7,9,10,11,13].map(function(i){return '<label style="display:inline-block;margin:0 14px 6px 0"><input type="checkbox" class="adEdit" value="'+i+'" '+(u.edit.includes(i)?'checked':'')+' style="width:auto;margin-right:4px"> '+TABS[i]+'</label>'}).join('')+'</p>'
    +'<p style="margin:12px 0">'
    +'<label style="display:inline-block;margin-right:18px"><input type="checkbox" id="adDel" '+(u.del?'checked':'')+' style="width:auto;margin-right:4px"> удаление записей</label>'
    +'<label style="display:inline-block"><input type="checkbox" id="adAdmin" '+(u.admin?'checked':'')+' style="width:auto;margin-right:4px"> администратор системы</label></p>'
@@ -1553,14 +1384,14 @@ function addUser(){
   $('admUser').value=users.length-1;renderAdm();toast('Сотрудник добавлен. Настройте права.');
 }
 
-/* ---------- автозапуск с подтягиванием облака ---------- */
+/* ---------- автозапуск ---------- */
 (function(){
   load();
+  fillSelects();
   initDrafts();
   if(cloudId){
     cloudPull().then(function(raw){
-      if(raw){cloudApply(raw);
-        if(me)renderAll();}
+      if(raw)cloudApply(raw);
     });
   }
   var savedLogin=localStorage.getItem('nador_user');
