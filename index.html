@@ -74,7 +74,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .overdue-banner:hover{border-color:#ff8a8a}
 .overdue-banner b{color:#ff8a8a}
 @media print{
-  #side,#mainHead,#toast,#modalWrap,.expBtn,.btn,.row2 button,.row3 button{display:none!important}
+  #side,#mainHead,#toast,#modalWrap,#chkModalWrap,.expBtn,.btn,.row2 button,.row3 button{display:none!important}
   body{background:#fff;color:#000}
   .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
   th{color:#000;background:#eee}
@@ -87,7 +87,17 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .chk-item:hover{background:rgba(184,150,62,.05)}
 #chkModalWrap{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:95}
 #chkModal{background:var(--panel);border:1px solid var(--line);border-top:3px double var(--gold);border-radius:4px;padding:20px;max-width:520px;width:92%;max-height:85vh;overflow-y:auto}
-.doc-area{min-height:260px;font-size:14px;line-height:1.6}
+/* ---------- бланк документа ---------- */
+.blank-preview{background:#fff;color:#000;font-family:'Times New Roman',Times,serif;font-size:14pt;line-height:1.6;
+  padding:26px 30px;border-radius:3px;min-height:320px;max-height:600px;overflow-y:auto}
+.blank-preview table{border-collapse:collapse;width:100%}
+.blank-preview td{border:none;padding:0}
+.blank-preview .stamp{font-size:11pt;line-height:1.35;text-align:left}
+.blank-preview .addr{font-size:12pt;text-align:right}
+.blank-preview .ref{font-size:11pt}
+.blank-preview .doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px;letter-spacing:.04em}
+.blank-preview .sign{margin-top:44px}
+.blank-preview .foot{font-size:10pt;color:#333}
 /* ---------- тост и модалка ---------- */
 #toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#fff;padding:12px 20px;border-radius:4px;font-weight:700;display:none;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:'Times New Roman',Times,serif}
 #toast.errT{background:var(--red);color:#fff}
@@ -142,6 +152,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <h3>⏰ Требующие внимания</h3>
         <div id="attention"></div>
       </div>
+      <div class="card"><h3>🗓️ Контрольные сроки: ближайшие 14 дней</h3><div id="calBox"></div></div>
       <div class="card"><h3>🗒️ Последние события</h3><div id="logList"></div></div>
       <div class="card"><h3>🕘 График личного приёма</h3>
         <p class="muted" style="line-height:1.7">Приём граждан: <b style="color:var(--txt)">вторник и четверг, 14:00–18:00, каб. 12</b>.<br>
@@ -215,21 +226,25 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <div style="overflow-x:auto"><table id="npTable"></table></div>
       </div>
       <div class="card">
-        <h3>📝 Генератор актов и документов</h3>
+        <h3>📝 Генератор актов и документов (бланки)</h3>
         <div class="row2">
-          <div><label>Производство</label><select id="docNp" onchange="genDoc()"></select></div>
+          <div><label>Производство (необязательно)</label><select id="docNp" onchange="docPick()"></select></div>
           <div><label>Тип документа</label><select id="docType" onchange="genDoc()">
             <option>Протест</option><option>Представление</option><option>Предостережение</option>
             <option>Постановление</option><option>Обращение в суд</option><option>Ходатайство о приобщении доказательств</option>
           </select></div>
         </div>
-        <textarea id="docText" class="doc-area"></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button type="button" class="btn btn-g" style="width:auto" onclick="copyDoc()">📋 Скопировать</button>
-          <button type="button" class="btn btn-g" style="width:auto" onclick="downloadDoc()">⬇️ Скачать .doc</button>
-          <button type="button" class="btn btn-g" style="width:auto" onclick="printDoc()">🖨 Печать</button>
+        <div class="row2">
+          <div><label>Номер производства (вручную)</label><input id="docNum" placeholder="напр. НП-1/2026"></div>
+          <div><label>Предмет (вручную)</label><input id="docSubj" placeholder="существо вопроса, объект"></div>
         </div>
-        <p class="hint">Текст формируется по шаблону с подстановкой данных выбранного производства. Реквизиты и статьи закона проверьте перед направлением — шаблон не заменяет юридическую работу.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px">
+          <button type="button" class="btn btn-g" style="width:auto" onclick="genDoc()">🔁 Сформировать</button>
+          <button type="button" class="btn btn-g" style="width:auto" onclick="downloadDoc()">⬇️ Скачать .doc</button>
+          <button type="button" class="btn btn-g" style="width:auto" onclick="printDoc()">🖨 Печать бланка</button>
+        </div>
+        <div class="blank-preview" id="docPreview" contenteditable="true"></div>
+        <p class="hint">Бланк можно править прямо в поле (оно редактируемое), затем скачать в Word или распечатать. Пропуски «ст. ____» и конкретику заполняйте самостоятельно — шаблон не заменяет юридическую работу.</p>
       </div>
     </section>
 
@@ -675,7 +690,7 @@ function renderAll(){
   renderPlan();renderTasks();renderDuty();renderStat();renderInfo();
   if(me.admin)renderAdm();
   renderOverdue();renderLog();addExportButtons();
-  fillDocNp();renderQuiz();
+  fillDocNp();renderQuiz();renderCalendar();
   renderSync();
 }
 
@@ -710,6 +725,34 @@ function renderAttention(){
   (me.npAll?db.tasks:db.tasks.filter(x=>x.exec===me.login)).forEach(x=>{
     if(x.status==='В работе'&&x.due)html+=attLine('Поручение №'+x.id,x.text,x.exec,x.due)});
   $('attention').innerHTML=html||`<div class="empty"><span class="big">✅</span>Просроченных и срочных записей нет. Все сроки под контролем.</div>`;
+}
+function renderCalendar(){
+  const box=$('calBox');if(!box)return;
+  const items=[];
+  npVisible().forEach(x=>{if(x.due&&NP_ACTIVE.includes(x.status))items.push({d:x.due,t:'НП '+x.num,s:x.subject,e:x.exec})});
+  db.cit.forEach(x=>{if(x.status==='В работе'){
+    const due=new Date(new Date(x.date).getTime()+x.days*864e5).toISOString().slice(0,10);
+    items.push({d:due,t:'Обращение №'+x.id,s:x.subject,e:x.exec})}});
+  (me.npAll?db.tasks:db.tasks.filter(x=>x.exec===me.login)).forEach(x=>{
+    if(x.status==='В работе'&&x.due)items.push({d:x.due,t:'Поручение №'+x.id,s:x.text,e:x.exec})});
+  const days={};
+  const today=new Date();today.setHours(0,0,0,0);
+  items.forEach(it=>{
+    const dd=new Date(it.d);if(isNaN(dd))return;dd.setHours(0,0,0,0);
+    const diff=Math.round((dd-today)/864e5);
+    if(diff<=13){days[it.d]=days[it.d]||[];days[it.d].push(it)}
+  });
+  const keys=Object.keys(days).sort();
+  box.innerHTML=keys.length?keys.map(d=>{
+    const dd=new Date(d);dd.setHours(0,0,0,0);
+    const diff=Math.round((dd-today)/864e5);
+    const label=dd.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+    const mark=diff<0?'🔴 просрочено':diff===0?'🟠 сегодня':diff<=3?'🟡 горит':'· ';
+    const cls=diff<0?'overdue':diff<=3?'soon':'';
+    return `<div class="att-item ${cls}"><b>${mark} ${label}</b><br>`+
+      days[d].map(it=>`<span style="font-size:12px">— ${esc(it.t)}: ${esc(it.s)} (исп. ${esc(it.e)})</span>`).join('<br>')+`</div>`;
+  }).join('')
+  :`<div class="empty"><span class="big">🗓️</span>На ближайшие две недели контрольных сроков нет.</div>`;
 }
 function renderReg(){
   const q=($('regSearch').value||'').toLowerCase();
@@ -1006,136 +1049,118 @@ function printNp(id){
   w.document.write(html);w.document.close();w.focus();w.print();
 }
 
-/* ---------- генератор документов ---------- */
+/* ---------- генератор документов: настоящие бланки ---------- */
 function fillDocNp(){
-  const el=$('docNp');if(!el)return;const v=el.value;
-  el.innerHTML=npVisible().map(x=>`<option value="${x.id}">${esc(x.num)} — ${esc(x.subject).slice(0,60)}</option>`).join('')||'<option value="">— производств нет —</option>';
-  if(v)el.value=v;
+  const el=$('docNp');if(!el)return;
+  const v=el.value;const list=npVisible();
+  el.innerHTML=(list.length?list.map(x=>`<option value="${x.id}">${esc(x.num)} — ${esc(x.subject).slice(0,60)}</option>`).join('')
+    :'<option value="">— производств нет, заполните поля ниже —</option>');
+  if(v&&list.some(x=>String(x.id)===v))el.value=v;
+}
+function docPick(){
+  const x=db.np.find(n=>String(n.id)===String($('docNp').value));
+  if(x){$('docNum').value=x.num;$('docSubj').value=x.subject}
   genDoc();
 }
-function genDoc(){
-  const el=$('docText');if(!el)return;
-  const x=db.np.find(n=>n.id===$('docNp').value);
-  if(!x){el.value='Выберите надзорное производство в списке выше — текст сформируется автоматически.';return}
+/* Угловой штамп и реквизиты — берутся из раздела «Реквизиты», если заполнены */
+function orgHeader(){
+  const i=db.info||{};
+  const addr=(i.address&&i.address.indexOf('заполните')<0)?i.address:'454006, г. Челябинск, ул. ____________, д. ___';
+  const phone=(i.phone&&i.phone.indexOf('000-00-00')<0)?i.phone:'+7 (351) ___-__-__';
+  return `<table><tr><td class="stamp">ПРОКУРАТУРА<br>ТРАКТОРОЗАВОДСКОГО РАЙОНА<br>г. ЧЕЛЯБИНСКА<br>${esc(addr)}<br>тел. ${esc(phone)}</td>
+   <td class="addr" style="width:45%"></td></tr></table>`;
+}
+function buildDocHtml(){
+  const x=db.np.find(n=>String(n.id)===String($('docNp').value));
+  const num=(x?x.num:$('docNum').value.trim())||'№ ____';
+  const subj=(x?x.subject:$('docSubj').value.trim())||'______________';
   const type=$('docType').value;
-  const T={
-'Протест':
-`ПРОТЕСТ
-на ${x.vid.toLowerCase()}
-
-Руководителю (наименование органа, должность, ФИО)
-от прокурора Тракторозаводского района г. Челябинска
-советника юстиции Зинченко А.А.
-
-По надзорному производству ${x.num} (предмет: ${x.subject}) установлено, что ______________ противоречит действующему законодательству — ст. ______ ______ (указать норму).
-
-На основании изложенного, руководствуясь ст. 23 ФЗ «О прокуратуре РФ»,
-
-ПРОТЕСТУЮ:
-отменить ______________ как противоречащее закону.
-
-Предлагаю уведомить прокуратуру района о результатах рассмотрения протеста в течение 10 дней со дня его поступления (ч. 2 ст. 23 ФЗ «О прокуратуре РФ»).
-
-Прокурор района __________________ / Зинченко А.А. /
-«___» ____________ 20___ г.`,
-'Представление':
-`ПРЕДСТАВЛЕНИЕ
-об устранении нарушений закона
-
-Руководителю (наименование органа, должность, ФИО)
-
-По надзорному производству ${x.num} (предмет: ${x.subject}) установлены нарушения закона: ______________.
-
-Причинами нарушений явились: ______________.
-
-На основании изложенного, руководствуясь ст. 24 ФЗ «О прокуратуре РФ», внося представление, требую:
-1) устранить выявленные нарушения закона;
-2) привлечь виновных лиц к ответственности в соответствии с законом;
-3) о результатах рассмотрения представления в месячный срок сообщить прокурору.
-
-Прокурор района __________________ / Зинченко А.А. /
-«___» ____________ 20___ г.`,
-'Предостережение':
-`ПРЕДОСТЕРЕЖЕНИЕ
-о недопустимости нарушения закона
-
-(наименование органа / должностного лица)
-
-В связи с ${x.subject} прокурор Тракторозаводского района г. Челябинска предостерегает Вас от нарушения закона при ______________.
-
-В случае неисполнения требований закона Вы будете привлечены к ответственности в установленном законом порядке.
-
-Разъяснено право обжаловать предостережение в порядке, установленном законом (ст. 25.1 ФЗ «О прокуратуре РФ»).
-
-Прокурор района __________________ / Зинченко А.А. /
-«___» ____________ 20___ г.`,
-'Постановление':
-`ПОСТАНОВЛЕНИЕ
-о возбуждении дела об административном правонарушении
-
-Прокурор Тракторозаводского района г. Челябинска советник юстиции Зинченко А.А., рассмотрев материалы надзорного производства ${x.num} (${x.subject}),
-
-УСТАНОВИЛ: ______________ — признаки правонарушения, предусмотренного ст. ______ КоАП РФ.
-
-Руководствуясь ст. 28 ФЗ «О прокуратуре РФ», ст. 28.4 КоАП РФ,
-
-ПОСТАНОВИЛ: возбудить дело об административном правонарушении и направить материалы в уполномоченный орган.
-
-Прокурор района __________________ / Зинченко А.А. /
-«___» ____________ 20___ г.`,
-'Обращение в суд':
-`В (наименование суда)
-от прокурора Тракторозаводского района г. Челябинска
-советника юстиции Зинченко А.А.
-
-(ИСКОВОЕ ЗАЯВЛЕНИЕ / АДМИНИСТРАТИВНОЕ ИСКОВОЕ ЗАЯВЛЕНИЕ)
-(в защиту прав неопределённого круга лиц / по надзорному производству ${x.num})
-
-Предмет обращения: ${x.subject}
-
-Фактические обстоятельства: ______________.
-Нормативное обоснование: ст. ______ ______.
-ПРОШУ: ______________.
-
-Приложение: копии документов по производству, расчёты, объяснения.
-
-Прокурор района __________________ / Зинченко А.А. /
-«___» ____________ 20___ г.`,
-'Ходатайство о приобщении доказательств':
-`В (наименование суда / органа расследования)
-от прокурора Тракторозаводского района г. Челябинска
-советника юстиции Зинченко А.А.
-
-ХОДАТАЙСТВО
-о приобщении к делу доказательств
-
-В связи с рассмотрением дела (материала) ${x.num} ходатайствую о приобщении к делу следующих доказательств:
-1) ______________;
-2) ______________.
-
-Приобщённые доказательства подтверждают: ${x.subject}.
-
-Прокурор района __________________ / Зинченко А.А. /
-«___» ____________ 20___ г.`};
-  el.value=T[type]||'';
+  const who='Руководителю (наименование органа, должность, ФИО)';
+  const head=orgHeader();
+  const sign=`<p class="sign">Прокурор Тракторозаводского района<br>г. Челябинска<br>советник юстиции</p>
+   <p>______________________ / Зинченко А.А. /</p>
+   <p>«___» ____________ 20___ г.</p>
+   <p class="foot">Исп.: ФИО исполнителя, тел.</p>`;
+  const B={
+'Протест':{to:who,sub:'на ______________',body:`
+<p>Изучив ${esc(subj)}, установлено, что ______________ противоречит действующему законодательству — ст. ______ ______ (указать норму и акт).</p>
+<p>На основании изложенного, руководствуясь ст. 23 Федерального закона «О прокуратуре Российской Федерации»,</p>
+<p style="text-align:center"><b>ПРОТЕСТУЮ:</b></p>
+<p>отменить ______________ как противоречащее закону.</p>
+<p>Предлагаю уведомить прокуратуру района о результатах рассмотрения протеста в течение 10 дней со дня его поступления (ч. 2 ст. 23 Федерального закона «О прокуратуре Российской Федерации»).</p>`},
+'Представление':{to:who,sub:'об устранении нарушений закона',body:`
+<p>Проведённой проверкой по надзорному производству ${esc(num)} (${esc(subj)}) установлены нарушения закона: ______________.</p>
+<p>Причинами нарушений явились: ______________.</p>
+<p>На основании изложенного, руководствуясь ст. 24 Федерального закона «О прокуратуре Российской Федерации», внося представление, требую:</p>
+<p>1) устранить выявленные нарушения закона;<br>
+2) привлечь виновных лиц к установленной законом ответственности;<br>
+3) о результатах рассмотрения представления в месячный срок сообщить прокурору района.</p>`},
+'Предостережение':{to:'(наименование органа / должностного лица)',sub:'о недопустимости нарушения закона',body:`
+<p>В связи с ${esc(subj)} на основании ст. 25.1 Федерального закона «О прокуратуре Российской Федерации» предостерегаю Вас от нарушения закона при ______________.</p>
+<p>В случае неисполнения требований закона Вы будете привлечены к ответственности в установленном законом порядке.</p>
+<p>Разъясняю право обжаловать настоящее предостережение в порядке, установленном законом.</p>`},
+'Постановление':{to:'(в уполномоченный орган / должностному лицу, правомочному рассматривать дело)',sub:'о возбуждении дела об административном правонарушении',body:`
+<p>Прокурор района, рассмотрев материалы надзорного производства ${esc(num)} (${esc(subj)}),</p>
+<p><b>УСТАНОВИЛ:</b> ______________ — признаки правонарушения, предусмотренного ст. ______ КоАП РФ.</p>
+<p>Руководствуясь ст. 28 Федерального закона «О прокуратуре Российской Федерации», ст. 28.4 КоАП РФ,</p>
+<p style="text-align:center"><b>ПОСТАНОВИЛ:</b></p>
+<p>1. Возбудить дело об административном правонарушении.</p>
+<p>2. Направить материалы в уполномоченный орган (должностному лицу) для рассмотрения по существу.</p>`},
+'Обращение в суд':{to:'В __________________ районный суд г. Челябинска',sub:'(исковое заявление / административное исковое заявление)',body:`
+<p style="text-align:center"><b>(ИСКОВОЕ ЗАЯВЛЕНИЕ / АДМИНИСТРАТИВНОЕ ИСКОВОЕ ЗАЯВЛЕНИЕ)</b></p>
+<p>в защиту прав неопределённого круга лиц / по надзорному производству ${esc(num)}</p>
+<p><b>Предмет обращения:</b> ${esc(subj)}</p>
+<p><b>Фактические обстоятельства:</b> ______________.</p>
+<p><b>Нормативное обоснование:</b> ст. ______ ______.</p>
+<p>На основании изложенного, руководствуясь ст. 45 ГПК РФ (ст. 39 КАС РФ),</p>
+<p style="text-align:center"><b>ПРОШУ:</b></p>
+<p>______________.</p>
+<p><b>Приложение:</b> копии документов по производству, расчёты, объяснения.</p>`},
+'Ходатайство о приобщении доказательств':{to:'(наименование суда / органа расследования)',sub:'о приобщении к делу доказательств',body:`
+<p>В связи с рассмотрением дела (материала) ${esc(num)} на основании ст. 57 УПК РФ (ст. 35 ГПК РФ) ходатайствую о приобщении к делу следующих доказательств:</p>
+<p>1) ______________;<br>2) ______________.</p>
+<p>Приобщаемые доказательства подтверждают: ${esc(subj)}.</p>`}};
+  const d=B[type]||B['Протест'];
+  return `${head}
+   <p class="ref" style="margin-top:8px">Исх. № ______ от «___» ____________ 20___ г.<br>На № ______ от «___» ____________ 20___ г.</p>
+   <p class="addr" style="margin-top:-56px">${esc(d.to)}</p>
+   <div class="doc-title">${type.toUpperCase()}<br><span style="font-weight:400;font-size:12pt">${d.sub}</span></div>
+   ${d.body}
+   ${sign}`;
+}
+function wrapDoc(inner){return `<div style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.6;color:#000">${inner}</div>`}
+function genDoc(){
+  const el=$('docPreview');if(!el)return;
+  el.innerHTML=wrapDoc(buildDocHtml());
 }
 function copyDoc(){
-  const el=$('docText');el.select();
-  (navigator.clipboard?navigator.clipboard.writeText(el.value):Promise.reject())
-   .then(()=>toast('Текст скопирован')).catch(()=>{document.execCommand('copy');toast('Текст скопирован')});
+  const t=$('docPreview').innerText;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject())
+   .then(()=>toast('Текст скопирован')).catch(()=>toast('Скопируйте текст выделением (Ctrl+C)',true));
 }
 function downloadDoc(){
-  const txt=$('docText').value;
-  const html=`<html><head><meta charset="utf-8"></head><body><pre style="font-family:'Times New Roman';font-size:14pt;white-space:pre-wrap">${esc(txt)}</pre></body></html>`;
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+   body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.6;color:#000;max-width:720px;margin:0 auto;padding:40px}
+   table{border-collapse:collapse;width:100%} td{border:none;padding:0}
+   .stamp{font-size:11pt;line-height:1.35;text-align:left}
+   .addr{font-size:12pt;text-align:right}.ref{font-size:11pt}
+   .doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}
+   .sign{margin-top:44px}.foot{font-size:10pt;color:#333}</style></head><body>${buildDocHtml()}</body></html>`;
   const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download=$('docType').value+'_'+todayStr()+'.doc';a.click();URL.revokeObjectURL(a.href);
-  logAct('Сформирован документ «'+$('docType').value+'»');save();toast('Файл .doc скачан');
+  logAct('Сформирован документ «'+$('docType').value+'»');save();toast('Файл .doc скачан — откройте в Word');
 }
 function printDoc(){
   const w=window.open('','_blank');
   if(!w){toast('Разрешите всплывающие окна для печати',true);return}
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:'Times New Roman';font-size:14pt;max-width:700px;margin:24px auto"><pre style="white-space:pre-wrap">${esc($('docText').value)}</pre></body></html>`);
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+   body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.6;color:#000;max-width:720px;margin:0 auto;padding:40px}
+   table{border-collapse:collapse;width:100%} td{border:none;padding:0}
+   .stamp{font-size:11pt;line-height:1.35;text-align:left}
+   .addr{font-size:12pt;text-align:right}.ref{font-size:11pt}
+   .doc-title{font-size:14pt;font-weight:700;text-align:center;margin:26px 0 20px}
+   .sign{margin-top:44px}.foot{font-size:10pt;color:#333}</style></head><body>${buildDocHtml()}</body></html>`);
   w.document.close();w.focus();w.print();
 }
 
