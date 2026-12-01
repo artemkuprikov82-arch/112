@@ -69,6 +69,25 @@ td select,td input{margin:0;padding:4px 8px;min-height:30px;font-size:12px}
 .empty{color:var(--grey);text-align:center;padding:26px 10px;font-size:14px;font-family:'Times New Roman',Times,serif}
 .empty .big{font-size:30px;display:block;margin-bottom:8px;filter:grayscale(40%)}
 hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+/* ---------- журнал событий, баннер, печать ---------- */
+.overdue-banner{background:rgba(168,50,50,.18);border:1px solid var(--red);border-radius:4px;padding:14px 16px;margin-bottom:16px;font-size:14px;cursor:pointer}
+.overdue-banner:hover{border-color:#ff8a8a}
+.overdue-banner b{color:#ff8a8a}
+@media print{
+  #side,#mainHead,#toast,#modalWrap,.expBtn,.btn,.row2 button,.row3 button{display:none!important}
+  body{background:#fff;color:#000}
+  .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
+  th{color:#000;background:#eee}
+  td{color:#000;border-color:#999}
+  .muted{color:#444}
+}
+/* ---------- чек-лист, печать карточки, генератор ---------- */
+.chk-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.chk-item input{width:auto;margin:0}
+.chk-item:hover{background:rgba(184,150,62,.05)}
+#chkModalWrap{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:95}
+#chkModal{background:var(--panel);border:1px solid var(--line);border-top:3px double var(--gold);border-radius:4px;padding:20px;max-width:520px;width:92%;max-height:85vh;overflow-y:auto}
+.doc-area{min-height:260px;font-size:14px;line-height:1.6}
 /* ---------- тост и модалка ---------- */
 #toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#fff;padding:12px 20px;border-radius:4px;font-weight:700;display:none;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:'Times New Roman',Times,serif}
 #toast.errT{background:var(--red);color:#fff}
@@ -118,10 +137,12 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
     <section id="s1">
       <div class="card" id="greetCard"><p>Загрузка…</p></div>
       <div class="statgrid" id="statgrid"></div>
+      <div class="overdue-banner" id="overdueBanner" style="display:none" onclick="tab(3)"></div>
       <div class="card">
         <h3>⏰ Требующие внимания</h3>
         <div id="attention"></div>
       </div>
+      <div class="card"><h3>🗒️ Последние события</h3><div id="logList"></div></div>
       <div class="card"><h3>🕘 График личного приёма</h3>
         <p class="muted" style="line-height:1.7">Приём граждан: <b style="color:var(--txt)">вторник и четверг, 14:00–18:00, каб. 12</b>.<br>
         Приём прокурором района: <b style="color:var(--txt)">первая среда месяца, 10:00–13:00</b>.<br>
@@ -193,6 +214,23 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <input id="npSearch" placeholder="🔍 поиск по предмету или номеру…" oninput="renderNp()">
         <div style="overflow-x:auto"><table id="npTable"></table></div>
       </div>
+      <div class="card">
+        <h3>📝 Генератор актов и документов</h3>
+        <div class="row2">
+          <div><label>Производство</label><select id="docNp" onchange="genDoc()"></select></div>
+          <div><label>Тип документа</label><select id="docType" onchange="genDoc()">
+            <option>Протест</option><option>Представление</option><option>Предостережение</option>
+            <option>Постановление</option><option>Обращение в суд</option><option>Ходатайство о приобщении доказательств</option>
+          </select></div>
+        </div>
+        <textarea id="docText" class="doc-area"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-g" style="width:auto" onclick="copyDoc()">📋 Скопировать</button>
+          <button type="button" class="btn btn-g" style="width:auto" onclick="downloadDoc()">⬇️ Скачать .doc</button>
+          <button type="button" class="btn btn-g" style="width:auto" onclick="printDoc()">🖨 Печать</button>
+        </div>
+        <p class="hint">Текст формируется по шаблону с подстановкой данных выбранного производства. Реквизиты и статьи закона проверьте перед направлением — шаблон не заменяет юридическую работу.</p>
+      </div>
     </section>
 
     <!-- 4. Проверки -->
@@ -252,6 +290,9 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
       <div class="card"><h3>📌 Памятка исполнителю</h3>
         <p class="muted" style="line-height:1.8">Контрольные сроки фиксируются при регистрации. Продление — только с разрешения прокурора района. Протест подлежит рассмотрению не позднее 10 дней (ст. 23 ФЗ «О прокуратуре»), представление — в течение месяца (ст. 24). Копии актов направляются руководителю проверяемого органа.</p>
       </div>
+      <div class="card"><h3>🎓 Тренажёр к аттестации</h3>
+        <div id="quizBox"></div>
+      </div>
     </section>
 
     <!-- 7. Кадры -->
@@ -280,6 +321,19 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <div class="row2"><div><label>ФИО</label><input id="newFio"></div><div><label>Логин (ФИО с инициалами)</label><input id="newLogin"></div></div>
         <div class="row2"><div><label>Должность</label><input id="newPos"></div><div><label>Код доступа</label><input id="newPass"></div></div>
         <button type="button" class="btn" onclick="addUser()">Добавить сотрудника</button>
+      </div>
+      <div class="card">
+        <h3>☁️ Синхронизация между устройствами</h3>
+        <div id="syncState" class="muted" style="line-height:1.6;margin-bottom:10px"></div>
+        <div class="row2">
+          <div><label>Код хранилища (с другого устройства)</label><input id="syncIdInput" placeholder="вставьте код, напр. 1234567890-abcdef"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;justify-content:flex-end">
+            <button type="button" class="btn" onclick="cloudLink($('syncIdInput').value)">Подключить это устройство</button>
+            <button type="button" class="btn btn-g" onclick="copySyncId()">📋 Скопировать код</button>
+            <button type="button" class="btn btn-g" onclick="cloudRefresh()">🔄 Обновить из облака</button>
+            <button type="button" class="btn btn-r" onclick="cloudUnlink()">Отключить на этом устройстве</button>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h3>💾 Резервная копия</h3>
@@ -368,6 +422,15 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
   </main>
 </div>
 
+<div id="chkModalWrap"><div id="chkModal">
+  <h3 id="chkModalTitle">Чек-лист</h3>
+  <div id="chkModalBody"></div>
+  <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button type="button" class="btn btn-g" style="width:auto;min-width:120px" onclick="printNp(chkNpId)">🖨 Печать карточки</button>
+    <button type="button" class="btn btn-g" style="width:auto;min-width:110px" onclick="closeChk()">Закрыть</button>
+  </div>
+</div></div>
+
 <div id="toast"></div>
 <div id="modalWrap"><div id="modal"><h3 id="modalTitle">Подтверждение</h3><p id="modalText"></p><div class="btns"><button class="btn btn-r" id="modalOk">Удалить</button><button class="btn btn-g" onclick="closeModal()">Отмена</button></div></div></div>
 
@@ -385,6 +448,7 @@ const NP_ACTIVE=['В производстве','Продлено','Переда�
 const KEY='nador_db';
 const OLD_KEYS=['nador_db_v5','nador_db_v4','nador_db_v3'];
 let db=null,users=null,me=null,curTab=1;
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* ---------- эталонные сотрудники и права ---------- */
 function defaultUsers(){return[
@@ -430,14 +494,99 @@ function load(){
   users=users.map(fixUser);
   if(!db.seq)db.seq={};
   ['np','cit','task','plan','duty'].forEach(k=>{if(!db.seq[k])db.seq[k]=0});
-  ['reg','np','checks','cit','cand','plan','tasks','duty'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+  ['reg','np','checks','cit','cand','plan','tasks','duty','log'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+  if(!db.chk)db.chk={};
+  if(db.quizOk==null)db.quizOk=0;
+  if(db.quizAll==null)db.quizAll=0;
   if(!db.info)db.info={address:'г. Челябинск, Тракторозаводской район — заполните в разделе «Реквизиты»',
     phone:'+7 (351) 000-00-00 — заполните в разделе «Реквизиты»',
     hot:'Телефон доверия Генпрокуратуры РФ: +7 (495) 987-56-56',
     hours:'Пн–Чт 9:00–18:00, Пт 9:00–16:45, обед 13:00–13:45'};
   save();
 }
-function save(){localStorage.setItem(KEY,JSON.stringify({db,users}))}
+
+/* ---------- ☁️ облачная синхронизация (jsonblob.com) ---------- */
+const CLOUD_BASE='https://jsonblob.com/api/jsonBlob/';
+const CLOUD_KEY='nador_cloud_id';
+let cloudId=localStorage.getItem(CLOUD_KEY)||'';
+let cloudTimer=null,cloudCreating=false;
+
+async function cloudPull(){
+  if(!cloudId)return null;
+  try{
+    const r=await fetch(CLOUD_BASE+cloudId,{headers:{'Accept':'application/json'}});
+    if(r.ok){const raw=await r.json();if(raw&&raw.db&&raw.users)return raw}
+  }catch(e){}
+  return null;
+}
+function cloudPush(){
+  if(!cloudId)return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(()=>{
+    fetch(CLOUD_BASE+cloudId,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({db,users})}).then(()=>{
+        localStorage.setItem('nador_lastsync',Date.now());renderSync();
+      }).catch(()=>{});
+  },800);
+}
+async function cloudCreate(){
+  if(cloudCreating)return null;
+  cloudCreating=true;
+  try{
+    const r=await fetch(CLOUD_BASE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({db,users})});
+    if(r.ok){
+      const loc=r.headers.get('Location')||'';
+      const id=loc.split('/').filter(Boolean).pop();
+      if(id){cloudId=id;localStorage.setItem(CLOUD_KEY,id);cloudCreating=false;return id}
+    }
+  }catch(e){}
+  cloudCreating=false;return null;
+}
+async function cloudApply(raw){
+  db=raw.db;users=raw.users.map(fixUser);
+  if(!db.seq)db.seq={};
+  ['np','cit','task','plan','duty'].forEach(k=>{if(!db.seq[k])db.seq[k]=0});
+  ['reg','np','checks','cit','cand','plan','tasks','duty','log'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+  if(!db.chk)db.chk={};
+  if(db.quizOk==null)db.quizOk=0;
+  if(db.quizAll==null)db.quizAll=0;
+  if(!db.info)db.info={address:'',phone:'',hot:'',hours:''};
+  localStorage.setItem(KEY,JSON.stringify({db,users}));
+}
+async function cloudLink(id){
+  if(!id||!id.trim()){toast('Вставьте код синхронизации',true);return}
+  const old=cloudId;cloudId=id.trim();
+  const raw=await cloudPull();
+  if(raw){await cloudApply(raw);toast('Устройство подключено к общему хранилищу');renderAll();buildNav();renderSideUser()}
+  else{cloudId=old;toast('Не удалось загрузить данные по этому коду',true)}
+}
+function cloudUnlink(){localStorage.removeItem(CLOUD_KEY);cloudId='';renderSync();toast('Это устройство отвязано. Локальные данные сохранены')}
+function copySyncId(){
+  if(!cloudId)return;
+  const i=document.createElement('input');i.value=cloudId;document.body.appendChild(i);i.select();
+  document.execCommand('copy');i.remove();toast('Код скопирован');
+}
+async function cloudRefresh(){
+  const raw=await cloudPull();
+  if(raw){await cloudApply(raw);renderAll();toast('Данные обновлены из облака')}
+  else toast('Не удалось получить данные из облака',true);
+}
+function renderSync(){
+  if(!me||!me.admin)return;
+  const st=$('syncState');if(!st)return;
+  st.innerHTML=cloudId
+    ?`Синхронизация активна. Код хранилища:<br><b style="color:var(--gold);font-family:monospace;font-size:15px">${cloudId}</b><br>${localStorage.getItem('nador_lastsync')?'Последняя отправка в облако: '+new Date(+localStorage.getItem('nador_lastsync')).toLocaleString('ru-RU')+'<br>':''}<span class="muted">Вставьте этот код на новом устройстве в поле ниже — оно подтянет те же данные.</span>`
+    :`Синхронизация пока не включена. Кнопка «Подключить это устройство» создаст общее облачное хранилище и покажет код.`;
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify({db,users}));
+  if(cloudId)cloudPush();
+  else cloudCreate().then(id=>{
+    if(id){renderSync();toast('Синхронизация включена — код в разделе «Администрирование»')}
+  });
+}
 
 /* ---------- резервная копия ---------- */
 function exportData(){
@@ -482,10 +631,6 @@ function enter(){
   $('loginBox').style.display='none';$('shell').style.display='flex';
   buildNav();renderSideUser();tab(1);
 }
-(function(){load();
-  const savedLogin=localStorage.getItem('nador_user');
-  if(savedLogin){const u=users.find(x=>x.login===savedLogin);if(u){me=u;enter();return}}
-})();
 function logout(){localStorage.removeItem('nador_user');location.reload()}
 
 /* ---------- навигация и права ---------- */
@@ -529,6 +674,9 @@ function renderAll(){
   renderReg();renderNp();renderChecks();renderCand();
   renderPlan();renderTasks();renderDuty();renderStat();renderInfo();
   if(me.admin)renderAdm();
+  renderOverdue();renderLog();addExportButtons();
+  fillDocNp();renderQuiz();
+  renderSync();
 }
 
 function renderGreet(){
@@ -575,14 +723,18 @@ function renderReg(){
 function renderNp(){
   $('npScopeNote').textContent=me.npAll?'Область видимости: все производства района.':'Область видимости: только производства, где вы исполнитель.';
   const q=($('npSearch').value||'').toLowerCase();
-  let h='<tr><th>№</th><th>Дата рег.</th><th>Вид</th><th>Отрасль</th><th>Предмет</th><th>Исп.</th><th>Срок</th><th>Статус</th><th>Результат</th>'+(canEdit(3)?'<th></th>':'')+'</tr>';
+  let h='<tr><th>№</th><th>Дата рег.</th><th>Вид</th><th>Отрасль</th><th>Предмет</th><th>Исп.</th><th>Срок</th><th>Статус</th><th>Результат</th><th>Действия</th></tr>';
   const list=npVisible().filter(x=>!q||[x.num,x.subject,x.otr].join(' ').toLowerCase().includes(q));
   if(!list.length)h+=`<tr><td colspan="10"><div class="empty"><span class="big">🗂️</span>Производств нет. Заведите первое через форму выше.</div></td></tr>`;
   list.forEach(x=>{
+    const done=db.chk&&db.chk[x.id]?db.chk[x.id].filter(Boolean).length:0;
+    const tot=(CHK_TPL[x.vid]||[]).length;
+    const btns=canEdit(3)?`<button class="btn btn-g" style="padding:4px 8px" onclick="openChk(${x.id})">☑ ${done}/${tot}</button> `:`<span class="muted">☑ ${done}/${tot}</span> `;
     h+=`<tr class="${dueClass(x.due)}"><td>${x.num}</td><td>${fmt(x.dateReg)}</td><td>${badge(x.vid)}</td><td>${x.otr}</td><td>${x.subject}</td><td>${x.exec}</td><td>${fmt(x.due)}</td>`
      +(canEdit(3)?`<td><select onchange="updNp(${x.id},'status',this.value)">${NP_STATUS.map(s=>`<option${x.status===s?' selected':''}>${s}</option>`).join('')}</select></td>`:`<td>${badge(x.status)}</td>`)
      +`<td style="min-width:130px">${canEdit(3)?`<input value="${(x.result||'').replace(/"/g,'&quot;')}" onchange="updNp(${x.id},'result',this.value)" placeholder="итог">`:(x.result||'—')}</td>`
-     +(canEdit(3)?`<td><button class="btn btn-r" style="padding:4px 8px" onclick="delRec('np',${x.id})">✕</button></td>`:'')+'</tr>'});
+     +`<td style="white-space:nowrap">${btns}<button class="btn btn-g" style="padding:4px 8px" onclick="printNp(${x.id})">🖨</button>`
+     +(canEdit(3)?` <button class="btn btn-r" style="padding:4px 8px" onclick="delRec('np',${x.id})">✕</button>`:'')+'</td></tr>'});
   $('npTable').innerHTML=h;
 }
 function renderChecks(){
@@ -669,10 +821,10 @@ function renderStat(){
 function renderInfo(){
   const i=db.info;
   $('infoCard').innerHTML=`<h3>📞 Реквизиты прокуратуры</h3>
-   <p style="line-height:2">🏛 <b style="color:var(--txt)">${i.address}</b><br>
-   ☎️ Дежурная часть: <b style="color:var(--txt)">${i.phone}</b><br>
-   🛡 ${i.hot}<br>
-   🕘 Режим работы: <b style="color:var(--txt)">${i.hours}</b></p>`;
+   <p style="line-height:2">🏛 <b style="color:var(--txt)">${esc(i.address)}</b><br>
+   ☎️ Дежурная часть: <b style="color:var(--txt)">${esc(i.phone)}</b><br>
+   🛡 ${esc(i.hot)}<br>
+   🕘 Режим работы: <b style="color:var(--txt)">${esc(i.hours)}</b></p>`;
   if(canEdit(13)){const e=$('infoEditCard');$('infAddr').value=i.address;$('infPhone').value=i.phone;$('infHot').value=i.hot;$('infHours').value=i.hours;e.style.display='block'}
 }
 
@@ -681,6 +833,7 @@ function addReg(){
   const num=$('regNum').value.trim(),who=$('regWho').value.trim(),c=$('regContent').value.trim();
   if(!num||!who||!c){toast('Заполните №, адресата и содержание',true);return}
   db.reg.push({id:Date.now(),num,date:$('regDate').value||todayStr(),kind:$('regKind').value,who,content:c,exec:$('regExec').value,due:$('regDue').value,status:'На контроле'});
+  logAct('Зарегистрирована корреспонденция №'+num+' — '+who);
   save();['regNum','regWho','regContent'].forEach(i=>$(i).value='');toast('Корреспонденция зарегистрирована');renderReg();renderStats();
 }
 function addNp(){
@@ -688,17 +841,20 @@ function addNp(){
   if(!s){toast('Укажите предмет производства',true);return}
   db.seq.np++;const y=new Date().getFullYear();
   db.np.push({id:Date.now(),num:`НП-${db.seq.np}/${y}`,dateReg:todayStr(),vid:$('npVid').value,otr:$('npOtr').value,subject:s,exec:$('npExec').value,due:$('npDue').value,status:$('npStatus').value,result:''});
+  logAct('Заведено производство '+$('npVid').value+': '+s);
   save();$('npSubject').value='';toast('Производство зарегистрировано: НП-'+db.seq.np+'/'+y);renderNp();renderStats();
 }
 function addCheck(){
   if(!$('chOrg').value.trim()){toast('Укажите организацию',true);return}
   db.checks.push({id:Date.now(),org:$('chOrg').value.trim(),base:$('chBase').value.trim(),type:$('chType').value,date:$('chDate').value,ok:$('chOk').value,who:me.login});
+  logAct('В график внесена проверка: '+$('chOrg').value.trim());
   save();$('chOrg').value='';$('chBase').value='';toast('Проверка внесена в график');renderChecks();
 }
 function addCit(){
   if(!$('citFio').value.trim()||!$('citSubject').value.trim()){toast('Заполните ФИО и существо вопроса',true);return}
   db.seq.cit++;
   db.cit.push({id:db.seq.cit,fio:$('citFio').value.trim(),date:$('citDate').value||todayStr(),way:$('citWay').value,days:+$('citDays').value||30,subject:$('citSubject').value.trim(),exec:$('citExec').value,status:'В работе',result:''});
+  logAct('Зарегистрировано обращение №'+db.seq.cit+' — '+$('citFio').value.trim());
   save();$('citFio').value='';$('citSubject').value='';toast('Обращение зарегистрировано');renderCit();renderStats();
 }
 function addCand(){
@@ -711,6 +867,7 @@ function addPlan(){
   if(!t){toast('Укажите наименование мероприятия',true);return}
   db.seq.plan++;
   db.plan.push({id:Date.now(),num:db.seq.plan,title:t,date:$('planDate').value,exec:$('planExec').value,status:$('planStatus').value});
+  logAct('В план внесено мероприятие: '+t);
   save();$('planTitle').value='';toast('Мероприятие внесено в план');renderPlan();
 }
 function addTask(){
@@ -718,12 +875,14 @@ function addTask(){
   if(!t){toast('Укажите содержание поручения',true);return}
   db.seq.task++;
   db.tasks.push({id:db.seq.task,text:t,date:$('taskDate').value||todayStr(),exec:$('taskExec').value,due:$('taskDue').value,status:'В работе',result:''});
+  logAct('Поручение №'+db.seq.task+' для '+$('taskExec').value+': '+t);
   save();$('taskText').value='';toast('Поручение №'+db.seq.task+' поставлено на контроль');renderTasks();renderStats();
 }
 function addDuty(){
   if(!$('dutyDate').value){toast('Укажите дату дежурства',true);return}
   db.seq.duty++;
   db.duty.push({id:Date.now(),date:$('dutyDate').value,exec:$('dutyExec').value,note:$('dutyNote').value.trim()});
+  logAct('Назначен дежурный: '+$('dutyExec').value+' на '+fmt($('dutyDate').value));
   save();$('dutyNote').value='';toast('Дежурный назначен');renderDuty();renderGreet();
 }
 function updNp(id,f,v){const x=db.np.find(n=>n.id===id);if(x){x[f]=v;save();renderNp();renderStats()}}
@@ -736,18 +895,290 @@ function saveInfo(){
 function delRec(coll,id){
   if(!me.del){toast('У вас нет права удалять записи',true);return}
   askConfirm('Запись будет удалена безвозвратно. Продолжить?',()=>{
-    db[coll]=db[coll].filter(x=>x.id!==id);save();renderAll();toast('Удалено');
+    db[coll]=db[coll].filter(x=>x.id!==id);
+    if(coll==='np'&&db.chk[id])delete db.chk[id];
+    logAct('Удалена запись из журнала «'+coll+'»');
+    save();renderAll();toast('Удалено');
   });
 }
 function todayStr(){return new Date().toISOString().slice(0,10)}
+
+/* ---------- журнал событий ---------- */
+function logAct(text){
+  if(!Array.isArray(db.log))db.log=[];
+  db.log.unshift({t:Date.now(),who:me?me.login:'система',text});
+  if(db.log.length>60)db.log.length=60;
+}
+function renderLog(){
+  const el=$('logList');if(!el)return;
+  const items=db.log||[];
+  el.innerHTML=items.length?items.map(x=>`<div class="att-item"><b>${esc(x.who)}</b> — ${esc(x.text)}<br><span style="color:var(--grey)">${new Date(x.t).toLocaleString('ru-RU')}</span></div>`).join('')
+    :`<div class="empty"><span class="big">🗒️</span>Событий пока нет — они появятся после первой записи.</div>`;
+}
+
+/* ---------- экспорт таблиц в Excel ---------- */
+function exportCSV(tableId,title){
+  const t=$(tableId);if(!t)return;
+  const rows=[...t.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>
+    '"'+td.innerText.trim().replace(/"/g,'""').replace(/\s+/g,' ')+'"').join(';')).join('\r\n');
+  const blob=new Blob(['\ufeff'+rows],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=title+'_'+todayStr()+'.csv';
+  a.click();URL.revokeObjectURL(a.href);
+  logAct('Экспортирована таблица «'+title+'»');save();
+  toast('Файл сохранён — открывается в Excel');
+}
+function addExportButtons(){
+  const map={regTable:'Корреспонденция',npTable:'Надзорные_производства',citTable:'Обращения_граждан',
+    taskTable:'Поручения',checkTable:'Проверки',planTable:'План_работы',dutyTable:'Дежурства',candTable:'Кандидаты'};
+  Object.keys(map).forEach(id=>{
+    const t=$(id);if(!t||t.dataset.exp)return;
+    t.dataset.exp='1';
+    const card=t.closest('.card');
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='btn btn-g expBtn';
+    btn.style.cssText='position:absolute;top:16px;right:16px;width:auto;padding:5px 10px;font-size:11px';
+    btn.textContent='⬇️ Excel';
+    btn.onclick=()=>exportCSV(id,map[id]);
+    card.style.position='relative';
+    card.appendChild(btn);
+  });
+}
+
+/* ---------- баннер просроченных ---------- */
+function renderOverdue(){
+  const b=$('overdueBanner');if(!b)return;
+  const act=npVisible().filter(x=>NP_ACTIVE.includes(x.status)&&x.due&&new Date(x.due)<new Date());
+  const tasks=(me.npAll?db.tasks:db.tasks.filter(x=>x.exec===me.login)).filter(x=>x.status==='В работе'&&x.due&&new Date(x.due)<new Date());
+  const n=act.length+tasks.length;
+  if(!n){b.style.display='none';return}
+  b.style.display='block';
+  b.innerHTML=`🔴 <b>Просрочено сроков: ${n}</b> — надзорных производств: ${act.length}, поручений: ${tasks.length}. Нажмите, чтобы перейти к производствам.`;
+}
+
+/* ---------- чек-листы проверок ---------- */
+const CHK_TPL={
+ 'Надзорное производство':['Запрошены и изучены документы','Отобраны объяснения (опрошены лица)','Проверена правовая база вопроса','Составлен акт реагирования (при необходимости)','Копии актов направлены в орган','Контроль результата (исполнение)'],
+ 'Проверка':['Составлен план проверки','Запрошены документы','Проведён выезд / осмотр объекта','Отобраны объяснения','Оформлены материалы проверки','Составлен акт (заключение) проверки'],
+ 'Протест':['Установлены правовые основания (ст. 23 ФЗ «О прокуратуре»)','Определён акт, подлежащий опротестованию','Протест составлен и подписан','Направлен руководителю органа','Проконтролировано рассмотрение (10 дней)'],
+ 'Представление':['Установлены причины выявленных нарушений','Сформулированы конкретные требования об устранении','Представление внесено руководителю органа','Проконтролировано рассмотрение (1 месяц)'],
+ 'Предостережение':['Есть основания по ст. 25.1 ФЗ «О прокуратуре»','Лицо / орган надлежаще уведомлены','Предостережение объявлено с разъяснением последствий неисполнения'],
+ 'Постановление':['Установлены признаки нарушения (ст. 28 ФЗ «О прокуратуре»)','Собраны материалы (протоколы, объяснения)','Постановление возбуждено и утверждено прокурором','Направлено в уполномоченный орган'],
+ 'Обращение в суд':['Определены требования и процессуальное положение прокурора','Собраны и оформлены доказательства','Иск (заявление) составлен','Подано в суд','Проконтролировано движение дела']
+};
+let chkNpId=null;
+function openChk(id){
+  chkNpId=id;const x=db.np.find(n=>n.id===id);if(!x)return;
+  const items=CHK_TPL[x.vid]||CHK_TPL['Надзорное производство'];
+  if(!db.chk[id]||db.chk[id].length!==items.length)db.chk[id]=items.map(()=>false);
+  const st=db.chk[id];
+  $('chkModalTitle').textContent='☑ Чек-лист · '+x.num;
+  $('chkModalBody').innerHTML=items.map((it,i)=>
+    `<label class="chk-item"><input type="checkbox" ${st[i]?'checked':''} onchange="toggleChk(${i},this.checked)"> ${esc(it)}</label>`).join('');
+  $('chkModalWrap').style.display='flex';
+}
+function toggleChk(i,v){const st=db.chk[chkNpId];if(!st)return;st[i]=v;save();}
+function closeChk(){$('chkModalWrap').style.display='none';renderNp()}
+
+/* ---------- печать карточки «для дела» ---------- */
+function printNp(id){
+  const x=db.np.find(n=>n.id===id);if(!x)return;
+  const items=CHK_TPL[x.vid]||[];const st=db.chk[id]||[];
+  const chkRows=items.map((it,i)=>`<p>${st[i]?'☑':'☐'} ${esc(it)}</p>`).join('');
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(x.num)}</title>
+   <style>body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.6;max-width:700px;margin:24px auto;color:#000}
+   h4{text-align:center;margin:6px 0 16px}p{margin:8px 0}</style></head><body>
+   <p style="text-align:right">УТВЕРЖДАЮ<br>Прокурор Тракторозаводского района<br>г. Челябинска</p>
+   <h4>КАРТОЧКА НАДЗОРНОГО ПРОИЗВОДСТВА ${esc(x.num)}</h4>
+   <p><b>Дата регистрации:</b> ${fmt(x.dateReg)}</p>
+   <p><b>Вид:</b> ${esc(x.vid)}</p>
+   <p><b>Отрасль надзора:</b> ${esc(x.otr)}</p>
+   <p><b>Предмет:</b> ${esc(x.subject)}</p>
+   <p><b>Исполнитель:</b> ${esc(x.exec)}</p>
+   <p><b>Срок:</b> ${fmt(x.due)} · <b>Статус:</b> ${esc(x.status)}</p>
+   ${x.result?`<p><b>Результат:</b> ${esc(x.result)}</p>`:''}
+   ${items.length?`<h4>Чек-лист</h4>${chkRows}`:''}
+   <p style="margin-top:50px">Исполнитель: ____________________ / ${esc(x.exec)}/</p>
+   <p>«___» ____________ 20___ г.</p>
+   </body></html>`;
+  const w=window.open('','_blank');
+  if(!w){toast('Разрешите всплывающие окна для печати',true);return}
+  w.document.write(html);w.document.close();w.focus();w.print();
+}
+
+/* ---------- генератор документов ---------- */
+function fillDocNp(){
+  const el=$('docNp');if(!el)return;const v=el.value;
+  el.innerHTML=npVisible().map(x=>`<option value="${x.id}">${esc(x.num)} — ${esc(x.subject).slice(0,60)}</option>`).join('')||'<option value="">— производств нет —</option>';
+  if(v)el.value=v;
+  genDoc();
+}
+function genDoc(){
+  const el=$('docText');if(!el)return;
+  const x=db.np.find(n=>n.id===$('docNp').value);
+  if(!x){el.value='Выберите надзорное производство в списке выше — текст сформируется автоматически.';return}
+  const type=$('docType').value;
+  const T={
+'Протест':
+`ПРОТЕСТ
+на ${x.vid.toLowerCase()}
+
+Руководителю (наименование органа, должность, ФИО)
+от прокурора Тракторозаводского района г. Челябинска
+советника юстиции Зинченко А.А.
+
+По надзорному производству ${x.num} (предмет: ${x.subject}) установлено, что ______________ противоречит действующему законодательству — ст. ______ ______ (указать норму).
+
+На основании изложенного, руководствуясь ст. 23 ФЗ «О прокуратуре РФ»,
+
+ПРОТЕСТУЮ:
+отменить ______________ как противоречащее закону.
+
+Предлагаю уведомить прокуратуру района о результатах рассмотрения протеста в течение 10 дней со дня его поступления (ч. 2 ст. 23 ФЗ «О прокуратуре РФ»).
+
+Прокурор района __________________ / Зинченко А.А. /
+«___» ____________ 20___ г.`,
+'Представление':
+`ПРЕДСТАВЛЕНИЕ
+об устранении нарушений закона
+
+Руководителю (наименование органа, должность, ФИО)
+
+По надзорному производству ${x.num} (предмет: ${x.subject}) установлены нарушения закона: ______________.
+
+Причинами нарушений явились: ______________.
+
+На основании изложенного, руководствуясь ст. 24 ФЗ «О прокуратуре РФ», внося представление, требую:
+1) устранить выявленные нарушения закона;
+2) привлечь виновных лиц к ответственности в соответствии с законом;
+3) о результатах рассмотрения представления в месячный срок сообщить прокурору.
+
+Прокурор района __________________ / Зинченко А.А. /
+«___» ____________ 20___ г.`,
+'Предостережение':
+`ПРЕДОСТЕРЕЖЕНИЕ
+о недопустимости нарушения закона
+
+(наименование органа / должностного лица)
+
+В связи с ${x.subject} прокурор Тракторозаводского района г. Челябинска предостерегает Вас от нарушения закона при ______________.
+
+В случае неисполнения требований закона Вы будете привлечены к ответственности в установленном законом порядке.
+
+Разъяснено право обжаловать предостережение в порядке, установленном законом (ст. 25.1 ФЗ «О прокуратуре РФ»).
+
+Прокурор района __________________ / Зинченко А.А. /
+«___» ____________ 20___ г.`,
+'Постановление':
+`ПОСТАНОВЛЕНИЕ
+о возбуждении дела об административном правонарушении
+
+Прокурор Тракторозаводского района г. Челябинска советник юстиции Зинченко А.А., рассмотрев материалы надзорного производства ${x.num} (${x.subject}),
+
+УСТАНОВИЛ: ______________ — признаки правонарушения, предусмотренного ст. ______ КоАП РФ.
+
+Руководствуясь ст. 28 ФЗ «О прокуратуре РФ», ст. 28.4 КоАП РФ,
+
+ПОСТАНОВИЛ: возбудить дело об административном правонарушении и направить материалы в уполномоченный орган.
+
+Прокурор района __________________ / Зинченко А.А. /
+«___» ____________ 20___ г.`,
+'Обращение в суд':
+`В (наименование суда)
+от прокурора Тракторозаводского района г. Челябинска
+советника юстиции Зинченко А.А.
+
+(ИСКОВОЕ ЗАЯВЛЕНИЕ / АДМИНИСТРАТИВНОЕ ИСКОВОЕ ЗАЯВЛЕНИЕ)
+(в защиту прав неопределённого круга лиц / по надзорному производству ${x.num})
+
+Предмет обращения: ${x.subject}
+
+Фактические обстоятельства: ______________.
+Нормативное обоснование: ст. ______ ______.
+ПРОШУ: ______________.
+
+Приложение: копии документов по производству, расчёты, объяснения.
+
+Прокурор района __________________ / Зинченко А.А. /
+«___» ____________ 20___ г.`,
+'Ходатайство о приобщении доказательств':
+`В (наименование суда / органа расследования)
+от прокурора Тракторозаводского района г. Челябинска
+советника юстиции Зинченко А.А.
+
+ХОДАТАЙСТВО
+о приобщении к делу доказательств
+
+В связи с рассмотрением дела (материала) ${x.num} ходатайствую о приобщении к делу следующих доказательств:
+1) ______________;
+2) ______________.
+
+Приобщённые доказательства подтверждают: ${x.subject}.
+
+Прокурор района __________________ / Зинченко А.А. /
+«___» ____________ 20___ г.`};
+  el.value=T[type]||'';
+}
+function copyDoc(){
+  const el=$('docText');el.select();
+  (navigator.clipboard?navigator.clipboard.writeText(el.value):Promise.reject())
+   .then(()=>toast('Текст скопирован')).catch(()=>{document.execCommand('copy');toast('Текст скопирован')});
+}
+function downloadDoc(){
+  const txt=$('docText').value;
+  const html=`<html><head><meta charset="utf-8"></head><body><pre style="font-family:'Times New Roman';font-size:14pt;white-space:pre-wrap">${esc(txt)}</pre></body></html>`;
+  const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=$('docType').value+'_'+todayStr()+'.doc';a.click();URL.revokeObjectURL(a.href);
+  logAct('Сформирован документ «'+$('docType').value+'»');save();toast('Файл .doc скачан');
+}
+function printDoc(){
+  const w=window.open('','_blank');
+  if(!w){toast('Разрешите всплывающие окна для печати',true);return}
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:'Times New Roman';font-size:14pt;max-width:700px;margin:24px auto"><pre style="white-space:pre-wrap">${esc($('docText').value)}</pre></body></html>`);
+  w.document.close();w.focus();w.print();
+}
+
+/* ---------- тренажёр к аттестации ---------- */
+const QUIZ=[
+ {q:'В какой срок подлежит рассмотрению протест, принесённый прокурором?',a:['10 дней','3 дня','1 месяц','Немедленно'],r:0},
+ {q:'В какой срок подлежит рассмотрению представление прокурора об устранении нарушений закона?',a:['10 дней','1 месяц','15 дней','6 месяцев'],r:1},
+ {q:'Общий срок рассмотрения обращения гражданина по ФЗ «О прокуратуре РФ»:',a:['7 дней','15 дней','30 дней','60 дней'],r:2},
+ {q:'Срок рассмотрения обращения без дополнительной проверки (запросов и т. п.):',a:['15 дней','7 дней','30 дней','10 дней'],r:0},
+ {q:'ФЗ «О прокуратуре Российской Федерации» имеет дату и номер:',a:['17.01.1992 № 2202-1','17.12.1992 № 2202-1','07.01.1992 № 195','30.01.2013 № 45'],r:0},
+ {q:'Прокурор вправе возбудить производство о нарушении, предусмотренном законом, на основании статьи:',a:['ст. 24','ст. 25.1','ст. 28','ст. 30'],r:2},
+ {q:'Предостережение о недопустимости нарушения закона предусмотрено статьёй:',a:['ст. 21','ст. 23','ст. 24','ст. 25.1'],r:3},
+ {q:'Процессуальное положение прокурора в уголовном судопроизводстве определяется статьёй УПК РФ:',a:['ст. 37','ст. 38','ст. 54','ст. 56'],r:0},
+ {q:'Прокурор обращается в суд в защиту прав неопределённого круга лиц на основании статьи:',a:['ст. 45 ГПК РФ','ст. 46 ГПК РФ','ст. 24 КАС РФ','ст. 53 АПК РФ'],r:0},
+ {q:'Кто осуществляет надзор за исполнением законов администрациями органов и учреждений, исполняющих наказание?',a:['Суд','Прокуратура','Уполномоченный по правам человека','Минюст России'],r:1},
+ {q:'Прокурор при осуществлении надзора вправе:',a:['Отменять любые решения органов','Вносить представления, приносить протесты, обращаться в суд','Возглавлять следствие по всем делам','Контролировать расходы бюджетных организаций напрямую'],r:1},
+ {q:'Приказ Генпрокурора РФ от 07.12.2007 № 195 регулирует:',a:['Порядок рассмотрения обращений граждан','Организацию прокурорского надзора','Кадровый резерв','Статистическую отчётность'],r:1},
+ {q:'Продление контрольного срока надзорного производства осуществляется:',a:['Помощником прокурора самостоятельно','Только с разрешения прокурора района','Автоматически по истечении срока','Заявлением в суд'],r:1},
+ {q:'Дублирующие акты реагирования (протест, представление) направляются:',a:['Только в суд','Копии — руководителю проверяемого органа','Только заявителю','Не направляются'],r:1}
+];
+let quizQ=0,quizOk=0,quizTotal=0;
+function renderQuiz(){
+  const box=$('quizBox');if(!box)return;
+  const q=QUIZ[quizQ];
+  box.innerHTML=`<p style="margin-bottom:10px"><b>${esc(q.q)}</b></p>`
+   +q.a.map((t,i)=>`<div class="chk-item" onclick="answerQuiz(${i})">${i+1}. ${esc(t)}</div>`).join('')
+   +`<p class="muted" style="margin-top:10px">В этой сессии: верных ${quizOk} из ${quizTotal}. По базе всего: ${db.quizOk||0} из ${db.quizAll||0}.</p>`;
+}
+function answerQuiz(i){
+  const q=QUIZ[quizQ];quizTotal++;db.quizAll=(db.quizAll||0)+1;
+  if(i===q.r){quizOk++;db.quizOk=(db.quizOk||0)+1;toast('Верно!')}
+  else toast('Неверно. Правильно: '+q.a[q.r],true);
+  quizQ=Math.floor(Math.random()*QUIZ.length);
+  save();setTimeout(renderQuiz,900);
+}
 
 /* ---------- админ ---------- */
 function renderAdm(){
   if(me.admin&&!$('admUser').options.length)
     $('admUser').innerHTML=users.map((u,i)=>`<option value="${i}">${u.login} — ${u.pos}</option>`).join('');
   const u=users[+$('admUser').value||0];
-  let h=`<label>ФИО</label><input id="adFio" value="${u.fio}">
-   <div class="row3"><div><label>Должность</label><input id="adPos" value="${u.pos}"></div>
+  let h=`<label>ФИО</label><input id="adFio" value="${esc(u.fio)}">
+   <div class="row3"><div><label>Должность</label><input id="adPos" value="${esc(u.pos)}"></div>
    <div><label>Новый код доступа</label><input id="adPass" placeholder="не меняется, если пусто"></div>
    <div><label>Видимость НП</label><select id="adNpAll"><option value="1"${u.npAll?' selected':''}>Все производства района</option><option value="0"${u.npAll?'':' selected'}>Только свои</option></select></div></div>
    <p style="margin:10px 0 6px"><b>Доступные разделы:</b></p>
@@ -791,6 +1222,18 @@ function addUser(){
   $('admUser').innerHTML=users.map((u,j)=>`<option value="${j}">${u.login} — ${u.pos}</option>`).join('');
   $('admUser').value=users.length-1;renderAdm();toast('Сотрудник добавлен. Настройте права.');
 }
+
+/* ---------- автозапуск с подтягиванием облака ---------- */
+(async function(){
+  load();
+  if(cloudId){
+    const raw=await cloudPull();
+    if(raw)await cloudApply(raw);
+    cloudPush(); /* «касание» хранилища, чтобы оно не удалилось от простоя */
+  }
+  const savedLogin=localStorage.getItem('nador_user');
+  if(savedLogin){const u=users.find(x=>x.login===savedLogin);if(u){me=u;enter();return}}
+})();
 </script>
 </body>
 </html>
